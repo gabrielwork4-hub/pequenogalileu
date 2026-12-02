@@ -1,0 +1,70 @@
+# Estrutura e espaços — `/estrutura-e-espacos`
+
+| | |
+| --- | --- |
+| Arquivo no código | [`src/pages/estrutura-e-espacos.astro`](../../src/pages/estrutura-e-espacos.astro); fotos em [`public/images/escola/`](../../public/images/escola/) |
+| Lote | 2 — confiança |
+| Risco editorial | Moderado: foto de criança exige autorização; legenda errada sugere ambiente que não existe |
+| Quem aprova | Direção; coordenação para legendas |
+| Estado | Aguardando documentos (fotos reais já exibidas) |
+
+## O que está no site hoje
+
+Esta é a página mais avançada. A galeria já usa **seis fotos reais da escola**, em WebP, cada uma com título, legenda e texto alternativo descritivos:
+
+| Foto | Título atual |
+| --- | --- |
+| `espaco-educacao-galileu.webp` | Um espaço para imaginar (mercadinho, feirinha e oficina) |
+| `alunos-computador.webp` | Aprender em grupo (livros, atividades e computadores) |
+| `sala-aula-mural.webp` | Uma sala que inspira descobertas |
+| `sala-aula-lousa.webp` | Leitura, jogos e investigação |
+| `sala-aula-galileu.webp` | Cores que acolhem |
+| `sala-rosa-galileu.webp` | Um ambiente para aprender |
+
+A sétima foto (`aluno-lupa-galileu.webp`) está no destaque da home. Os títulos descrevem o que a imagem mostra, mas **não identificam o ambiente** da escola (por exemplo, a sala de qual etapa).
+
+## O que falta para o texto final
+
+- Confirmar **quais ambientes existem**, o nome oficial de cada um e para que servem.
+- Dizer quais grupos usam cada ambiente e para quê (cuidado, brincar, alimentação, descanso, movimento).
+- Legendas que a coordenação aprove.
+- Entrada, saída, circulação, acessibilidade e orientações de acesso confirmadas.
+- **Autorização de uso de imagem** das fotos publicadas, especialmente as que mostram crianças (`aluno-lupa-galileu`, `alunos-computador`).
+- Atualizar os avisos "imagens ilustrativas" das etapas quando as autorizações estiverem registradas (ver [M-10](../2-modificacoes/REGISTRO-DE-MODIFICACOES.md)).
+- Fotos de fachada e entrada, e das áreas de alimentação e descanso, se existirem.
+
+Antes das fotos novas, a direção pode enviar só o **inventário em texto** dos espaços, para evitar legendas genéricas.
+
+## Respostas aprovadas
+
+| Informação | Resposta aprovada | Fonte (documento) | Aprovada por / data |
+| --- | --- | --- | --- |
+| Lista de ambientes existentes, com nome oficial e uso | `[CONFIRMAR]` | | |
+| Ambiente de cada foto já publicada | `[CONFIRMAR]` | | |
+| Etapas que usam cada ambiente | `[CONFIRMAR]` | | |
+| Acessibilidade e orientações de acesso | `[CONFIRMAR]` | | |
+| Autorização de imagem das fotos com crianças (existência, data, responsável) | `[CONFIRMAR]` | | |
+| Autor e direito de uso das fotos | `[CONFIRMAR]` | | |
+
+## Proposta editorial
+
+- **H1:** Estrutura e espaços da escola. **Título SEO:** Estrutura e espaços | O Pequeno Galileu.
+- **Descrição:** Veja os ambientes reais da escola e entenda como os espaços apoiam as experiências das crianças.
+- **Ordem:** galeria por ambiente → função e etapa → acesso e localização → convite para visita.
+- **Links obrigatórios:** etapas, contato, agendar visita.
+
+## Não escrever
+
+- Lactário, solário, horta, enfermaria, parque ou qualquer estrutura inferida de concorrentes.
+- Legenda que dê nome ou função a um ambiente que a escola não confirmou.
+- Informação de acessibilidade não conferida.
+- Foto de criança sem autorização registrada.
+
+## Registro
+
+| Item | Situação |
+| --- | --- |
+| Documentos recebidos | — |
+| Rascunho gerado em | — |
+| Aprovado por / data | — |
+| Implementado em (commit) | — |

@@ -5,3 +5,8 @@ dist/
 reference-colegio-jjr/
 stitch_o_pequeno_galileu_warm_discovery/
 stitch_o_pequeno_galileu_warm_discovery.zip
+
+# Central do projeto: documentos recebidos da escola ficam só no computador local.
+# O repositório é público; contratos, valores, dados de equipe e fotos de crianças nunca podem ser versionados.
+central-galileu/3-documentos-da-escola/*/*
+!central-galileu/3-documentos-da-escola/*/.gitkeep
