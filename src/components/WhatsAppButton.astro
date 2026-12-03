@@ -1,7 +1,9 @@
 ---
-import { site } from '../data/site';
+import { whatsappFor } from '../lib/contact';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const href = whatsappFor(Astro.url.pathname, base);
 ---
 
-{site.contactReady && <a class="whatsapp-float" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="Falar com O Pequeno Galileu pelo WhatsApp">
+{href && <a class="whatsapp-float" href={href} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-origin="botao-flutuante" aria-label="Falar com O Pequeno Galileu pelo WhatsApp">
   <span aria-hidden="true">◔</span><span class="sr-only">WhatsApp</span>
 </a>}
