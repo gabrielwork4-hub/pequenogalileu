@@ -21,7 +21,7 @@
 .stage-grid>*:nth-child(2) .stage-age{background:#e9efdf;color:#344b31}
 .stage-grid>*:nth-child(3) .stage-age{background:#fbf0d7;color:#76500e}
 
-.activity-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:0;padding:0;list-style:none}
+.activity-grid{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:1rem;margin:0;padding:0;list-style:none}
 .activity{padding:1.5rem;border:1px solid var(--line);border-top:4px solid #741c3b;border-radius:1.2rem;background:#fff}
 .activity:nth-child(3n+2){border-top-color:#82996e}
 .activity:nth-child(3n){border-top-color:#d9a443}
@@ -50,3 +50,28 @@
 @media(max-width:1000px){.event-gallery-featured{grid-template-columns:repeat(2,1fr)}.event-main{grid-row:span 1;min-height:300px}}
 @media(max-width:520px){.stage-grid,.activity-grid,.trust-grid{grid-template-columns:1fr}.event-gallery,.event-gallery-featured{grid-template-columns:1fr}.event-main{grid-column:auto}.event{min-height:210px}}
 @media(prefers-reduced-motion:reduce){.stage-card figure img,.event img{transition:none}.stage-card:hover figure img,.event:hover img{transform:none}}
+
+/* Banner do cartão de etapa sem foto */
+.stage-banner{display:grid;place-items:center;aspect-ratio:16/7;color:#f6d7a1;background:linear-gradient(135deg,#741c3b 0%,#a22e58 100%)}
+.stage-banner svg{width:2.6rem;height:2.6rem;stroke-width:1.4}
+.stage-grid>*:nth-child(2) .stage-banner{background:linear-gradient(135deg,#344b31 0%,#5a704e 100%);color:#f4e7c0}
+.stage-grid>*:nth-child(3) .stage-banner{background:linear-gradient(135deg,#8c651a 0%,#d9a443 100%);color:#fff7e0}
+.stage-grid>*:nth-child(4) .stage-banner{background:linear-gradient(135deg,#2b1020 0%,#741c3b 100%)}
+
+/* Horários e documentos da matrícula */
+.hours-table{width:100%;max-width:640px;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:1.1rem;overflow:hidden;background:#fff}
+.hours-table caption{padding:0 0 .8rem;text-align:left;font-weight:700;color:var(--ink)}
+.hours-table th,.hours-table td{padding:1rem 1.2rem;text-align:left;border-bottom:1px solid var(--line)}
+.hours-table thead th{background:#f5e6eb;color:#741c3b;font-size:.82rem;letter-spacing:.04em}
+.hours-table tbody tr:last-child th,.hours-table tbody tr:last-child td{border-bottom:0}
+.hours-table tbody th{font-weight:700}
+.doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.doc-grid .card{padding:1.6rem}
+.doc-grid h3{font-size:1.15rem}
+.doc-grid .feature-list{margin:0}
+.pillars-note{margin-top:1.4rem;max-width:62ch;color:var(--muted);font-size:.92rem}
+.lede-quote{margin:0;padding:1.4rem 1.6rem;border-left:5px solid #741c3b;border-radius:0 1.1rem 1.1rem 0;background:#fff;font-family:'Literata Variable',Literata,serif;font-size:1.25rem;line-height:1.45;color:var(--ink)}
+@media(max-width:900px){.doc-grid{grid-template-columns:1fr}}
+
+/* Âncoras (#mini-maternal, #documentos etc.) não ficam escondidas sob o cabeçalho fixo. */
+section[id]{scroll-margin-top:8rem}

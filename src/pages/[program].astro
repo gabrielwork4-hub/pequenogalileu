@@ -2,19 +2,37 @@
 import BaseLayout from '../components/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Callout from '../components/Callout.astro';
-import { programs } from '../data/site';
+import ActivityGrid from '../components/ActivityGrid.astro';
+import { programs } from '../data/conteudo';
 export function getStaticPaths() { return Object.keys(programs).map((program) => ({ params: { program } })); }
 const key = Astro.params.program as keyof typeof programs;
 const program = programs[key];
 if (!program) return Astro.redirect('/404');
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const titles = { bercario: 'Berçário no Rio Pequeno', maternal: 'Escola maternal no Rio Pequeno', 'pre-escola': 'Pré-escola no Rio Pequeno' };
+// A idade só aparece depois de confirmada pela escola.
+const idade = program.ageConfirmed ? ` · ${program.age}` : '';
 ---
-<BaseLayout title={`${titles[key]} | O Pequeno Galileu`} description={`Conheça o ${program.title.toLowerCase()} de O Pequeno Galileu, no Rio Pequeno. Entenda a etapa, a rotina e como solicitar uma visita.`}>
+<BaseLayout title={`${program.seoTitle} | O Pequeno Galileu`} description={program.seoDescription}>
   <div class="container"><Breadcrumbs items={[{label:program.title}]} /></div>
-  <section class="page-hero"><div class="container page-hero-grid"><div><p class="eyebrow">{program.ageConfirmed ? program.age : `${program.age} · Informação provisória`}</p><h1>{titles[key]}</h1><p>{program.intro}</p><a class="button" href={`${base}agendar-visita`}>Solicitar uma visita</a></div><div class="page-aside"><strong>Para conhecer de perto</strong><p>Converse com a equipe sobre o grupo, veja os ambientes e tire dúvidas sobre o dia da criança.</p></div></div></section>
-  <section class="section"><div class="container content-grid"><div><h2>O cotidiano da etapa</h2><p>{program.daily}</p><p><a class="text-link" href={`${base}rotina-e-cuidados`}>Entenda a rotina e os cuidados</a></p></div><div><h2>Brincadeiras e descobertas</h2><p>{program.experience}</p><p><a class="text-link" href={`${base}proposta-pedagogica`}>Conheça a proposta pedagógica</a></p></div></div></section>
-  <section class="section sand"><div class="container content-grid"><div><h2>O que vale perguntar na visita</h2><ul class="question-list">{program.questions.map((question) => <li>{question}</li>)}</ul></div><div class="visit-panel"><h3>Veja os espaços da escola</h3><p>As imagens atuais são ilustrativas. As fotos dos ambientes do Galileu serão incluídas após a seleção e autorização de uso.</p><a class="text-link" href={`${base}estrutura-e-espacos`}>Conhecer os espaços</a></div></div></section>
-  <section class="section"><div class="container"><div class="section-header"><h2>Próximos passos</h2><p>Veja como funciona a conversa sobre vagas, períodos e matrícula. A equipe pode orientar sua família conforme a etapa da criança.</p><a class="text-link" href={`${base}matriculas`}>Entenda o processo de matrícula</a></div></div></section>
-  <Callout title={`Conheça o ${program.title.toLowerCase()} em uma visita.`} text="A equipe pode mostrar os espaços e explicar como organiza o cotidiano deste grupo." />
+  <section class="page-hero"><div class="container page-hero-grid"><div><p class="eyebrow">{program.grupos}{idade}</p><h1>{program.h1}</h1><p>{program.intro}</p><a class="button" href={`${base}agendar-visita`}>Solicitar uma visita</a></div><div class="page-aside"><strong>Para conhecer de perto</strong><p>Converse com a equipe sobre o grupo, veja os ambientes e tire dúvidas sobre o dia da criança.</p></div></div></section>
+
+  {program.secoes.map((secao, i) => (
+    <section class:list={['section', { sand: i % 2 === 1 }]} id={secao.id}>
+      <div class="container narrow"><p class="eyebrow">{program.secoes.length > 1 ? `ETAPA ${i + 1}` : 'A ETAPA'}</p><h2>{secao.nome}</h2><p class="lead">{secao.texto}</p></div>
+    </section>
+  ))}
+
+  <section class="section sand"><div class="container"><div class="section-header"><h2>Uma proposta que acompanha todas as etapas.</h2><p>Em qualquer etapa, a criança está no centro do aprendizado.</p></div>
+    <ActivityGrid columns={3} items={[
+      { icon: 'leaf', title: 'A criança no centro', text: 'Metodologias ativas que incentivam a curiosidade, a experimentação e a colaboração.' },
+      { icon: 'globe', title: 'Território de Aprendizagem', text: 'A natureza, a comunidade e a cultura ampliam a sala de aula.' },
+      { icon: 'heart', title: 'Valores cristãos', text: 'Formação de cidadãos com valores éticos, morais e cristãos, respeitando as singularidades de cada aluno.' },
+    ]} />
+    <p class="pillars-note"><a class="text-link" href={`${base}proposta-pedagogica`}>Conheça a proposta pedagógica</a></p></div></section>
+
+  <section class="section"><div class="container content-grid"><div><h2>Além da sala de aula</h2><p>A escola tem atividades e eventos ao longo do ano. Consulte a secretaria sobre quais fazem parte da etapa da sua criança.</p><a class="text-link" href={`${base}vida-na-escola`}>Conheça a vida na escola</a></div><div class="visit-panel"><h3>Períodos de atendimento</h3><p>Meio período, de manhã ou à tarde, ou período integral, a combinar com a secretaria.</p><a class="text-link" href={`${base}matriculas`}>Veja horários e documentos</a></div></div></section>
+
+  <section class="section sand"><div class="container content-grid"><div><h2>O que vale perguntar na visita</h2><ul class="question-list">{program.questions.map((question) => <li>{question}</li>)}</ul></div><div class="visit-panel"><h3>Veja os espaços da escola</h3><p>Conheça alguns ambientes da escola em fotos e, em uma visita, veja de perto como cada espaço é usado.</p><a class="text-link" href={`${base}estrutura-e-espacos`}>Conhecer os espaços</a></div></div></section>
+
+  <Callout title={`Conheça a etapa em uma visita.`} text="A equipe pode mostrar os espaços e explicar como organiza o cotidiano deste grupo." />
 </BaseLayout>

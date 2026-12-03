@@ -1,10 +1,10 @@
 ---
-/** Grade de atividades e diferenciais. `tag` indica a condição ("Incluído" ou "Consulte"), conforme a decisão da escola. */
+/** Grade de cartões com ícone, título e texto. `tag` é opcional (ex.: "Consulte"); `columns` define a largura da grade. */
 import Icon from './Icon.astro';
 import type { IconName } from '../lib/icons';
-interface Props { items: { icon: IconName; title: string; text: string; tag?: string }[] }
-const { items } = Astro.props;
+interface Props { items: { icon: IconName; title: string; text: string; tag?: string }[]; columns?: 3 | 4 }
+const { items, columns = 4 } = Astro.props;
 ---
-<ul class="activity-grid">
+<ul class="activity-grid" style={`--cols:${columns}`}>
   {items.map((item) => <li class="activity"><span class="activity-icon"><Icon name={item.icon} /></span><h3>{item.title}</h3><p>{item.text}</p>{item.tag && <span class="activity-tag">{item.tag}</span>}</li>)}
 </ul>
