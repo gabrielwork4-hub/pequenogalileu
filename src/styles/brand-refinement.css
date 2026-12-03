@@ -42,7 +42,7 @@ body{background:var(--cream)}
 
 /* Continuidade de contraste nas seções abaixo dos princípios. */
 .home-programs{background:#fbf7ee}
-.home-programs .section-header h2,.home-routine h2,.home-overview h2,.home-faq .section-header h2{color:#21151b}
+.home-programs .section-header h2,.home-routine h2,.home-overview h2,.home-faq .section-header h2{color:var(--ink)}
 .home-programs .program-card{border-top:4px solid #91a77d;box-shadow:0 14px 30px rgba(43,16,32,.08)}
 .home-programs .program-card:nth-child(2){border-top-color:#d9a443}
 .home-programs .program-card:nth-child(3){border-top-color:#9d4662}
@@ -58,7 +58,7 @@ body{background:var(--cream)}
 .home-overview .content-grid>div:nth-child(2){border-top-color:#82996e}
 .home-faq .article-card{border-color:#e4d7dc;background:#fff}
 .home-faq .article-card small{color:#741c3b}
-.home-faq .article-card h3{color:#271720}
+.home-faq .article-card h3{color:var(--ink)}
 @media(max-width:900px){.home-overview .content-grid>div{padding:1.5rem}}
 
 /* Conteúdo novo: leitura, percursos entre páginas e navegação móvel. */
