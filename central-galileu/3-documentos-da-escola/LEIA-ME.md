@@ -34,3 +34,4 @@ Por isso:
 2. Extraia os fatos para a tabela "Respostas aprovadas" da ficha, citando o documento como fonte.
 3. Registre quem confirmou e quando. Sem isso, o fato continua `[EXTRAÍDO]` ou `[CONFIRMAR]`.
 4. Contradições e lacunas vão para [CONFERENCIAS-COM-A-ESCOLA.md](CONFERENCIAS-COM-A-ESCOLA.md), que é a lista de perguntas para a escola.
+5. Para pedir as respostas e as fotos, use a [mensagem pronta](MENSAGEM-PARA-A-ESCOLA.md), em linguagem simples.

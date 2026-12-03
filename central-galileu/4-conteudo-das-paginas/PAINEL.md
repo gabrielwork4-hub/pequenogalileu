@@ -30,7 +30,7 @@ Visão única do que falta em cada página. Atualize a coluna **Estado** sempre 
 ## Por onde continuar
 
 1. **Aprovação da direção aos textos.** Os textos são os da própria escola, mas só passam a "Aprovado" com o ok registrado na ficha de cada página.
-2. **Responder as [conferências](../3-documentos-da-escola/CONFERENCIAS-COM-A-ESCOLA.md) 1 a 6** (WhatsApp, lista de turmas, "até o Ensino Médio", e-mail e Colégio JJR, condição de 2027, horários). O site hoje usa a lista de turmas que une a capa e a página 4 do informativo.
+2. **Responder as [conferências](../3-documentos-da-escola/CONFERENCIAS-COM-A-ESCOLA.md) 1 a 6** (há uma [mensagem pronta para enviar à escola](../3-documentos-da-escola/MENSAGEM-PARA-A-ESCOLA.md)) (WhatsApp, lista de turmas, "até o Ensino Médio", e-mail e Colégio JJR, condição de 2027, horários). O site hoje usa a lista de turmas que une a capa e a página 4 do informativo.
 3. **Idades de cada turma.** O site não mostra idade nenhuma até a escola confirmar.
 4. **Fotos novas com autorização de imagem**, para trocar os cartões de ícone e a grade de eventos pelas fotos de cada etapa e evento.
 5. **Rotina por etapa**: o material não traz, e é o maior vazio das páginas de berçário e de rotina.
