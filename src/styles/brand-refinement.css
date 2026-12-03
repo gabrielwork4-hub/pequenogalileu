@@ -70,3 +70,10 @@ body{background:var(--cream)}
 /* O recorte arredondado fica na foto, não no contêiner: o cartão "hero-proof" precisa poder sair da borda sem ser cortado. */
 .hero-art:has(img){overflow:visible;background:none;box-shadow:none;border-radius:0}
 .hero-art:has(img) img{display:block;aspect-ratio:4/5;border-radius:42% 58% 45% 55% / 48% 38% 62% 52%;box-shadow:var(--shadow)}
+
+/* Acessibilidade: link de pular, contraste do selo do rodapé e logo legível sobre o fundo escuro. */
+.skip-link{position:absolute;left:1rem;top:-4rem;z-index:100;padding:.75rem 1.1rem;border-radius:.6rem;background:#741c3b;color:#fff;font-weight:700}
+.skip-link:focus{top:1rem;text-decoration:none}
+main:focus{outline:none}
+footer .brand small{color:#e9ded5}
+footer .brand-logo{box-sizing:border-box;padding:.3rem;border-radius:1.1rem;background:#fff}

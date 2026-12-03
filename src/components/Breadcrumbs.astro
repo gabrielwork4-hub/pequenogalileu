@@ -4,5 +4,20 @@ interface Props { items: Crumb[] }
 const { items } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const withBase = (href: string) => `${base}${href.replace(/^\//, '')}`;
+const origin = Astro.site ?? new URL(Astro.url.origin);
+const trilha = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: new URL(base, origin).toString() },
+    ...items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 2,
+      name: item.label,
+      item: new URL(item.href ? withBase(item.href) : Astro.url.pathname, origin).toString(),
+    })),
+  ],
+};
 ---
-<nav class="breadcrumbs" aria-label="Caminho de navegação"><a href={base}>Início</a>{items.map((item) => <><span aria-hidden="true">/</span>{item.href ? <a href={withBase(item.href)}>{item.label}</a> : <span>{item.label}</span>}</>)}</nav>
+<nav class="breadcrumbs" aria-label="Caminho de navegação"><a href={base}>Início</a>{items.map((item) => <><span aria-hidden="true">/</span>{item.href ? <a href={withBase(item.href)}>{item.label}</a> : <span aria-current="page">{item.label}</span>}</>)}</nav>
+<script type="application/ld+json" set:html={JSON.stringify(trilha)} />

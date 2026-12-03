@@ -25,6 +25,9 @@ export const facts = {
   agePreEscola: fact('3 a 5 anos', false, 'Provisório: o material da escola não informa idades'),
 };
 
+/** Endereço em partes, para os dados estruturados. Vale o mesmo status de confirmação de `facts.address`. */
+export const addressParts = { street: 'Rua Miguel Sevílio, 175', neighborhood: 'Rio Pequeno', locality: 'São Paulo', region: 'SP', country: 'BR' };
+
 export const unconfirmedFacts = () => Object.entries(facts).filter(([, f]) => !f.confirmed).map(([key]) => key);
 
 export const site = {

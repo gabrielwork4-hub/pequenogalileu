@@ -28,6 +28,10 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${base}favicon.ico`} sizes="48x48" />
+    <link rel="icon" type="image/png" href={`${base}icon-192.png`} sizes="192x192" />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    <meta name="theme-color" content="#741c3b" />
     <meta name="robots" content={noindex || previewBuild || site.preview ? 'noindex,follow' : 'index,follow'} />
     <link rel="preload" href={jakartaLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={literataLatin} as="font" type="font/woff2" crossorigin />
@@ -49,8 +53,9 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     {schemas.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
   <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <Header />
-    <main><slot /></main>
+    <main id="conteudo" tabindex="-1"><slot /></main>
   <Footer />
   <WhatsAppButton />
   </body>
