@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Arquivo no código | [`src/pages/estrutura-e-espacos.astro`](../../src/pages/estrutura-e-espacos.astro); fotos em [`public/images/escola/`](../../public/images/escola/) |
+| Arquivo no código | [`src/pages/estrutura-e-espacos.astro`](../../src/pages/estrutura-e-espacos.astro); fotos em [`src/assets/escola/`](../../src/assets/escola/) |
 | Lote | 2 — confiança |
 | Risco editorial | Moderado: foto de criança exige autorização; legenda errada sugere ambiente que não existe |
 | Quem aprova | Direção; coordenação para legendas |

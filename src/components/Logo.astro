@@ -1,0 +1,9 @@
+---
+/** Logo da escola em tamanho de uso. O arquivo original (src/assets/logo-galileu.png) é grande; o build gera as versões pequenas. */
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-galileu.png';
+
+interface Props { size: number }
+const { size } = Astro.props;
+---
+<Image src={logo} alt="" class="brand-logo" width={size} height={size} widths={[size, size * 2, size * 3]} sizes={`${size}px`} quality={85} loading="eager" decoding="async" />

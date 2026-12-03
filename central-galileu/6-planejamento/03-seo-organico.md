@@ -109,7 +109,7 @@ Hoje a home declara apenas nome, endereço genérico e região. No lançamento, 
 
 ### Imagens
 - Fotos em WebP, com tamanhos responsivos, `width` e `height`, texto alternativo descritivo e carregamento tardio fora da primeira dobra. Avaliar o processamento de imagens do próprio Astro.
-- **Imagem de compartilhamento:** hoje é um SVG (`og-default.svg`). WhatsApp e redes sociais costumam não exibir SVG como prévia. Como o WhatsApp é o principal canal de compartilhamento, trocar por JPG ou PNG de 1200 × 630 px, com a fachada ou uma foto da escola.
+- **Imagem de compartilhamento:** era um SVG (`og-default.svg`), que WhatsApp e redes sociais costumam não exibir como prévia. **Já foi trocada** por `public/og-default.jpg` (1200 × 630 px, foto de sala sem crianças). Quando houver foto autorizada da fachada, ela pode substituir a da sala.
 
 ### Velocidade e celular
 O site é estático e leve. Medir **LCP, INP e CLS** antes de lançar, principalmente a imagem de abertura da home, e conferir tudo no celular, que é onde a família pesquisa.

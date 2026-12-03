@@ -1,6 +1,6 @@
 # Inventário de fotos
 
-Tabela viva. Cada foto que entra no site passa por aqui. **Não registrar nomes de crianças nem dados pessoais:** só "autorização sim ou não" e a data. Os arquivos das fotos novas ficam na caixa de entrada local (`3-documentos-da-escola/07-fotos-e-videos/`) e não vão ao GitHub; as fotos já publicadas estão em `public/images/escola/`.
+Tabela viva. Cada foto que entra no site passa por aqui. **Não registrar nomes de crianças nem dados pessoais:** só "autorização sim ou não" e a data. Os arquivos das fotos novas ficam na caixa de entrada local (`3-documentos-da-escola/07-fotos-e-videos/`) e não vão ao GitHub; as fotos já publicadas estão em `src/assets/escola/`.
 
 **Autorização:** `Sim (data)` · `Não` · `Pendente` · `Sem rosto` (não depende de autorização individual de imagem).
 

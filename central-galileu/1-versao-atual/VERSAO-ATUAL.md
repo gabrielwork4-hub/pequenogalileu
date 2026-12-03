@@ -40,10 +40,10 @@
 
 ## Imagens e marca
 
-- **Fotos da escola:** 7 imagens em WebP (`public/images/escola/`), usadas na home e na galeria de espaços. Falta confirmar **autorização de uso**, legendas e identificação dos ambientes. Há fotos com crianças, o que exige autorização documentada.
-- **Logo:** `public/images/logo-galileu-transparente.png`. O plano prevê escurecer as letras apagadas, sem mexer no menino nem na composição.
+- **Fotos da escola:** 7 imagens em WebP (`src/assets/escola/`, publicadas em vários tamanhos pelo componente `Photo`), usadas na home e na galeria de espaços. Falta confirmar **autorização de uso**, legendas e identificação dos ambientes. Há fotos com crianças, o que exige autorização documentada.
+- **Logo:** `src/assets/logo-galileu.png` (o build gera as versões pequenas; o original pesa 710 KB). O plano prevê escurecer as letras apagadas, sem mexer no menino nem na composição.
 - **Imagens mock sem uso:** `public/images/mocks/home-mock-1..4.jpg` não são mais referenciadas por nenhuma página.
-- **Imagem de compartilhamento (redes sociais):** ainda é o `og-default.svg` padrão.
+- **Imagem de compartilhamento (redes sociais):** é o `public/og-default.jpg` (1200 × 630), com a foto de uma sala sem crianças, o logo e o nome da escola.
 
 ## Mapa das páginas
 

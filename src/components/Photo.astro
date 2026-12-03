@@ -1,0 +1,26 @@
+---
+/**
+ * Foto da escola com tamanhos responsivos.
+ * Para usar uma foto nova: coloque o arquivo em src/assets/escola/ e passe o nome em `name`.
+ * O build gera WebP em vários tamanhos e define largura e altura (evita salto de layout).
+ * O texto alternativo (`alt`) é obrigatório e deve descrever a cena, sem nomes de crianças.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/escola/*.{webp,jpg,jpeg,png}', { eager: true });
+
+interface Props {
+  name: string;
+  alt: string;
+  sizes: string;
+  widths?: number[];
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  class?: string;
+}
+const { name, alt, sizes, widths = [480, 768, 1264], loading = 'lazy', fetchpriority, class: className } = Astro.props;
+const foto = fotos[`../assets/escola/${name}`];
+if (!foto) throw new Error(`Foto não encontrada em src/assets/escola: ${name}`);
+---
+<Image src={foto.default} alt={alt} widths={widths} sizes={sizes} quality={80} loading={loading} decoding="async" fetchpriority={fetchpriority} class={className} />
