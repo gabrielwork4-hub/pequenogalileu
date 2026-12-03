@@ -23,6 +23,9 @@ Levantadas na [auditoria](../../docs/auditoria-blocos-e-enriquecimento.md) e no 
 | M-11 | Dados centrais | Trocar telefone, WhatsApp, e-mail, endereço completo, horário e idades pelos valores aprovados; ligar `contactReady`. | Remover tudo o que é provisório. | Depende | Fichas 02 a 07 |
 | M-12 | Marca | Escurecer as letras apagadas do logo e trocar a imagem de compartilhamento (`og-default.svg`). | Decisão de marca registrada no plano. | Depende | Logo oficial e aprovação da direção |
 | M-13 | Lançamento | Desligar `preview`, habilitar canais, conferir domínio, sitemap, RSS e indexação. | Etapa 10 do plano. | Depende | Todas as fichas aprovadas |
+| M-14 | Início, menu, etapas | Alinhar os nomes das etapas aos da escola (Berçário, Mini Maternal, Maternal I e II, Jardim I e II) e decidir o destino de `/maternal` e `/pre-escola`. | A Apresentação 2027 usa nomes diferentes dos do site. | Depende | [Conferências](../3-documentos-da-escola/CONFERENCIAS-COM-A-ESCOLA.md) 2 e 9 |
+| M-15 | Dados centrais | Remover ou confirmar o horário provisório de `site.openingHours` ("segunda a sexta, das 7h às 19h"). Hoje só aparece quando `preview` for desligado. | Nenhum material da escola o traz; a escola informa meio período das 8h às 12h e das 13h às 17h, e integral à combinar. | Depende | Conferência 6 |
+| M-16 | Início, A escola, Proposta | Incluir a identidade cristã reformada, o Sistema Positivo e os diferenciais declarados pela escola. | O site atual os omite, e são parte do que a família considera ao escolher. | Depende | Conferências 8 e 11 |
 
 ## Modificações realizadas a partir de agora
 

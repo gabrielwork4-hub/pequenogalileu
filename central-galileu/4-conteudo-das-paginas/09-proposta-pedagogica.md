@@ -6,7 +6,7 @@
 | Lote | 2 — confiança |
 | Risco editorial | Baixo a moderado. Sobe com promessa de resultado ou abordagem nomeada sem respaldo. |
 | Quem aprova | Coordenação pedagógica |
-| Estado | Aguardando documentos |
+| Estado | Fatos extraídos (parcial) |
 
 ## O que está no site hoje
 
@@ -28,10 +28,12 @@
 
 ## Respostas aprovadas
 
+`[EXTRAÍDO]` = veio de documento da escola e falta o ok do responsável. `[CONFIRMAR]` = sem fonte.
+
 | Informação | Resposta aprovada | Fonte (documento) | Aprovada por / data |
 | --- | --- | --- | --- |
-| Proposta em duas ou três frases, nas palavras da coordenação | `[CONFIRMAR]` | | |
-| Abordagem pedagógica oficialmente nomeada, se houver, e o documento que a descreve | `[CONFIRMAR]` | | |
+| Proposta em duas ou três frases, nas palavras da coordenação | `[EXTRAÍDO]` Texto institucional, em síntese: formar seres humanos independentes, equilibrados e conscientes; criança no centro do aprendizado, com curiosidade, experimentação e colaboração; metodologias ativas; Territórios de Aprendizagem, em que natureza, comunidade e cultura ampliam a sala de aula; respeito às singularidades de cada aluno; valores éticos, morais e cristãos. Falta a versão que a coordenação reconhece como sua. | Apresentação 2027, p.2 | |
+| Abordagem pedagógica oficialmente nomeada, se houver, e o documento que a descreve | `[EXTRAÍDO]` A escola nomeia: "filosofia educacional cristã reformada", "metodologias ativas", "Territórios de Aprendizagem" e o "Sistema Positivo de Ensino" (livros e plataforma digital, com suporte a professores e famílias). Projeto pedagógico (documento): `[CONFIRMAR]` | Apresentação 2027, p.2 e p.3 | |
 | Como as experiências são planejadas e registradas | `[CONFIRMAR]` | | |
 | Como as famílias acompanham o desenvolvimento | `[CONFIRMAR]` | | |
 | Exemplo real do berçário | `[CONFIRMAR]` | | |
@@ -48,7 +50,7 @@
 
 ## Não escrever
 
-- Montessori, Reggio Emilia, construtivismo, bilinguismo ou qualquer abordagem atribuída à escola por semelhança com referências.
+- Montessori, Reggio Emilia, construtivismo ou qualquer abordagem atribuída à escola por semelhança com referências. Valem só as que a escola nomeia no próprio material (ver "Respostas aprovadas"). "Bilíngue" apenas nos termos do PES English (página 5) e depois de confirmado para quais turmas.
 - "Comprovadamente desenvolve inteligência", "garante alfabetização" ou outro resultado prometido.
 - Registro ou foto de criança sem autorização documentada.
 
@@ -56,7 +58,7 @@
 
 | Item | Situação |
 | --- | --- |
-| Documentos recebidos | — |
+| Documentos recebidos | Apresentação 2027 (PDF) e flyer de rematrícula 2027, em 02/12/2026; ver [registro de recebimento](../3-documentos-da-escola/RECEBIDOS.md) |
 | Rascunho gerado em | — |
 | Aprovado por / data | — |
 | Implementado em (commit) | — |

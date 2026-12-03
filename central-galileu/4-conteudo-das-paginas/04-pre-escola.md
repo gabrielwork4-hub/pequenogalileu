@@ -6,7 +6,7 @@
 | Lote | 1 — percurso de visita |
 | Risco editorial | Baixo a moderado. Sobe com promessa de alfabetização ou desempenho. |
 | Quem aprova | Coordenação |
-| Estado | Aguardando documentos |
+| Estado | Fatos extraídos (parcial) |
 
 ## O que está no site hoje
 
@@ -24,19 +24,23 @@
 - Como o desenvolvimento é acompanhado e documentado.
 - A continuidade para o Ensino Fundamental: o que a escola efetivamente oferece de orientação.
 - Períodos, ambientes e atividades da etapa; FAQ.
+- **Decisão de nome:** a escola usa "Jardim I e II". Sugestão a decidir: manter a URL `/pre-escola` e o termo "pré-escola" no título, porque é como as famílias pesquisam, e apresentar os grupos pelo nome da escola.
 
 Mesma nota de implementação da [ficha do berçário](02-bercario.md).
 
 ## Respostas aprovadas
 
+`[EXTRAÍDO]` = veio de documento da escola e falta o ok do responsável. `[CONFIRMAR]` = sem fonte.
+
 | Informação | Resposta aprovada | Fonte (documento) | Aprovada por / data |
 | --- | --- | --- | --- |
-| Nomes e idades dos grupos (ex.: Pré I, Pré II, se existirem) | `[CONFIRMAR]` | | |
+| Nomes e idades dos grupos (ex.: Pré I, Pré II, se existirem) | `[EXTRAÍDO]` A escola chama a etapa de "Jardim I e II", não "Pré I e Pré II". Idades: `[CONFIRMAR]` (o material não as informa). | Apresentação 2027, capa e p.4 | |
 | Critério de ingresso por idade (data de corte, se houver) | `[CONFIRMAR]` | | |
 | Projeto real: contexto, atividade, papel da equipe, o que foi observado | `[CONFIRMAR]` | | |
 | Como o desenvolvimento é registrado e compartilhado | `[CONFIRMAR]` | | |
 | Como a escola conversa sobre a transição para o Ensino Fundamental | `[CONFIRMAR]` | | |
-| Períodos e atividades oferecidas | `[CONFIRMAR]` | | |
+| Períodos e atividades oferecidas | `[EXTRAÍDO]` Períodos: meio período (08:00 às 12:00 ou 13:00 às 17:00) e integral à combinar. Material para "Maternal ao Jardim II": Positivo, PES English e Escola da Inteligência. Atividades: ballet, musicalização, judô, culinária e devocional. Falta dizer o que é incluído e para quais turmas. | Apresentação 2027, p.5, p.6 e p.7 | |
+| Texto da escola sobre a etapa | `[EXTRAÍDO]` "No Jardim, cultivamos mentes brilhantes e corações vibrantes! Com uma abordagem pedagógica envolvente, promovemos o desenvolvimento integral. Estimulamos a curiosidade, a socialização e as habilidades acadêmicas, preparando-os para a próxima etapa educacional com confiança e entusiasmo." | Apresentação 2027, p.4 | |
 
 ## Proposta editorial
 
@@ -51,12 +55,13 @@ Mesma nota de implementação da [ficha do berçário](02-bercario.md).
 - Alfabetização precoce, "preparo para o Fundamental" garantido ou qualquer resultado futuro.
 - Regras de ingresso e idade de corte sem conferência da secretaria.
 - Nomes de grupos copiados de concorrentes.
+- "Pré I" e "Pré II" como nomes dos grupos: a escola usa Jardim I e II.
 
 ## Registro
 
 | Item | Situação |
 | --- | --- |
-| Documentos recebidos | — |
+| Documentos recebidos | Apresentação 2027 (PDF) e flyer de rematrícula 2027, em 02/12/2026; ver [registro de recebimento](../3-documentos-da-escola/RECEBIDOS.md) |
 | Rascunho gerado em | — |
 | Aprovado por / data | — |
 | Implementado em (commit) | — |

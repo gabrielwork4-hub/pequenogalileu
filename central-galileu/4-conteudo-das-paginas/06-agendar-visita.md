@@ -6,7 +6,7 @@
 | Lote | 1 — percurso de visita |
 | Risco editorial | **Alto** no trecho de coleta de dados de famílias e crianças |
 | Quem aprova | Responsável pelo site e por privacidade; secretaria para o fluxo de resposta |
-| Estado | Aguardando documentos |
+| Estado | Fatos extraídos (parcial) |
 
 ## O que está no site hoje
 
@@ -29,6 +29,8 @@
 
 ## Respostas aprovadas
 
+`[EXTRAÍDO]` = veio de documento da escola e falta o ok do responsável. `[CONFIRMAR]` = sem fonte.
+
 | Informação | Resposta aprovada | Fonte (documento) | Aprovada por / data |
 | --- | --- | --- | --- |
 | Quem recebe os pedidos e por qual canal | `[CONFIRMAR]` | | |
@@ -37,7 +39,7 @@
 | Ferramenta de formulário escolhida e quem tem acesso aos dados | `[CONFIRMAR]` | | |
 | Por quanto tempo os pedidos são guardados | `[CONFIRMAR]` | | |
 | Campos coletados no primeiro contato | `[CONFIRMAR]` | | |
-| Canal alternativo (telefone, WhatsApp) | `[CONFIRMAR]` | | |
+| Canal alternativo (telefone, WhatsApp) | `[EXTRAÍDO]` Telefone (11) 3719-1646, igual em todo o material. O WhatsApp aparece com dois números diferentes: ver [ficha 07](07-contato.md). | Apresentação 2027, capa, p.6 e p.8; flyer | |
 
 ## Proposta editorial
 
@@ -57,7 +59,7 @@
 
 | Item | Situação |
 | --- | --- |
-| Documentos recebidos | — |
+| Documentos recebidos | Apresentação 2027 (PDF) e flyer de rematrícula 2027, em 02/12/2026; ver [registro de recebimento](../3-documentos-da-escola/RECEBIDOS.md) |
 | Rascunho gerado em | — |
 | Aprovado por / data | — |
 | Implementado em (commit) | — |

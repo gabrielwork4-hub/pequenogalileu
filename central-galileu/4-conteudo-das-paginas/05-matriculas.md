@@ -6,7 +6,7 @@
 | Lote | 1 — percurso de visita |
 | Risco editorial | Moderado: valores, inclusões, vagas e prazos afetam decisão financeira |
 | Quem aprova | Secretaria e direção; jurídico para termos contratuais |
-| Estado | Aguardando documentos |
+| Estado | Fatos extraídos (parcial) |
 
 ## O que está no site hoje
 
@@ -24,16 +24,20 @@
 - Documentos e critérios, aprovados pela secretaria, e o momento da coleta.
 - Dúvidas de matrícula: disponibilidade, adaptação, início e calendário.
 - Remover o aviso "modelo inicial" quando o processo estiver confirmado.
+- A tabela de valores se chama "comunicado de rematrícula". Confirmar se vale para alunos novos e se o Berçário e o Mini Maternal têm mensalidade e material iguais aos das demais turmas.
+- Perguntar quais documentos escolares se aplicam a quem entra pela primeira vez, por exemplo no Berçário.
 
 ## Respostas aprovadas
 
+`[EXTRAÍDO]` = veio de documento da escola e falta o ok do responsável. `[CONFIRMAR]` = sem fonte.
+
 | Informação | Resposta aprovada | Fonte (documento) | Aprovada por / data |
 | --- | --- | --- | --- |
-| Ano letivo e situação de vagas, e como a informação é atualizada | `[CONFIRMAR]` | | |
-| Passos reais da matrícula, na ordem, e quem responde a cada um | `[CONFIRMAR]` | | |
-| Períodos disponíveis em cada etapa | `[CONFIRMAR]` | | |
-| Como valores e inclusões são informados e por quanto tempo valem | `[CONFIRMAR]` | | |
-| Lista de documentos exigidos e quando são pedidos | `[CONFIRMAR]` | | |
+| Ano letivo e situação de vagas, e como a informação é atualizada | `[EXTRAÍDO]` "Matrículas abertas 2027" (material de 27/10/2026). Não diz como a disponibilidade é atualizada nem se há vaga em cada turma. | Apresentação 2027, capa | |
+| Passos reais da matrícula, na ordem, e quem responde a cada um | `[CONFIRMAR]` O material lista documentos, mas não os passos. | Apresentação 2027, p.6 | |
+| Períodos disponíveis em cada etapa | `[EXTRAÍDO]` Meio período: manhã 08:00 às 12:00 ou tarde 13:00 às 17:00. Integral: à combinar. A tabela de valores traz as modalidades meio período (até 5 h), semi integral (até 8 h), integral (até 10 h) e integral (até 12 h); a letra miúda está em baixa resolução, conferir. Falta saber se todas valem para todas as turmas. | Apresentação 2027, p.6 e p.7 | |
+| Como valores e inclusões são informados e por quanto tempo valem | `[EXTRAÍDO]` **Valores não transcritos aqui (repositório público).** A página 7 traz o "Comunicado de rematrícula (anuidade escolar), ano letivo 2027": mensalidade por modalidade (valor cheio e valor até o 5º dia útil), anuidade em 13 parcelas, material didático anual e alimentação (almoço ou jantar; almoço e jantar). A direção decide se publica no site e com que validade. | Apresentação 2027, p.7 | |
+| Lista de documentos exigidos e quando são pedidos | `[EXTRAÍDO]` Responsáveis: RG e CPF; comprovante de residência; certidão de nascimento ou casamento. Aluno: RG; certidão de nascimento; carteira de vacina atualizada; carteira do convênio ou do SUS; 2 fotos 3x4; documento comprobatório de vacinação em dia. Escolares: declaração de escolaridade; histórico escolar; declaração de transferência; carta de adimplência do colégio anterior, se escola privada. O material diz "de acordo com a legislação vigente" e não informa quando são pedidos. | Apresentação 2027, p.6 | |
 | Calendário letivo e período de férias | `[CONFIRMAR]` | | |
 | Critérios de ingresso e lista de espera, se houver | `[CONFIRMAR]` | | |
 
@@ -51,12 +55,13 @@
 - "Matrícula garantida", "vagas limitadas" ou qualquer urgência não confirmada.
 - Cláusulas contratuais sem revisão jurídica.
 - Preços de concorrentes como referência.
+- A "condição especial até 30/11" do flyer de rematrícula: o prazo terminou.
 
 ## Registro
 
 | Item | Situação |
 | --- | --- |
-| Documentos recebidos | — |
+| Documentos recebidos | Apresentação 2027 (PDF) e flyer de rematrícula 2027, em 02/12/2026; ver [registro de recebimento](../3-documentos-da-escola/RECEBIDOS.md) |
 | Rascunho gerado em | — |
 | Aprovado por / data | — |
 | Implementado em (commit) | — |

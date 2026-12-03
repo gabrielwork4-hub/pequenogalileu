@@ -6,7 +6,7 @@
 | Lote | 2 — confiança |
 | Risco editorial | Moderado: valores, prazos e saúde podem aparecer em respostas curtas |
 | Quem aprova | Secretaria e coordenação; revisão técnica nas respostas de saúde e alimentação |
-| Estado | Aguardando documentos |
+| Estado | Fatos extraídos (parcial) |
 
 **Esta página não tem fatos próprios.** Ela repete as respostas oficiais das outras fichas, com os mesmos números e a mesma redação, para não haver contradição entre páginas. Preencher por último dentro de cada lote.
 
@@ -32,17 +32,17 @@ Seis perguntas em sanfona, todas com respostas indiretas ou "a confirmar":
 
 ## Respostas aprovadas
 
-Cada resposta só entra depois de aprovada na ficha de origem. Registrar aqui apenas o texto final curto.
+Cada resposta só entra depois de aprovada na ficha de origem. Registrar aqui apenas o texto final curto. `[EXTRAÍDO]` = veio de documento da escola e falta o ok do responsável. `[CONFIRMAR]` = sem fonte.
 
 | Pergunta | Resposta curta aprovada | Ficha de origem aprovada em |
 | --- | --- | --- |
-| Quais etapas a escola atende e a partir de que idade? | `[CONFIRMAR]` | |
+| Quais etapas a escola atende e a partir de que idade? | `[EXTRAÍDO]` Berçário, Mini Maternal, Maternal I e II e Jardim I e II (lista a confirmar). Idades: `[CONFIRMAR]`. | |
 | Como funciona a adaptação? | `[CONFIRMAR]` | |
 | Como são alimentação e descanso? | `[CONFIRMAR]` | |
-| Quais períodos existem e há vagas? | `[CONFIRMAR]` | |
+| Quais períodos existem e há vagas? | `[EXTRAÍDO]` Meio período (manhã 08:00 às 12:00 ou tarde 13:00 às 17:00) e integral à combinar; matrículas 2027 abertas. Vagas por turma: `[CONFIRMAR]`. | |
 | Qual a idade de entrada em cada etapa? | `[CONFIRMAR]` | |
 | Como funcionam Pré I e Pré II, se existirem? | `[CONFIRMAR]` | |
-| Como recebo valores e quais documentos preciso? | `[CONFIRMAR]` | |
+| Como recebo valores e quais documentos preciso? | `[EXTRAÍDO]` Documentos: lista na ficha 05. Valores: a direção decide se publica. | |
 | Como chego à escola? | `[CONFIRMAR]` | |
 | Posso visitar antes de matricular? | `[CONFIRMAR]` | |
 
@@ -63,7 +63,7 @@ Cada resposta só entra depois de aprovada na ficha de origem. Registrar aqui ap
 
 | Item | Situação |
 | --- | --- |
-| Documentos recebidos | — |
+| Documentos recebidos | Apresentação 2027 (PDF) e flyer de rematrícula 2027, em 02/12/2026; ver [registro de recebimento](../3-documentos-da-escola/RECEBIDOS.md) |
 | Rascunho gerado em | — |
 | Aprovado por / data | — |
 | Implementado em (commit) | — |

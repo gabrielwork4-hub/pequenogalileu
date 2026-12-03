@@ -6,7 +6,7 @@
 | Lote | 2 — confiança |
 | Risco editorial | Moderado: história, equipe e documentos institucionais precisam ser verificáveis |
 | Quem aprova | Direção |
-| Estado | Aguardando documentos |
+| Estado | Fatos extraídos (parcial) |
 
 ## O que está no site hoje
 
@@ -23,16 +23,24 @@
 - Autorização de funcionamento vigente, se a direção quiser exibi-la, e como.
 - Um exemplo real de relação com famílias ou comunidade.
 - Links contextuais para as etapas, cada um acompanhado de um fato de confiança.
+- Decidir como apresentar a identidade cristã reformada, o Sistema Positivo e a eventual relação com o Colégio JJR.
+- Esclarecer a frase "desde o Berçário até o Ensino Médio" (página 2), que contradiz a capa e o flyer.
 
 ## Respostas aprovadas
+
+`[EXTRAÍDO]` = veio de documento da escola e falta o ok do responsável. `[CONFIRMAR]` = sem fonte.
 
 | Informação | Resposta aprovada | Fonte (documento) | Aprovada por / data |
 | --- | --- | --- | --- |
 | Ano de fundação e marcos publicáveis | `[CONFIRMAR]` | | |
-| Data-base da afirmação "25 anos" | `[CONFIRMAR]` | | |
+| Data-base da afirmação "25 anos" | `[EXTRAÍDO]` O flyer de rematrícula 2027 traz "Educação Infantil e Berçário · 25 anos". Falta o ano de fundação ou a data-base da conta. | Flyer de rematrícula 2027 | |
 | Pessoas a apresentar: nome, função, formação, autorização | `[CONFIRMAR]` | | |
 | Autorização de funcionamento (número, órgão, vigência) e forma de exibição | `[CONFIRMAR]` | | |
-| Exemplo real de relação com famílias ou comunidade | `[CONFIRMAR]` | | |
+| Exemplo real de relação com famílias ou comunidade | `[EXTRAÍDO]` Festa da Família (o texto a chama de "Festa das Cores"), Semana das Crianças, Mostra Cultural e Ação Global (valores sociais e solidariedade), Expo Galileu e Copinha Galileu. Falta data, periodicidade e quem participa. | Apresentação 2027, p.5 | |
+| Identidade confessional | `[EXTRAÍDO]` "Filosofia educacional cristã reformada" e "valores éticos, morais e cristãos" (p.2); Devocional entre os diferenciais (p.5). O arquivo da capa contém o texto "Educação baseada em Princípios Cristãos", que não aparece na página. O site atual não menciona nada disso. | Apresentação 2027, capa, p.2 e p.5 | |
+| Parcerias e marcas | `[EXTRAÍDO]` Sistema Positivo de Ensino (livros e plataforma digital); selo "+Positivo Escola de Educação Infantil"; PES English; Escola da Inteligência. A medalha com "Q" ao lado do logo (p.7) não está explicada: não usar antes de saber o que é. | Apresentação 2027, p.3, p.5 e p.7 | |
+| Etapas atendidas | Educação infantil, do Berçário ao Jardim II, segundo a capa e o flyer. A página 2 diz "desde o Berçário até o Ensino Médio": `[CONFIRMAR]` | Apresentação 2027, capa e p.2 | |
+| Relação com o Colégio JJR | `[CONFIRMAR]` O e-mail da secretaria usa o domínio colegiojjr.com.br. | Apresentação 2027, p.6 | |
 
 ## Proposta editorial
 
@@ -48,12 +56,13 @@
 - Nome, formação ou foto de profissional sem autorização individual.
 - Certificações ou autorizações sem documento.
 - Depoimentos sem consentimento documentado.
+- "Do Berçário ao Ensino Médio" e a medalha "Q" antes de a escola explicá-los.
 
 ## Registro
 
 | Item | Situação |
 | --- | --- |
-| Documentos recebidos | — |
+| Documentos recebidos | Apresentação 2027 (PDF) e flyer de rematrícula 2027, em 02/12/2026; ver [registro de recebimento](../3-documentos-da-escola/RECEBIDOS.md) |
 | Rascunho gerado em | — |
 | Aprovado por / data | — |
 | Implementado em (commit) | — |

@@ -30,6 +30,7 @@ Por isso:
 
 ## Depois que o documento chega
 
-1. Anote na ficha da página: nome do arquivo, data e quem entregou.
+1. Registre o arquivo em [RECEBIDOS.md](RECEBIDOS.md) e anote na ficha da página o nome do arquivo, a data e quem entregou.
 2. Extraia os fatos para a tabela "Respostas aprovadas" da ficha, citando o documento como fonte.
-3. Registre quem confirmou e quando. Sem isso, o fato continua `[CONFIRMAR]`.
+3. Registre quem confirmou e quando. Sem isso, o fato continua `[EXTRAÍDO]` ou `[CONFIRMAR]`.
+4. Contradições e lacunas vão para [CONFERENCIAS-COM-A-ESCOLA.md](CONFERENCIAS-COM-A-ESCOLA.md), que é a lista de perguntas para a escola.

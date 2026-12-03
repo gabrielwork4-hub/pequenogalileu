@@ -19,7 +19,7 @@ Descrição objetiva do que a página diz agora e do que é provisório.
 
 ## Respostas aprovadas
 
-Preencher a partir dos documentos. Sem fonte e sem aprovação, a resposta continua `[CONFIRMAR]` e não vai para o site.
+Preencher a partir dos documentos. `[EXTRAÍDO]` marca o que veio de um documento da escola e ainda precisa do ok do responsável; só depois de preencher "Aprovada por / data" o fato vale como aprovado. Sem fonte, a resposta continua `[CONFIRMAR]` e não vai para o site.
 
 | Informação | Resposta aprovada | Fonte (documento) | Aprovada por / data |
 | --- | --- | --- | --- |

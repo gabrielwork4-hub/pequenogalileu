@@ -6,7 +6,7 @@
 | Lote | 1 — percurso de visita |
 | Risco editorial | **Alto** nos trechos de sono, alimentação, higiene e segurança de bebês |
 | Quem aprova | Coordenação e responsável operacional competente; especialista quando houver orientação técnica |
-| Estado | Aguardando documentos |
+| Estado | Fatos extraídos (parcial) |
 
 ## O que está no site hoje
 
@@ -31,17 +31,20 @@
 
 ## Respostas aprovadas
 
+`[EXTRAÍDO]` = veio de documento da escola e falta o ok do responsável. `[CONFIRMAR]` = sem fonte.
+
 | Informação | Resposta aprovada | Fonte (documento) | Aprovada por / data |
 | --- | --- | --- | --- |
-| Idade mínima de ingresso e faixas do berçário | `[CONFIRMAR]` | | |
-| Nome dos grupos e critério de mudança de grupo | `[CONFIRMAR]` | | |
+| Idade mínima de ingresso e faixas do berçário | `[CONFIRMAR]` O material não informa a idade de nenhuma turma. | Apresentação 2027 | |
+| Nome dos grupos e critério de mudança de grupo | `[EXTRAÍDO]` Grupo "Berçário". Critério de mudança de grupo: `[CONFIRMAR]` | Apresentação 2027, capa e p.4 | |
 | Como funciona a adaptação (duração, participação da família) | `[CONFIRMAR]` | | |
 | Quem acompanha os bebês (função, não dados pessoais) | `[CONFIRMAR]` | | |
-| Alimentação: quem acompanha, como entram orientações individuais | `[CONFIRMAR]` | | |
+| Alimentação: quem acompanha, como entram orientações individuais | `[CONFIRMAR]` A tabela de 2027 lista almoço e jantar como serviço opcional, mas o material não diz como é feito no berçário. | Apresentação 2027, p.7 | |
 | Descanso e higiene: como são organizados | `[CONFIRMAR]` | | |
 | Como a família recebe informações do dia (canal e frequência) | `[CONFIRMAR]` | | |
-| Períodos e horários do berçário | `[CONFIRMAR]` | | |
+| Períodos e horários do berçário | `[EXTRAÍDO]` Meio período (manhã 08:00 às 12:00 ou tarde 13:00 às 17:00) e integral "à combinar", sem distinção por etapa. Confirmar se vale para o berçário. | Apresentação 2027, p.6 | |
 | Exemplo real de experiência (contexto, materiais, papel da equipe, observação) | `[CONFIRMAR]` | | |
+| Texto da escola sobre a etapa | `[EXTRAÍDO]` "No Berçário, cuidamos com carinho dos bebês, proporcionando um ambiente seguro e acolhedor. Com atividades sensoriais e estímulos gentis, nossos pequeninos começam a explorar o mundo ao seu redor, desenvolvendo laços afetivos essenciais." | Apresentação 2027, p.4 | |
 
 ## Proposta editorial
 
@@ -57,12 +60,13 @@
 - "Rotina individualizada" ou "adaptação respeitosa" como promessa sem a prática descrita.
 - Práticas de concorrentes (lactário, solário etc.) como se fossem do Galileu.
 - Prazo universal de adaptação.
+- "Ambiente seguro" como garantia: o texto da escola usa a expressão de modo descritivo; não ampliar para uma afirmação de segurança.
 
 ## Registro
 
 | Item | Situação |
 | --- | --- |
-| Documentos recebidos | — |
+| Documentos recebidos | Apresentação 2027 (PDF) e flyer de rematrícula 2027, em 02/12/2026; ver [registro de recebimento](../3-documentos-da-escola/RECEBIDOS.md) |
 | Rascunho gerado em | — |
 | Aprovado por / data | — |
 | Implementado em (commit) | — |

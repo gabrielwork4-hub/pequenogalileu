@@ -6,7 +6,7 @@
 | Lote | 2 — confiança |
 | Risco editorial | Moderado: foto de criança exige autorização; legenda errada sugere ambiente que não existe |
 | Quem aprova | Direção; coordenação para legendas |
-| Estado | Aguardando documentos (fotos reais já exibidas) |
+| Estado | Fatos extraídos (parcial); fotos reais já exibidas |
 
 ## O que está no site hoje
 
@@ -31,20 +31,22 @@ A sétima foto (`aluno-lupa-galileu.webp`) está no destaque da home. Os título
 - Entrada, saída, circulação, acessibilidade e orientações de acesso confirmadas.
 - **Autorização de uso de imagem** das fotos publicadas, especialmente as que mostram crianças (`aluno-lupa-galileu`, `alunos-computador`).
 - Atualizar os avisos "imagens ilustrativas" das etapas quando as autorizações estiverem registradas (ver [M-10](../2-modificacoes/REGISTRO-DE-MODIFICACOES.md)).
-- Fotos de fachada e entrada, e das áreas de alimentação e descanso, se existirem.
+- Fotos de fachada e entrada, e das áreas de alimentação e descanso, se existirem. A página 2 da apresentação mostra a placa "E.E.I. O Pequeno Galileu"; pedir o original em boa resolução.
 
 Antes das fotos novas, a direção pode enviar só o **inventário em texto** dos espaços, para evitar legendas genéricas.
 
 ## Respostas aprovadas
 
+`[EXTRAÍDO]` = veio de documento da escola e falta o ok do responsável. `[CONFIRMAR]` = sem fonte.
+
 | Informação | Resposta aprovada | Fonte (documento) | Aprovada por / data |
 | --- | --- | --- | --- |
-| Lista de ambientes existentes, com nome oficial e uso | `[CONFIRMAR]` | | |
+| Lista de ambientes existentes, com nome oficial e uso | `[CONFIRMAR]` O material não lista ambientes. Aparecem em foto a fachada com a placa (p.2) e salas e áreas externas em atividade (p.4 e p.5). | Apresentação 2027, p.2, p.4 e p.5 | |
 | Ambiente de cada foto já publicada | `[CONFIRMAR]` | | |
 | Etapas que usam cada ambiente | `[CONFIRMAR]` | | |
 | Acessibilidade e orientações de acesso | `[CONFIRMAR]` | | |
 | Autorização de imagem das fotos com crianças (existência, data, responsável) | `[CONFIRMAR]` | | |
-| Autor e direito de uso das fotos | `[CONFIRMAR]` | | |
+| Autor e direito de uso das fotos | `[CONFIRMAR]` O PDF reúne fotos da fachada e de crianças em atividade que podem ser fonte de imagens novas; direito de uso e autorização de imagem não constam. | Apresentação 2027 | |
 
 ## Proposta editorial
 
@@ -64,7 +66,7 @@ Antes das fotos novas, a direção pode enviar só o **inventário em texto** do
 
 | Item | Situação |
 | --- | --- |
-| Documentos recebidos | — |
+| Documentos recebidos | Apresentação 2027 (PDF) e flyer de rematrícula 2027, em 02/12/2026; ver [registro de recebimento](../3-documentos-da-escola/RECEBIDOS.md) |
 | Rascunho gerado em | — |
 | Aprovado por / data | — |
 | Implementado em (commit) | — |

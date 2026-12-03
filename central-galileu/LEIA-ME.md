@@ -10,14 +10,14 @@ Esta pasta reúne em um só lugar **a versão atual do site, o registro de tudo 
 | --- | --- | --- |
 | `1-versao-atual/` | Retrato do site hoje: o que está pronto, o que é provisório, como rodar e como gerar o pacote para a Área de Trabalho. | `VERSAO-ATUAL.md` |
 | `2-modificacoes/` | O que já foi feito (histórico) e o registro de cada mudança nova, com motivo, aprovação e commit. | `REGISTRO-DE-MODIFICACOES.md` |
-| `3-documentos-da-escola/` | Caixa de entrada dos documentos que a escola entrega, separada por tema. **Fica fora do repositório público.** | `CHECKLIST-DOCUMENTOS.md` |
+| `3-documentos-da-escola/` | Caixa de entrada dos documentos que a escola entrega, separada por tema, com o registro do que já chegou e as perguntas pendentes. **Os arquivos ficam fora do repositório público.** | `CONFERENCIAS-COM-A-ESCOLA.md` |
 | `4-conteudo-das-paginas/` | Uma ficha por página pendente: o que falta, de qual documento vem cada informação e o que não pode ser escrito. | `PAINEL.md` |
 | `5-referencias/` | Índice dos documentos de planejamento que já existem em `docs/` (arquitetura, briefing, auditoria etc.). | `INDICE.md` |
 
 ## Como trabalhamos, página por página
 
 1. **Documento chega** e vai para a subpasta do tema em `3-documentos-da-escola/`.
-2. **Extraímos os fatos** e os registramos na ficha da página (`4-conteudo-das-paginas/NN-pagina.md`), sempre com a fonte e quem aprovou.
+2. **Extraímos os fatos** e os registramos na ficha da página (`4-conteudo-das-paginas/NN-pagina.md`), sempre com a fonte. O fato entra como `[EXTRAÍDO]` e só vira aprovado quando a ficha registra quem aprovou e quando.
 3. **Geramos o texto** só com o que está documentado. O que ainda não tem fonte fica marcado como `[CONFIRMAR]` e não vai para o site.
 4. **A escola aprova** (direção, coordenação ou secretaria, conforme o assunto) e a data entra na ficha.
 5. **O texto entra no código** e a mudança é anotada em `2-modificacoes/REGISTRO-DE-MODIFICACOES.md`. O `PAINEL.md` é atualizado.

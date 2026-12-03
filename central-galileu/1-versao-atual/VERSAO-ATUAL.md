@@ -36,6 +36,8 @@
 | Horário | Segunda a sexta, das 7h às 19h | Não confirmado. |
 | Idades das etapas | Berçário "a partir de 4 meses", Maternal "1 a 3 anos", Pré-escola "3 a 5 anos" | Não confirmadas pela coordenação. |
 
+**O que o material da escola mostra (recebido em 02/12/2026):** o telefone fixo (11) 3719-1646 aparece igual em todo o material; o WhatsApp aparece com dois números diferentes; a escola informa períodos de meio período (8h às 12h ou 13h às 17h) e integral à combinar, e não o horário provisório do site; chama suas turmas de Berçário, Mini Maternal, Maternal I e II e Jardim I e II, sem informar idades. Detalhes e perguntas em [Conferências com a escola](../3-documentos-da-escola/CONFERENCIAS-COM-A-ESCOLA.md). O código **não foi alterado** por causa disso.
+
 ## Imagens e marca
 
 - **Fotos da escola:** 7 imagens em WebP (`public/images/escola/`), usadas na home e na galeria de espaços. Falta confirmar **autorização de uso**, legendas e identificação dos ambientes. Há fotos com crianças, o que exige autorização documentada.
