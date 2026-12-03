@@ -54,7 +54,7 @@ Marque `[x]` quando o documento estiver na pasta e a ficha da página atualizada
 | [ ] | Quem revisa textos de saúde, segurança, contrato e privacidade, e quem dá a aprovação final de cada página | 06 | Processo de aprovação, todas | Direção |
 | [ ] | Domínio oficial e responsável pelo acesso; lista de URLs do site antigo, se existir | 06 | Publicação, redirecionamentos | Responsável pelo site |
 | [ ] | Fotos originais de fachada, ambientes e áreas de brincar, alimentação e descanso | 07 | Início, etapas, escola, espaços | Direção |
-| [ ] | **Autorização de uso de imagem** de cada pessoa ou criança que aparece nas fotos já publicadas e nas novas | 07 | Todas que exibem fotos | Direção |
+| [~] | **Autorização de uso de imagem** de cada pessoa ou criança que aparece nas fotos já publicadas e nas novas *As duas fotos com crianças já publicadas estão autorizadas (03/12/2026). Faltam as fotos novas.* | 07 | Todas que exibem fotos | Direção |
 | [~] | Logo em vetor, cores e materiais institucionais oficiais *Logo e mascote aparecem no material. Falta o arquivo vetorial.* | 07 | Marca, imagem de compartilhamento | Direção |
 | [ ] | Depoimentos de famílias, **apenas** com consentimento documentado | 05 | Início, escola | Direção |
 | [ ] | Decisão sobre os três artigos: aprovar, revisar ou retirar; revisores por assunto | 06 | Blog | Coordenação |

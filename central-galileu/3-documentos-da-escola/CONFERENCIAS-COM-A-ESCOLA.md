@@ -34,7 +34,7 @@ As **perguntas 1 a 6** mudam o que será escrito em várias páginas e devem vir
 | 10 | **Valores** | Tabela de 2027 (p.7), chamada "Comunicado de rematrícula (anuidade escolar)", com mensalidade por modalidade, anuidade em 13 parcelas, material didático e alimentação. | **Decidido em 03/12/2026: não publicar valores.** |
 | 11 | **Diferenciais** | PES English (bilíngue), Escola da Inteligência, Devocional, Ballet, Musicalização, Judô, Culinária (p.5) e Sistema Positivo (p.3). | Cada um está incluído na mensalidade ou é cobrado à parte? Vale para quais turmas? Sem isso o site não pode listá-los sem risco de prometer o que é pago. **Situação:** o site lista as atividades e diz que turmas, horários e condições são informados pela secretaria. |
 | 12 | **Documentos de matrícula** | Lista na p.6, que inclui histórico escolar e carta de adimplência do colégio anterior. | Quais valem para quem entra pela primeira vez, no Berçário? Quando são pedidos? |
-| 13 | **Fotos** | O PDF tem fotos de crianças (capa, p.4 e p.5) e da fachada com a placa "E.E.I. O Pequeno Galileu" (p.2). | Existe autorização de imagem? Há os arquivos originais, em boa resolução? |
+| 13 | **Fotos** | O PDF tem fotos de crianças (capa, p.4 e p.5) e da fachada com a placa "E.E.I. O Pequeno Galileu" (p.2). | As duas fotos já no site estão autorizadas (03/12/2026). Para as fotos do PDF e as novas: existe autorização de imagem? Há os arquivos originais, em boa resolução? |
 
 ## C. O que o material não traz
 

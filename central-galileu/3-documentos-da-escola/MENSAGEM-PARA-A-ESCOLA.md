@@ -71,6 +71,6 @@ Cuidados: evitar nomes de crianças, listas ou telas com dados visíveis, person
 Qualquer foto em que a **criança apareça** só pode ir ao site com **autorização de imagem assinada** pelo responsável. Precisamos saber:
 
 - A escola já tem esse termo assinado, e de quais crianças?
-- Isso vale também para as fotos que **já estão no site** (a criança com a lupa e as crianças com os livros e notebooks)? Se não houver autorização, trocamos por outras.
+- As duas fotos que já estão no site (a criança com a lupa e as crianças com os livros e notebooks) estão autorizadas: não precisa responder sobre elas. A pergunta vale para as **fotos novas**.
 
 Pedimos apenas a confirmação de que existe. O documento assinado fica com a escola.

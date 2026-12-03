@@ -6,12 +6,12 @@ Tabela viva. Cada foto que entra no site passa por aqui. **Não registrar nomes 
 
 ## 1. Fotos que já estão no site
 
-Vistas em 03/12/2026. Quatro das sete mostram salas vazias; três mostram crianças.
+Vistas em 03/12/2026. Quatro das sete mostram salas vazias; três mostram crianças. **Autorização registrada em 03/12/2026** para as duas fotos com crianças que estão no site, por informação do responsável pelo site (as fotos foram enviadas à escola, que as autorizou). O termo assinado fica com a escola. A autorização vale só para estas duas: as fotos do PDF e as novas seguem pendentes.
 
 | Arquivo | O que mostra | Crianças | Onde está hoje | Autorização | Uso recomendado |
 | --- | --- | --- | --- | --- | --- |
-| `aluno-lupa-galileu.webp` | Menino com uma lupa na frente do rosto, na terra do jardim; camiseta com o logo da escola. Vertical. | Sim, rosto | Abertura da home | Pendente | Excelente para o Território de Aprendizagem. Manter só com autorização. |
-| `alunos-computador.webp` | Três crianças fazendo atividade na apostila, ao lado de notebooks. Vertical. | Sim, rostos parciais | Galeria de espaços | Pendente | Seção do Sistema Positivo e da tecnologia. Confirmar autorização. |
+| `aluno-lupa-galileu.webp` | Menino com uma lupa na frente do rosto, na terra do jardim; camiseta com o logo da escola. Vertical. | Sim, rosto | Abertura da home | Sim (03/12/2026) | Excelente para o Território de Aprendizagem. Foto enviada à escola e autorizada. |
+| `alunos-computador.webp` | Três crianças fazendo atividade na apostila, ao lado de notebooks. Vertical. | Sim, rostos parciais | Galeria de espaços | Sim (03/12/2026) | Seção do Sistema Positivo e da tecnologia. Foto enviada à escola e autorizada. |
 | `espaco-educacao-galileu.webp` | Espaço de faz de conta com mercadinho, feirinha e oficina, piso de quebra-cabeça. | Não | Home e galeria | Sem rosto | Espaços e vida na escola. Há um mural com personagens de terceiros ao fundo: evitar recortes que o destaquem. |
 | `sala-aula-galileu.webp` | Sala com parede de peças de montar e mesas pequenas. | Não | Galeria | Sem rosto | Identificar a turma que a usa. |
 | `sala-aula-lousa.webp` | Sala com lousa, estante de livros e jogos, tapete roxo. | Não | Galeria | Sem rosto | Cantinho de leitura. Mesma sala de `sala-rosa-galileu`. |

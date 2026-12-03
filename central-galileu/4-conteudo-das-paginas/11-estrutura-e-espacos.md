@@ -29,7 +29,7 @@ A sétima foto (`aluno-lupa-galileu.webp`) está no destaque da home. Os título
 - Dizer quais grupos usam cada ambiente e para quê (cuidado, brincar, alimentação, descanso, movimento).
 - Legendas que a coordenação aprove.
 - Entrada, saída, circulação, acessibilidade e orientações de acesso confirmadas.
-- **Autorização de uso de imagem** das fotos publicadas, especialmente as que mostram crianças (`aluno-lupa-galileu`, `alunos-computador`).
+- ~~Autorização de uso de imagem das fotos publicadas que mostram crianças (`aluno-lupa-galileu`, `alunos-computador`)~~ **Feita em 03/12/2026**, informada pelo responsável pelo site; falta a autorização das fotos novas.
 - Atualizar os avisos "imagens ilustrativas" das etapas quando as autorizações estiverem registradas (ver [M-10](../2-modificacoes/REGISTRO-DE-MODIFICACOES.md)).
 - Fotos de fachada e entrada, e das áreas de alimentação e descanso, se existirem. A página 2 da apresentação mostra a placa "E.E.I. O Pequeno Galileu"; pedir o original em boa resolução.
 
@@ -45,7 +45,7 @@ Antes das fotos novas, a direção pode enviar só o **inventário em texto** do
 | Ambiente de cada foto já publicada | `[CONFIRMAR]` | | |
 | Etapas que usam cada ambiente | `[CONFIRMAR]` | | |
 | Acessibilidade e orientações de acesso | `[CONFIRMAR]` | | |
-| Autorização de imagem das fotos com crianças (existência, data, responsável) | `[CONFIRMAR]` | | |
+| Autorização de imagem das duas fotos com crianças já publicadas | Autorizadas. Fotos enviadas à escola, que as autorizou (informado em 03/12/2026) | Responsável pelo site | |
 | Autor e direito de uso das fotos | `[CONFIRMAR]` O PDF reúne fotos da fachada e de crianças em atividade que podem ser fonte de imagens novas; direito de uso e autorização de imagem não constam. | Apresentação 2027 | |
 
 ## Proposta editorial

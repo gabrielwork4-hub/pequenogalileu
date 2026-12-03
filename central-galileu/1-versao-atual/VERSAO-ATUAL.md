@@ -75,7 +75,7 @@ Todos vêm do material recebido em 02/12/2026 e estão **como não confirmados**
 
 ## Imagens e marca
 
-- **Fotos:** 7 imagens em `src/assets/escola/`. Falta confirmar autorização de uso, legendas e a identificação dos ambientes. Há fotos com crianças.
+- **Fotos:** 7 imagens em `src/assets/escola/`. As duas fotos com crianças estão autorizadas (03/12/2026). Faltam legendas e a identificação dos ambientes; fotos novas dependem de autorização.
 - **Etapas sem foto própria** usam um banner com ícone, nunca a foto de outro ambiente. Quando houver a foto da etapa, basta indicá-la no componente `StageCard`.
 - **Componente `Photo`:** para usar uma foto nova, colocar o arquivo em `src/assets/escola/` e chamar o componente com o nome e o texto alternativo.
 - **Logo:** o texto curvo é cinza-escuro sobre fundo transparente e some em fundo escuro; no rodapé o logo fica num selo branco. O plano prevê a versão oficial com as letras em preto.
