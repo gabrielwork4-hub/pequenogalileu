@@ -11,6 +11,14 @@ Este é o documento-mãe. Os detalhes estão em quatro arquivos:
 | [03 SEO orgânico](03-seo-organico.md) | O que os dados de busca dizem, que página mira cada termo e o que fazer fora do site (Google Meu Negócio). |
 | [04 Inventário de fotos](04-inventario-de-fotos.md) | Tabela viva das fotos que já temos e das que vão chegar, com autorização e destino. |
 
+## Status da execução (03/12/2026)
+
+**Fase 1 concluída**, na branch `claude/beautiful-curie-y5l67a` (ainda não na `main`). Medido: home com LCP de 1.396 para 800 ms, imagens de 770 KB para 80 KB, zero pedidos a domínios externos, zero violações de acessibilidade em 17 rotas. O detalhe está em [Versão atual](../1-versao-atual/VERSAO-ATUAL.md) e no [registro de modificações](../2-modificacoes/REGISTRO-DE-MODIFICACOES.md) (M-01 a M-06, M-15 a M-18).
+
+Ficou de fora, de propósito: usar os componentes novos nas páginas (dependem de conteúdo aprovado), o formulário de visita (substituído pelo WhatsApp, D6) e apagar as imagens mock (M-07, aguarda confirmação).
+
+**Agora o caminho crítico é a fase 0**: as decisões D1 a D8, as conferências com a escola e as fotos novas.
+
 ## 1. O que os dados mudaram
 
 1. **A demanda está em termos genéricos que o Google responde com o mapa.** "creche" (20 mil buscas/mês no Brasil), "berçário" (3,3 mil), "escola infantil" (2,4 mil) e "berçário perto de mim" (mil) trazem o bloco de mapa na página de resultados. Quem aparece ali é decidido sobretudo pelo **perfil no Google Meu Negócio**, não por uma página do site. O site precisa **sustentar** esse perfil (dados iguais, fotos, links) e **converter** quem chega dele.

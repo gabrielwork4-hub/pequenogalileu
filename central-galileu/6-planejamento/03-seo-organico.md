@@ -105,7 +105,7 @@ Cada termo principal vai no **H1, no título da página, na descrição e no com
 - Nada de alegações sem fonte (ver [conteúdo sensível](../../docs/conteudo-sensivel-ymyl.md)).
 
 ### Dados estruturados
-Hoje a home declara apenas nome, endereço genérico e região. No lançamento, com os dados aprovados, completar o tipo `Preschool` com: endereço completo, telefone, e-mail público, horário (`openingHoursSpecification`), `sameAs` (Instagram e perfil do Google), logo, imagem da fachada e área atendida; `foundingDate` só com o ano de fundação confirmado. Usar também trilha de navegação (`BreadcrumbList`). O Google restringiu os resultados enriquecidos de perguntas frequentes a poucos tipos de site em 2023; o ganho está nas respostas visíveis, não no marcador.
+**Já implementado:** a home gera o tipo `Preschool` por `src/lib/schema.ts`, que só inclui campos marcados como confirmados; ao confirmar os dados no lançamento passam a sair sozinhos o endereço de rua, o telefone, o e-mail e o Instagram (`sameAs`). Todas as páginas internas têm trilha de navegação (`BreadcrumbList`). **Ainda faltam**, e entram quando houver dado confirmado: horário (`openingHoursSpecification`), o perfil do Google em `sameAs`, imagem da fachada e `foundingDate` (só com o ano de fundação confirmado). O Google restringiu os resultados enriquecidos de perguntas frequentes a poucos tipos de site em 2023; o ganho está nas respostas visíveis, não no marcador.
 
 ### Imagens
 - Fotos em WebP, com tamanhos responsivos, `width` e `height`, texto alternativo descritivo e carregamento tardio fora da primeira dobra. Avaliar o processamento de imagens do próprio Astro.
@@ -118,7 +118,7 @@ O site é estático e leve. Medir **LCP, INP e CLS** antes de lançar, principal
 Seguir a [matriz do plano editorial](../../docs/plano-editorial-e-clusters.md), com três acréscimos: home e etapas ligam ao guia de etapas; a página da escola cristã é ligada pela home, por A escola e pela proposta; e toda página termina com o convite ao WhatsApp.
 
 ### Lançamento (não esquecer)
-- O `astro.config.mjs` publica hoje com `base: '/pequenogalileu'` sempre que roda no GitHub Actions, e o `BaseLayout` trata essa base como prévia e mantém `noindex`. **Para o domínio oficial, publicar com `base: '/'` e `site.preview: false`.** Sem isso, o site fica invisível ao Google.
+- **Um único interruptor** (`site.config.json`, campo `preview`) controla o lançamento: com `false`, o site publica na raiz do domínio e fica indexável, e o build só passa se todos os dados de `src/data/site.ts` estiverem confirmados. Enquanto estiver `true`, o site fica invisível ao Google, de propósito.
 - Conferir `robots.txt`, `sitemap-index.xml` e as URLs canônicas já com o domínio final.
 - Verificar o domínio no Search Console e enviar o sitemap.
 - O GitHub Pages não faz redirecionamento permanente (301). Se houver páginas antigas a redirecionar, avaliar outra hospedagem ou aceitar um aviso na própria página antiga. Como o domínio não tem posições hoje, a prioridade é **atualizar o link do perfil do Google** para a nova home.

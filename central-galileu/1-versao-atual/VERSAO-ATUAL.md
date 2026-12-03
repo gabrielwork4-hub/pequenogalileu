@@ -1,49 +1,67 @@
 # Versão atual do site
 
-**Registrada em:** 02/12/2026 · **Versão:** `2f336b4` — "refine homepage contrast", de 13/11/2026 · **Branch:** `main` (igual a `origin/main`)
+**Registrada em:** 03/12/2026 · **Branch de trabalho:** `claude/beautiful-curie-y5l67a` · **Último commit:** `b71189d`
+
+> **Atenção:** a `main` continua em `2f336b4` (13/11/2026). O GitHub Pages publica a partir da `main`, então **a prévia pública ainda não mostra** nada do que está descrito abaixo. As mudanças ficam na branch de trabalho até você decidir juntá-las à `main`.
 
 ## Verificação feita nesta data
 
 | Teste | Resultado |
 | --- | --- |
-| `npm ci` + `npm run build` | Passou: 19 páginas HTML geradas, além de `robots.txt`, `rss.xml` e `sitemap-index.xml`. |
-| `npm run check` (tipos Astro/TypeScript) | Passou: 27 arquivos, 0 erros, 0 avisos, 0 sugestões. |
-| Prévia publicada no GitHub Pages | **Não verificada.** O workflow publica ao receber push na `main`; esta sessão não conseguiu consultar o estado da publicação. |
+| `npm run build` | Passou: 19 páginas HTML, além de `robots.txt`, `rss.xml` e `sitemap-index.xml`. A rota de guia de componentes não é gerada. |
+| `npm run check` (tipos) | 0 erros, 0 avisos, 0 sugestões (30 arquivos). |
+| Acessibilidade (axe-core, WCAG 2.1 A e AA e boas práticas) | **0 violações** em 17 rotas, em celular e desktop. Antes: 2 (contraste do rodapé; nome do link da marca). |
+| Link "Pular para o conteúdo" | Funciona com o teclado. |
+| Desempenho (celular simulado, rede Slow 4G, CPU 4x) | Home: LCP de 1.396 ms para **800 ms**; imagens de 770 KB para **80 KB**. Berçário: imagens de 710 KB para **25 KB**. Pedidos a domínios externos: de 2 para **0**. |
+| Cenários de lançamento (cópias descartáveis) | Com `preview: false` e dados não confirmados o build **falha**; com tudo confirmado publica na raiz com `index,follow`; com contato confirmado o WhatsApp e o telefone aparecem. |
+| Prévia publicada no GitHub Pages | Não verificada (e, como a `main` não mudou, ela não reflete esta versão). |
 
 ## Tecnologia
 
-- **Astro 5**, saída estática, TypeScript, CSS próprio (`src/styles/global.css` e `brand-refinement.css`). Não há banco de dados nem servidor.
-- **Publicação:** `.github/workflows/deploy-pages.yml` publica a prévia no GitHub Pages a cada push na `main`. O endereço oficial previsto é `https://www.opequenogalileu.com` (campo `site.url`); o domínio ainda não é o destino da publicação.
-- **Dados centrais** do site ficam em `src/data/site.ts`: contatos, navegação, texto das três etapas e lista de artigos.
+- **Astro 5**, saída estática, TypeScript. Sem banco de dados nem servidor.
+- **Fontes** Literata e Plus Jakarta Sans hospedadas junto do site (`@fontsource`), com pré-carregamento. O site não faz mais pedidos ao Google Fonts.
+- **Imagens** processadas no build (`astro:assets`): fotos em `src/assets/escola/` e logo em `src/assets/logo-galileu.png`, publicados em WebP e em vários tamanhos.
+- **Publicação:** `.github/workflows/deploy-pages.yml` publica no GitHub Pages a cada push na `main`.
 
-## Estado de prontidão
+## Como o lançamento funciona
 
-| Chave ou comportamento | Hoje | Significado |
+Existe **um interruptor**: `site.config.json`, campo `"preview"`.
+
+| `preview` | O que acontece |
+| --- | --- |
+| `true` (hoje) | Prévia. `noindex`, avisos de dados provisórios e, no GitHub Actions, publicação em `/pequenogalileu`. |
+| `false` | Site oficial. Publica na raiz do domínio, indexável. **O build só passa se todos os dados de `src/data/site.ts` estiverem com `confirmed: true`.** |
+
+Para lançar: confirmar cada dado em `src/data/site.ts` (campo `confirmed`), preencher o WhatsApp certo, trocar `preview` para `false`, apontar o domínio no GitHub Pages e conferir. A lista completa está em [03 SEO orgânico](../6-planejamento/03-seo-organico.md), seção "Lançamento".
+
+## Dados da escola e confirmação
+
+Todos vêm do material recebido em 02/12/2026 e estão **como não confirmados**. Telefone, WhatsApp e e-mail só aparecem no site, e o botão de WhatsApp só liga, quando os três estiverem confirmados.
+
+| Dado | Valor no código | Observação |
 | --- | --- | --- |
-| `site.preview` | `true` | O site inteiro sai com `noindex` e mostra "Prévia com informações provisórias" no topo e no rodapé. |
-| `site.contactReady` | `false` | Telefone, WhatsApp e e-mail não são exibidos nem clicáveis; aparece "Canais em validação com a escola". |
-| Formulário de visita | Desativado | O botão está bloqueado e nenhum dado é enviado. |
-| Artigos do blog | 3 rascunhos | Ficam com `noindex` e fora do RSS e do sitemap. Os três cartões de rascunho ainda aparecem na home. |
+| Telefone | (11) 3719-1646 | Igual em todo o material. |
+| WhatsApp | vazio | Dois números diferentes no material; aguardando a escola. |
+| E-mail | secretariagalileu@colegiojjr.com.br | Domínio do Colégio JJR; confirmar se é o público. |
+| Endereço | Rua Miguel Sevílio, 175 — Rio Pequeno, São Paulo/SP | Falta CEP e complemento. |
+| Horário | Meio período (manhã 8h às 12h ou tarde 13h às 17h); integral a combinar | O "7h às 19h" antigo foi removido. |
+| Instagram | @o_pequenogalileu | |
+| Idades das etapas | "A partir de 4 meses", "1 a 3 anos", "3 a 5 anos" | Continuam provisórias: o material não informa idades. |
 
-## Dados que ainda são provisórios no código
+## O que foi construído (fase 1 do planejamento)
 
-| Dado | Valor no código | Situação |
-| --- | --- | --- |
-| Telefone | `(11) 9999-9999` | Fictício. |
-| WhatsApp | `5511999999999` | Fictício. |
-| E-mail | `contato@opequenogalileu.com.br` | Não confirmado. |
-| Endereço | Rua Miguel Sevílio, 175 — Rio Pequeno, São Paulo/SP | Observado em perfis públicos; falta CEP, complemento e confirmação da escola. |
-| Horário | Segunda a sexta, das 7h às 19h | Não confirmado. |
-| Idades das etapas | Berçário "a partir de 4 meses", Maternal "1 a 3 anos", Pré-escola "3 a 5 anos" | Não confirmadas pela coordenação. |
-
-**O que o material da escola mostra (recebido em 02/12/2026):** o telefone fixo (11) 3719-1646 aparece igual em todo o material; o WhatsApp aparece com dois números diferentes; a escola informa períodos de meio período (8h às 12h ou 13h às 17h) e integral à combinar, e não o horário provisório do site; chama suas turmas de Berçário, Mini Maternal, Maternal I e II e Jardim I e II, sem informar idades. Detalhes e perguntas em [Conferências com a escola](../3-documentos-da-escola/CONFERENCIAS-COM-A-ESCOLA.md). O código **não foi alterado** por causa disso.
+- Limpeza: rascunhos fora da home, bloco interno fora da proposta, convites no contato.
+- Dados com confirmação e interruptor de lançamento (acima).
+- **WhatsApp pronto e desligado:** botão flutuante, convite final e `/agendar-visita` usam um link com mensagem que cita a página de origem ("Vi a página do Berçário…"). Enquanto desligado, a prévia é idêntica à anterior.
+- Dados estruturados (`Preschool` e trilha de navegação) que só emitem campos confirmados; favicon e ícones; metadados de compartilhamento com imagem JPG de 1200 × 630.
+- Componentes novos, ainda não usados nas páginas: faixa de confiança, cartão de etapa, grade de atividades, galeria de eventos. Para vê-los: `npm run dev` e abrir `/dev/componentes` (só existe em desenvolvimento).
 
 ## Imagens e marca
 
-- **Fotos da escola:** 7 imagens em WebP (`src/assets/escola/`, publicadas em vários tamanhos pelo componente `Photo`), usadas na home e na galeria de espaços. Falta confirmar **autorização de uso**, legendas e identificação dos ambientes. Há fotos com crianças, o que exige autorização documentada.
-- **Logo:** `src/assets/logo-galileu.png` (o build gera as versões pequenas; o original pesa 710 KB). O plano prevê escurecer as letras apagadas, sem mexer no menino nem na composição.
-- **Imagens mock sem uso:** `public/images/mocks/home-mock-1..4.jpg` não são mais referenciadas por nenhuma página.
-- **Imagem de compartilhamento (redes sociais):** é o `public/og-default.jpg` (1200 × 630), com a foto de uma sala sem crianças, o logo e o nome da escola.
+- **Fotos:** 7 imagens em `src/assets/escola/`. Falta confirmar autorização de uso, legendas e a identificação dos ambientes. Há fotos com crianças.
+- **Componente `Photo`:** para usar uma foto nova, colocar o arquivo em `src/assets/escola/` e chamar o componente com o nome e o texto alternativo.
+- **Logo:** o texto curvo é cinza-escuro sobre fundo transparente, e some em fundo escuro. No rodapé o logo fica num selo branco. O plano prevê a versão oficial com as letras em preto.
+- **Imagens mock sem uso:** `public/images/mocks/home-mock-1..4.jpg` continuam no projeto (ver M-07).
 
 ## Mapa das páginas
 
@@ -69,7 +87,7 @@
 
 ```bash
 npm ci
-npm run dev      # abre em http://localhost:4321
+npm run dev      # abre em http://localhost:4321 ; guia de componentes em /dev/componentes
 npm run build    # gera a pasta dist/
 npm run check    # confere tipos
 ```

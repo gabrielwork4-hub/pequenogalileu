@@ -10,27 +10,31 @@ Levantadas na [auditoria](../../docs/auditoria-blocos-e-enriquecimento.md) e no 
 
 | ID | Página | Modificação | Motivo | Situação | Depende de |
 | --- | --- | --- | --- | --- | --- |
-| M-01 | Início | Retirar da home os três cartões de artigos em rascunho ("Rascunho editorial · Ler rascunho"). | O plano pede que rascunhos fiquem fora da home até a aprovação editorial. | Pode avançar | — |
-| M-02 | Proposta pedagógica | Remover o bloco "O que vamos documentar", que é instrução interna exibida ao público. | A auditoria o classifica como pendente; ele fala do processo de produção, não da escola. | Pode avançar | — |
-| M-03 | Contato | Acrescentar link e chamada para solicitar visita e conhecer matrículas. | A auditoria aponta o encaminhamento como ausente. | Pode avançar | — |
-| M-04 | Formulário de visita | Preparar estados de envio, sucesso e erro, sem ativar o envio de dados. | Permite adiantar a interface enquanto o canal é definido. | Pode avançar | — |
-| M-05 | Todas | Reunir as respostas aprovadas numa fonte única (`src/data/site.ts`) e fazer as páginas lerem dela. | Evita divergência entre páginas. | Pode avançar | — |
-| M-06 | Todas | Revisar acessibilidade básica: navegação por teclado, contraste e telas móveis. | O plano lista como item que avança enquanto a escola responde. | Pode avançar | — |
+| M-01 | Início | Retirar da home os três cartões de artigos em rascunho ("Rascunho editorial · Ler rascunho"). | O plano pede que rascunhos fiquem fora da home até a aprovação editorial. | Feita (`1d318da`) | — |
+| M-02 | Proposta pedagógica | Remover o bloco "O que vamos documentar", que é instrução interna exibida ao público. | A auditoria o classifica como pendente; ele fala do processo de produção, não da escola. | Feita (`1d318da`) | — |
+| M-03 | Contato | Acrescentar link e chamada para solicitar visita e conhecer matrículas. | A auditoria aponta o encaminhamento como ausente. | Feita (`1d318da`) | — |
+| M-04 | Formulário de visita | Preparar estados de envio, sucesso e erro, sem ativar o envio de dados. | Permite adiantar a interface enquanto o canal é definido. | Substituída: o WhatsApp vem primeiro (D6). A interface do formulário só será feita se a escola optar por ele | — |
+| M-05 | Todas | Reunir as respostas aprovadas numa fonte única (`src/data/site.ts`) e fazer as páginas lerem dela. | Evita divergência entre páginas. | Feita (`e9facda`) | — |
+| M-06 | Todas | Revisar acessibilidade básica: navegação por teclado, contraste e telas móveis. | O plano lista como item que avança enquanto a escola responde. | Feita em parte (`edf626d`): 0 violações no axe e link de pular; falta conferir com leitor de tela | — |
 | M-07 | Projeto | Remover as imagens mock sem uso em `public/images/mocks/`. | Nenhuma página as referencia mais. | Pode avançar | Confirmar que a escola não precisa delas como referência |
 | M-08 | Home | Reescrever frases abstratas ("Presença que acolhe", "Uma escola na escala da infância") com fatos e cenas reais. | Diretriz de revitalização editorial do plano. | Depende | Fichas 01, 09 e 10 |
 | M-09 | Home | Incluir bloco de localização, rota e duas ou três respostas curtas antes do convite final. | Previsto na arquitetura e ainda ausente. | Depende | Endereço e horários confirmados (ficha 07) |
 | M-10 | Etapas e A escola | Atualizar os avisos de "imagens ilustrativas / fotos provisórias" quando as fotos forem autorizadas. | Hoje os avisos contradizem as fotos reais já exibidas. | Depende | Autorização de uso (briefing §7) |
 | M-11 | Dados centrais | Trocar telefone, WhatsApp, e-mail, endereço completo, horário e idades pelos valores aprovados; ligar `contactReady`. | Remover tudo o que é provisório. | Depende | Fichas 02 a 07 |
-| M-12 | Marca | Escurecer as letras apagadas do logo. (A imagem de compartilhamento já foi trocada por `og-default.jpg`.) | Decisão de marca registrada no plano. | Depende | Logo oficial e aprovação da direção |
+| M-12 | Marca | Escurecer as letras apagadas do logo. (A imagem de compartilhamento já foi trocada por `og-default.jpg`.) | Decisão de marca registrada no plano. | Depende (a imagem de compartilhamento já foi feita) | Logo oficial e aprovação da direção |
 | M-13 | Lançamento | Desligar `preview`, habilitar canais, conferir domínio, sitemap, RSS e indexação. | Etapa 10 do plano. | Depende | Todas as fichas aprovadas |
 | M-14 | Início, menu, etapas | Alinhar os nomes das etapas aos da escola (Berçário, Mini Maternal, Maternal I e II, Jardim I e II) e decidir o destino de `/maternal` e `/pre-escola`. | A Apresentação 2027 usa nomes diferentes dos do site. | Depende | [Conferências](../3-documentos-da-escola/CONFERENCIAS-COM-A-ESCOLA.md) 2 e 9 |
-| M-15 | Dados centrais | Remover ou confirmar o horário provisório de `site.openingHours` ("segunda a sexta, das 7h às 19h"). Hoje só aparece quando `preview` for desligado. | Nenhum material da escola o traz; a escola informa meio período das 8h às 12h e das 13h às 17h, e integral à combinar. | Depende | Conferência 6 |
+| M-15 | Dados centrais | Remover ou confirmar o horário provisório de `site.openingHours` ("segunda a sexta, das 7h às 19h"). Hoje só aparece quando `preview` for desligado. | Nenhum material da escola o traz; a escola informa meio período das 8h às 12h e das 13h às 17h, e integral à combinar. | Feita em parte (`e9facda`): o horário agora é o que o material informa, não confirmado | Conferência 6 |
 | M-16 | Início, A escola, Proposta | Incluir a identidade cristã reformada, o Sistema Positivo e os diferenciais declarados pela escola. | O site atual os omite, e são parte do que a família considera ao escolher. | Depende | Conferências 8 e 11 |
 
 ## Modificações realizadas a partir de agora
 
 | ID | Data | Página(s) | O que mudou | Motivo ou documento de origem | Aprovado por | Commit |
 | --- | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | — | — | — |
+| M-01, M-02, M-03 | 03/12/2026 | Início, Proposta, Contato | Rascunhos fora da home; bloco interno fora da proposta; convites à visita e às matrículas no contato. | Fase 1 do planejamento | Você ("Segue", 03/12/2026) | `1d318da` |
+| M-05, M-15 | 03/12/2026 | Dados centrais, WhatsApp, agendar visita, rodapé | Dados com `confirmed` e fonte; interruptor `site.config.json`; WhatsApp pronto e desligado com mensagem por página; horário do material no lugar do provisório. | Fase 1 | Você ("Segue") | `e9facda` |
+| M-16 | 03/12/2026 | Todas | Fontes locais; logo e fotos em tamanhos responsivos; imagem de compartilhamento JPG; correção do cartão cortado na home. Home: LCP 1.396 para 800 ms. | Fase 1 (desempenho) | Você ("Segue") | `df176b7` |
+| M-17 | 03/12/2026 | Todas | Dados estruturados `Preschool` e trilha de navegação; favicon e ícones; link de pular; contraste do rodapé; nome acessível da marca. Axe: 2 violações para 0. | Fase 1 (SEO técnico e acessibilidade) | Você ("Segue") | `edf626d` |
+| M-18 | 03/12/2026 | Nenhuma (componentes) | Faixa de confiança, cartão de etapa, grade de atividades e galeria de eventos, mostrados em `/dev/componentes` só em desenvolvimento. | Fase 1 (componentes) | Você ("Segue") | `b71189d` |
 
 *(Copie a linha acima a cada nova mudança.)*
