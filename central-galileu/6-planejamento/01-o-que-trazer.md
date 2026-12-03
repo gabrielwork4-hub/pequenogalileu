@@ -4,7 +4,7 @@ Inventário de tudo o que o material da escola oferece (Apresentação 2027 e fl
 
 ## Situação em 03/12/2026
 
-O site passou a seguir a linha do informativo (commit `afa1e52`, na branch de trabalho). **Já entraram:** lema, identidade cristã, Sistema Positivo, as quatro etapas, Território de Aprendizagem, eventos, atividades e diferenciais, períodos e documentos da matrícula, contato. **Ficaram de fora, de propósito:** valores, "25 anos", "Ensino Médio", a frase de culinária sobre alimentação. **Ainda dependem da escola:** idades, equipe, ano de fundação, WhatsApp e fotos. A página `/escola-crista` e o guia de etapas continuam adiados.
+O site passou a seguir a linha do informativo (commit `afa1e52`, hoje na `main`). **Já entraram:** lema, identidade cristã, Sistema Positivo, as quatro etapas, Território de Aprendizagem, eventos, atividades e diferenciais, períodos e documentos da matrícula, contato. **Ficaram de fora, de propósito:** valores, "25 anos", "Ensino Médio", a frase de culinária sobre alimentação. **Ainda dependem da escola:** idades, equipe, ano de fundação, WhatsApp e fotos. A página `/escola-crista` e o guia de etapas continuam adiados.
 
 **Estado:** `Pronto` = material suficiente, só falta aprovação · `Parcial` = falta um dado · `Decisão` = depende de escolha da direção.
 

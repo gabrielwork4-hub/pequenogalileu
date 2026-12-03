@@ -5,7 +5,7 @@ Visão única do que falta em cada página. Atualize a coluna **Estado** sempre 
 **Estados:** `Aguardando documentos` → `Fatos extraídos` → `Texto gerado` (aguarda aprovação) → `Aprovado` → `No site`.
 **Marcas nas fichas:** `[EXTRAÍDO]` veio de documento da escola e falta o ok do responsável; `[CONFIRMAR]` não tem fonte.
 
-**Posição em 03/12/2026:** o site passou a seguir a linha do informativo da escola (Apresentação 2027). Os textos das páginas abaixo marcadas como `Texto gerado` estão no código, na branch de trabalho, **ainda não na `main`** e **ainda sem aprovação da direção**. **Valores não serão publicados** (decisão de 03/12/2026). Contradições e pendências do material estão em [Conferências com a escola](../3-documentos-da-escola/CONFERENCIAS-COM-A-ESCOLA.md).
+**Posição em 03/12/2026:** o site passou a seguir a linha do informativo da escola (Apresentação 2027). Os textos das páginas abaixo marcadas como `Texto gerado` estão **na `main` e na prévia publicada** (com `noindex`), mas **ainda sem aprovação da direção**. **Valores não serão publicados** (decisão de 03/12/2026). Contradições e pendências do material estão em [Conferências com a escola](../3-documentos-da-escola/CONFERENCIAS-COM-A-ESCOLA.md).
 
 ## Páginas
 

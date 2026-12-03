@@ -13,7 +13,7 @@ Este é o documento-mãe. Os detalhes estão em quatro arquivos:
 
 ## Status da execução (03/12/2026)
 
-**Fase 1 concluída**, na branch `claude/beautiful-curie-y5l67a` (ainda não na `main`). Medido: home com LCP de 1.396 para 800 ms, imagens de 770 KB para 80 KB, zero pedidos a domínios externos, zero violações de acessibilidade em 17 rotas. O detalhe está em [Versão atual](../1-versao-atual/VERSAO-ATUAL.md) e no [registro de modificações](../2-modificacoes/REGISTRO-DE-MODIFICACOES.md) (M-01 a M-06, M-08, M-10, M-14 a M-16 e M-19 a M-22).
+**Fase 1 concluída e publicada na `main` em 03/12/2026** (prévia no GitHub Pages, com `noindex`). Medido: home com LCP de 1.396 para 800 ms, imagens de 770 KB para 80 KB, zero pedidos a domínios externos, zero violações de acessibilidade em 17 rotas. O detalhe está em [Versão atual](../1-versao-atual/VERSAO-ATUAL.md) e no [registro de modificações](../2-modificacoes/REGISTRO-DE-MODIFICACOES.md) (M-01 a M-06, M-08, M-10, M-14 a M-16 e M-19 a M-22).
 
 Ficou de fora, de propósito: usar os componentes novos nas páginas (dependem de conteúdo aprovado), o formulário de visita (substituído pelo WhatsApp, D6) e apagar as imagens mock (M-07, aguarda confirmação).
 

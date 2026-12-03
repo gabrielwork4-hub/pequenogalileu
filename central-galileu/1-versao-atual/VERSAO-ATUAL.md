@@ -1,8 +1,8 @@
 # Versão atual do site
 
-**Registrada em:** 03/12/2026 · **Branch de trabalho:** `claude/beautiful-curie-y5l67a` · **Último commit de código:** `afa1e52`
+**Registrada em:** 03/12/2026 · **Publicado na `main` em 03/12/2026:** `6040d99` (branch de trabalho: `claude/beautiful-curie-y5l67a`) · **Último commit de código:** `afa1e52`
 
-> **Atenção:** a `main` continua em `2f336b4` (13/11/2026). O GitHub Pages publica a partir da `main`, então **a prévia pública ainda não mostra** nada do que está descrito abaixo. As mudanças ficam na branch de trabalho até você decidir juntá-las à `main`.
+> **Publicação:** em 03/12/2026 a `main` foi atualizada (`2f336b4` para `6040d99`) e o GitHub Actions publicou a prévia em `https://gabrielwork4-hub.github.io/pequenogalileu/`. O deploy terminou com sucesso. A prévia continua com `noindex` e com o aviso "Prévia com informações provisórias". Os textos ainda **não têm aprovação da direção**.
 
 ## Verificação feita nesta data
 
@@ -15,7 +15,8 @@
 | Varredura do site gerado | Nenhum valor em reais, nenhuma idade provisória e nenhum dos trechos que ficaram de fora (ver abaixo). |
 | Desempenho (celular simulado, rede Slow 4G, CPU 4x) | Home: LCP de 1.396 ms para cerca de **850 ms**; imagens de 770 KB para **80 KB**; **0** pedidos a domínios externos; CLS de **0,0015**. |
 | Cenários de lançamento (cópias descartáveis) | Com `preview: false` e dados não confirmados o build **falha**; com tudo confirmado publica na raiz com `index,follow`; com contato confirmado o WhatsApp e o telefone aparecem. |
-| Prévia publicada no GitHub Pages | Não verificada (e, como a `main` não mudou, ela não reflete esta versão). |
+| Simulação do build do GitHub Actions (subpasta `/pequenogalileu`) | 22 rotas e 114 arquivos percorridos em navegador: **0** erros de rede, de console ou imagens quebradas; 966 links internos e âncoras sem quebra; a imagem de compartilhamento aponta para o endereço da prévia. |
+| Deploy no GitHub Pages | Fluxo "Publicar prévia no GitHub Pages": build e deploy **com sucesso** ("Reported success"). Não consegui abrir o endereço a partir da sessão (o proxy bloqueia o `github.io`); a confirmação é a do relatório do deploy. |
 
 ## O site na linha do informativo
 
@@ -33,6 +34,10 @@ Decisão de 03/12/2026: **valores não serão publicados** e a estrutura segue o
 | Contato | `/contato` e rodapé |
 
 **Textos da escola, com ajustes.** Corrigi digitação e deixei de fora: valores, "do Berçário ao Ensino Médio", "25 anos" (sem ano de fundação), o superlativo sobre o Positivo ("um dos mais completos do Brasil"), a frase de culinária sobre "relação saudável com a alimentação" (tema de saúde) e o nome "Festa das Cores". Ainda **não têm aprovação da direção**.
+
+## Observação sobre o fluxo interno do GitHub
+
+Em cada envio à `main` aparece uma segunda execução, "pages build and deployment", que **falha** no passo "Build with Jekyll" (o Jekyll tenta ler os arquivos `.astro`). Isso acontece desde 02/10/2026 (6 de 6 execuções) e **não afeta a publicação**, que é feita pelo nosso fluxo. Para encerrar o ruído, o dono do repositório pode trocar em Settings, Pages, Source, para "GitHub Actions". **Não adicionar um arquivo `.nojekyll`:** com a origem atual, isso faria o GitHub publicar os arquivos brutos do repositório por cima do site.
 
 ## Tecnologia
 

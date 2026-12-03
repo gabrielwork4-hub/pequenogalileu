@@ -52,4 +52,4 @@ Página nova, que reúne o que o informativo traz em "Acontece no Galileu" e em 
 | Documentos recebidos | Apresentação 2027 (PDF), p.5; ver [registro de recebimento](../3-documentos-da-escola/RECEBIDOS.md) |
 | Rascunho gerado em | 03/12/2026, no código (`afa1e52`) |
 | Aprovado por / data | — |
-| Implementado em (commit) | `afa1e52`, na branch de trabalho (não está na `main`) |
+| Implementado em (commit) | `afa1e52`; na `main` e na prévia publicada desde 03/12/2026 (`noindex`) |
