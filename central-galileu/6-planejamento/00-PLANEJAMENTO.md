@@ -13,11 +13,24 @@ Este é o documento-mãe. Os detalhes estão em quatro arquivos:
 
 ## Status da execução (03/12/2026)
 
-**Fase 1 concluída**, na branch `claude/beautiful-curie-y5l67a` (ainda não na `main`). Medido: home com LCP de 1.396 para 800 ms, imagens de 770 KB para 80 KB, zero pedidos a domínios externos, zero violações de acessibilidade em 17 rotas. O detalhe está em [Versão atual](../1-versao-atual/VERSAO-ATUAL.md) e no [registro de modificações](../2-modificacoes/REGISTRO-DE-MODIFICACOES.md) (M-01 a M-06, M-15 a M-18).
+**Fase 1 concluída**, na branch `claude/beautiful-curie-y5l67a` (ainda não na `main`). Medido: home com LCP de 1.396 para 800 ms, imagens de 770 KB para 80 KB, zero pedidos a domínios externos, zero violações de acessibilidade em 17 rotas. O detalhe está em [Versão atual](../1-versao-atual/VERSAO-ATUAL.md) e no [registro de modificações](../2-modificacoes/REGISTRO-DE-MODIFICACOES.md) (M-01 a M-06, M-08, M-10, M-14 a M-16 e M-19 a M-22).
 
 Ficou de fora, de propósito: usar os componentes novos nas páginas (dependem de conteúdo aprovado), o formulário de visita (substituído pelo WhatsApp, D6) e apagar as imagens mock (M-07, aguarda confirmação).
 
 **Agora o caminho crítico é a fase 0**: as decisões D1 a D8, as conferências com a escola e as fotos novas.
+
+## Decisões registradas (03/12/2026)
+
+Você decidiu que **valores não serão publicados** e que o site **segue a linha do informativo** da escola. Isso resolve parte das decisões abaixo:
+
+| Decisão | Resultado |
+| --- | --- |
+| D1 Identidade cristã | Entra como o informativo a apresenta, no nível da proposta e dos valores (não no título da home). Há blocos na home, em A escola e na proposta. A página própria `/escola-crista` fica para depois: o informativo só traz duas frases sobre o tema, pouco para uma página. |
+| D2 Nomes das etapas | Os da escola. `/maternal` reúne Mini Maternal e Maternal I e II; `/pre-escola` é o Jardim I e II, mantendo o termo que as famílias pesquisam. |
+| D3 Páginas novas | **Uma só**, `/vida-na-escola`, que une eventos e atividades como o informativo faz na página 5. O guia de etapas espera as idades. |
+| D4 Valores | Não publicar. |
+| D5 Atividades incluídas ou à parte | O site lista as atividades e diz que turmas, horários e condições são informados pela secretaria, sem afirmar uma coisa nem outra. |
+| D6, D7, D8 | **Pendentes.** WhatsApp como chamada principal (depende do número certo), política de fotos de crianças e quem controla o domínio e o perfil do Google. |
 
 ## 1. O que os dados mudaram
 
@@ -44,7 +57,7 @@ Em uma frase para testar com a direção: **"Educação infantil cristã no Rio 
 
 ## 3. Decisões a validar
 
-Cada decisão traz a recomendação e o motivo. Responder essas oito destrava as demais etapas.
+Cada decisão traz a recomendação e o motivo. **Atualização de 03/12/2026:** D1 a D5 já foram resolvidas (ver "Decisões registradas"); restam D6, D7 e D8.
 
 | # | Decisão | Opções | Recomendação | Quem decide |
 | --- | --- | --- | --- | --- |

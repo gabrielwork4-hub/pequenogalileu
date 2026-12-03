@@ -77,7 +77,7 @@ Sem dados no Ahrefs: **escola infantil, berçário e creche + "Rio Pequeno"**, *
 | Jardim | pré-escola (Jardim I e II) no Rio Pequeno | pré-escola | 800 (pré-escola) |
 | Escola cristã (nova) | escola cristã de educação infantil no Rio Pequeno | escola cristã; escola evangélica | 300 (escola cristã) |
 | Guia de etapas (novo) | berçário, maternal e pré-escola: idades e como funciona cada etapa | maternal 1; pré-escola; berçário | 1.000 e 800 |
-| Atividades e diferenciais (nova) | atividades e inglês na educação infantil | escola bilíngue infantil | 10 |
+| Vida na escola (nova; reúne eventos, atividades e diferenciais) | atividades e inglês na educação infantil | escola bilíngue infantil | 10 |
 | Matrículas | matrícula 2027 na educação infantil | período integral; creche integral | 40 |
 | Perguntas frequentes | respostas em linguagem de pergunta | desfralde; adaptação | 20 a 30 |
 | Contato | O Pequeno Galileu, Rio Pequeno: endereço e telefone | — | busca de marca |

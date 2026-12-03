@@ -6,7 +6,9 @@
 | Lote | 1 — percurso de visita |
 | Risco editorial | Baixo a moderado. Sobe com promessa de alfabetização ou desempenho. |
 | Quem aprova | Coordenação |
-| Estado | Fatos extraídos (parcial) |
+| Estado | Texto gerado (aguarda aprovação) |
+
+> **Atualização de 03/12/2026:** o texto atual desta página foi gerado na linha do informativo da escola (commit `afa1e52`, na branch de trabalho). A seção "O que está no site hoje" abaixo descreve a versão anterior.
 
 ## O que está no site hoje
 
@@ -62,6 +64,6 @@ Mesma nota de implementação da [ficha do berçário](02-bercario.md).
 | Item | Situação |
 | --- | --- |
 | Documentos recebidos | Apresentação 2027 (PDF) e flyer de rematrícula 2027, em 02/12/2026; ver [registro de recebimento](../3-documentos-da-escola/RECEBIDOS.md) |
-| Rascunho gerado em | — |
+| Rascunho gerado em | 03/12/2026, no código, na linha do informativo (`afa1e52`) |
 | Aprovado por / data | — |
-| Implementado em (commit) | — |
+| Implementado em (commit) | `afa1e52`, na branch de trabalho (não está na `main`) |

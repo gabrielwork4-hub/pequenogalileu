@@ -19,7 +19,7 @@ Marque `[x]` quando o documento estiver na pasta e a ficha da página atualizada
 | [~] | Tabela de turmas: nome do grupo, faixa etária, idade mínima de ingresso e critério de mudança de grupo *Recebidos os nomes. Faltam idades e critério. Capa e página 4 divergem.* | 02 | Início, três etapas, matrículas, FAQ | Coordenação |
 | [~] | Períodos disponíveis por etapa (manhã, tarde, integral) *Recebidos os períodos gerais. Falta saber o que vale por etapa.* | 02 | Etapas, matrículas, rotina, FAQ | Secretaria |
 | [~] | Passos reais da matrícula e lista de documentos exigidos (com o momento da coleta) *Recebida a lista de documentos. Faltam os passos e o momento da coleta.* | 02 | Matrículas, FAQ | Secretaria |
-| [~] | Como a escola apresenta valores e o que está incluído, e a validade da proposta *Tabela de 2027 recebida. Falta a decisão de publicar, a validade e o que está incluído.* | 02 | Matrículas, FAQ | Direção |
+| [x] | Como a escola apresenta valores e o que está incluído, e a validade da proposta *Tabela de 2027 recebida. **Decidido em 03/12/2026: valores não serão publicados;** a secretaria informa as condições diretamente.* | 02 | Matrículas, FAQ | Direção |
 | [~] | Situação de vagas e como essa informação será atualizada *Matrículas 2027 abertas. Falta a situação por turma.* | 02 | Início, matrículas | Secretaria |
 | [ ] | Calendário letivo e atividades de férias, se houver | 02 | Matrículas, rotina, FAQ | Secretaria |
 

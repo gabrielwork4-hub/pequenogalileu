@@ -4,6 +4,15 @@ Perguntas para a direção, a coordenação e a secretaria, geradas ao cruzar a 
 
 As **perguntas 1 a 6** mudam o que será escrito em várias páginas e devem vir primeiro.
 
+## Decisões já tomadas (03/12/2026)
+
+| Assunto | Decisão |
+| --- | --- |
+| Valores | **Não serão publicados** no site. A secretaria informa vagas e condições diretamente às famílias. |
+| Estrutura e textos | O site segue a linha do informativo da escola. |
+| Nomes das etapas | Os da escola: Berçário, Mini Maternal, Maternal I e II e Jardim I e II. Endereços mantidos: `/bercario`, `/maternal` (reúne as duas do meio) e `/pre-escola` (o Jardim). |
+| Identidade cristã | Entra como o informativo a apresenta (proposta pedagógica, valores, Devocional). |
+
 ## A. Contradições no material
 
 | # | O que o material diz | Pergunta para a escola | O que muda no site |
@@ -20,10 +29,10 @@ As **perguntas 1 a 6** mudam o que será escrito em várias páginas e devem vir
 
 | # | Assunto | O que o material mostra | A decidir |
 | --- | --- | --- | --- |
-| 8 | **Identidade cristã** | "Filosofia educacional cristã reformada" e "valores éticos, morais e cristãos" (p.2); Devocional entre os diferenciais (p.5). **O site atual não menciona isso em nenhum lugar.** | Como a escola quer apresentar essa identidade na home, em A escola e na proposta? O texto "Educação baseada em Princípios Cristãos", presente no arquivo da capa mas invisível na página, deve voltar? |
-| 9 | **Nome da etapa final** | A escola chama de **Jardim I e II**; o site usa **Pré-escola**. | Sugestão a decidir: manter a URL `/pre-escola` e o termo no título, porque é como as famílias pesquisam, e apresentar os grupos como Jardim I e II. |
-| 10 | **Valores** | Tabela de 2027 (p.7), chamada "Comunicado de rematrícula (anuidade escolar)", com mensalidade por modalidade, anuidade em 13 parcelas, material didático e alimentação. | Publicar no site? Com que validade? Vale para alunos novos e para Berçário e Mini Maternal (o material didático diz "Maternal ao Jardim II")? A alimentação é mensal? Como apresentar "valor real" e "valor até o 5º dia útil"? |
-| 11 | **Diferenciais** | PES English (bilíngue), Escola da Inteligência, Devocional, Ballet, Musicalização, Judô, Culinária (p.5) e Sistema Positivo (p.3). | Cada um está incluído na mensalidade ou é cobrado à parte? Vale para quais turmas? Sem isso o site não pode listá-los sem risco de prometer o que é pago. |
+| 8 | **Identidade cristã** | "Filosofia educacional cristã reformada" e "valores éticos, morais e cristãos" (p.2); Devocional entre os diferenciais (p.5). **O site atual não menciona isso em nenhum lugar.** | Como a escola quer apresentar essa identidade na home, em A escola e na proposta? O texto "Educação baseada em Princípios Cristãos", presente no arquivo da capa mas invisível na página, deve voltar? **Situação:** entra como o informativo apresenta; confirmar a redação com a direção. |
+| 9 | **Nome da etapa final** | A escola chama de **Jardim I e II**; o site usa **Pré-escola**. | Sugestão a decidir: manter a URL `/pre-escola` e o termo no título, porque é como as famílias pesquisam, e apresentar os grupos como Jardim I e II. **Situação:** o site usa "Pré-escola" no endereço e no título e "Jardim I e II" como nome da turma. |
+| 10 | **Valores** | Tabela de 2027 (p.7), chamada "Comunicado de rematrícula (anuidade escolar)", com mensalidade por modalidade, anuidade em 13 parcelas, material didático e alimentação. | **Decidido em 03/12/2026: não publicar valores.** |
+| 11 | **Diferenciais** | PES English (bilíngue), Escola da Inteligência, Devocional, Ballet, Musicalização, Judô, Culinária (p.5) e Sistema Positivo (p.3). | Cada um está incluído na mensalidade ou é cobrado à parte? Vale para quais turmas? Sem isso o site não pode listá-los sem risco de prometer o que é pago. **Situação:** o site lista as atividades e diz que turmas, horários e condições são informados pela secretaria. |
 | 12 | **Documentos de matrícula** | Lista na p.6, que inclui histórico escolar e carta de adimplência do colégio anterior. | Quais valem para quem entra pela primeira vez, no Berçário? Quando são pedidos? |
 | 13 | **Fotos** | O PDF tem fotos de crianças (capa, p.4 e p.5) e da fachada com a placa "E.E.I. O Pequeno Galileu" (p.2). | Existe autorização de imagem? Há os arquivos originais, em boa resolução? |
 
@@ -44,3 +53,15 @@ Ainda é preciso pedir à escola, nesta ordem de impacto:
 ## D. Erros de digitação no material
 
 Para não copiar quando o texto for reaproveitado: "Servilio" (capa; o correto é Sevílio), "ambém" (p.3), "movilando", "camaraúgem", "esport" e "suudável" (p.5), "DIFERENCAIS" (p.5).
+
+## E. O que o site passou a afirmar e a escola precisa aprovar
+
+O site foi escrito na linha do informativo (03/12/2026). Antes de ir ao ar, a direção confirma:
+
+1. **Que os textos do informativo valem como estão** para o site (missão, identidade cristã, descrição de cada etapa, eventos e atividades).
+2. **A lista de turmas** que o site usa: Berçário, Mini Maternal, Maternal I e II e Jardim I e II (capa e página 4 divergem).
+3. **Que a pré-escola é o Jardim I e II**, já que o informativo não usa a palavra "pré-escola" e o site a usa no endereço e no título por ser o termo que as famílias pesquisam.
+4. **O nome da "Festa da Família"** (o informativo também a chama de "Festa das Cores").
+5. **Em quais etapas o Sistema Positivo é usado.** O site diz que a escola o adota e pede que a família consulte a secretaria sobre cada etapa; a tabela do informativo cita "Maternal ao Jardim II".
+6. **Que o site não mencione "25 anos"** até haver o ano de fundação.
+7. **O que o site informa sobre alimentação:** apenas que a escola oferece o serviço (almoço, jantar ou os dois), sem detalhes.

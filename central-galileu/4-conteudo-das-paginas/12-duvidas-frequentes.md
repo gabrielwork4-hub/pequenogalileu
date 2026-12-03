@@ -6,9 +6,11 @@
 | Lote | 2 — confiança |
 | Risco editorial | Moderado: valores, prazos e saúde podem aparecer em respostas curtas |
 | Quem aprova | Secretaria e coordenação; revisão técnica nas respostas de saúde e alimentação |
-| Estado | Fatos extraídos (parcial) |
+| Estado | Texto gerado (aguarda aprovação) |
 
 **Esta página não tem fatos próprios.** Ela repete as respostas oficiais das outras fichas, com os mesmos números e a mesma redação, para não haver contradição entre páginas. Preencher por último dentro de cada lote.
+
+> **Atualização de 03/12/2026:** o texto atual desta página foi gerado na linha do informativo da escola (commit `afa1e52`, na branch de trabalho). A seção "O que está no site hoje" abaixo descreve a versão anterior.
 
 ## O que está no site hoje
 
@@ -64,6 +66,6 @@ Cada resposta só entra depois de aprovada na ficha de origem. Registrar aqui ap
 | Item | Situação |
 | --- | --- |
 | Documentos recebidos | Apresentação 2027 (PDF) e flyer de rematrícula 2027, em 02/12/2026; ver [registro de recebimento](../3-documentos-da-escola/RECEBIDOS.md) |
-| Rascunho gerado em | — |
+| Rascunho gerado em | 03/12/2026, no código, na linha do informativo (`afa1e52`) |
 | Aprovado por / data | — |
-| Implementado em (commit) | — |
+| Implementado em (commit) | `afa1e52`, na branch de trabalho (não está na `main`) |
