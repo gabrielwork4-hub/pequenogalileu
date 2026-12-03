@@ -1,0 +1,15 @@
+---
+/** Cartão de etapa com foto. Use uma foto da própria etapa (vertical ou horizontal; o recorte é automático). */
+import Photo from './Photo.astro';
+interface Props { title: string; age?: string; description: string; href: string; photo: string; photoAlt: string }
+const { title, age, description, href, photo, photoAlt } = Astro.props;
+---
+<article class="stage-card">
+  <figure><Photo name={photo} alt={photoAlt} widths={[320, 480, 640]} sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 280px" /></figure>
+  <div class="stage-body">
+    {age && <span class="stage-age">{age}</span>}
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <a href={href}>Conhecer {title.toLowerCase()} →</a>
+  </div>
+</article>

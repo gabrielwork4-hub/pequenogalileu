@@ -1,0 +1,10 @@
+---
+/** Grade de atividades e diferenciais. `tag` indica a condição ("Incluído" ou "Consulte"), conforme a decisão da escola. */
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
+interface Props { items: { icon: IconName; title: string; text: string; tag?: string }[] }
+const { items } = Astro.props;
+---
+<ul class="activity-grid">
+  {items.map((item) => <li class="activity"><span class="activity-icon"><Icon name={item.icon} /></span><h3>{item.title}</h3><p>{item.text}</p>{item.tag && <span class="activity-tag">{item.tag}</span>}</li>)}
+</ul>

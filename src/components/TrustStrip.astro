@@ -1,0 +1,12 @@
+---
+/** Faixa de confiança: quatro a cinco fatos curtos com ícone. Só use fatos confirmados pela escola. */
+import Icon from './Icon.astro';
+import type { IconName } from '../lib/icons';
+interface Props { items: { icon: IconName; title: string; text?: string }[]; label?: string }
+const { items, label = 'Destaques da escola' } = Astro.props;
+---
+<section class="trust-strip" aria-label={label}>
+  <ul class="container trust-grid" style={`--cols:${items.length}`}>
+    {items.map((item) => <li class="trust-item"><span class="trust-icon"><Icon name={item.icon} /></span><span><strong>{item.title}</strong>{item.text && <span class="trust-text">{item.text}</span>}</span></li>)}
+  </ul>
+</section>

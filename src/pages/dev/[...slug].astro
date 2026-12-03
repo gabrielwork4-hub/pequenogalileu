@@ -1,0 +1,68 @@
+---
+/**
+ * Guia visual dos componentes novos. SÓ EXISTE EM DESENVOLVIMENTO (`npm run dev`, endereço /dev/componentes):
+ * no build de publicação nenhuma página é gerada daqui. Textos e fotos são de exemplo.
+ */
+import BaseLayout from '../../components/BaseLayout.astro';
+import TrustStrip from '../../components/TrustStrip.astro';
+import StageCard from '../../components/StageCard.astro';
+import ActivityGrid from '../../components/ActivityGrid.astro';
+import EventGallery from '../../components/EventGallery.astro';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { slug: 'componentes' } }] : [];
+}
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<BaseLayout title="Guia visual dos componentes | O Pequeno Galileu" description="Página de desenvolvimento." noindex>
+  <section class="page-hero"><div class="container narrow"><p class="eyebrow">Somente desenvolvimento</p><h1>Guia visual dos componentes</h1><p>Exemplo de como as seções novas ficam. <strong>Textos e fotos são ilustrativos:</strong> o conteúdo real depende da aprovação da escola, e cada etapa vai receber a própria foto.</p></div></section>
+
+  <TrustStrip items={[
+    { icon: 'heart', title: 'Valores cristãos', text: 'Proposta de educação cristã reformada' },
+    { icon: 'book', title: 'Sistema Positivo', text: 'Livros e plataforma digital' },
+    { icon: 'globe', title: 'Inglês na rotina', text: 'PES English, com foco em conversação' },
+    { icon: 'clock', title: 'Período integral', text: 'Meio período ou integral' },
+    { icon: 'pin', title: 'No Rio Pequeno', text: 'Rua Miguel Sevílio, 175' },
+  ]} />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header"><p class="eyebrow">ETAPAS</p><h2>Uma escola que acompanha cada fase da infância.</h2><p>Cartão de etapa com foto, idade e convite para conhecer.</p></div>
+      <div class="stage-grid">
+        <StageCard title="Berçário" age="Idade a confirmar" description="Cuidado com carinho, atividades sensoriais e estímulos gentis para os bebês explorarem o mundo." href={`${base}bercario`} photo="sala-aula-galileu.webp" photoAlt="Sala com parede de peças de montar e mesas pequenas (foto de exemplo)" />
+        <StageCard title="Mini Maternal" age="Idade a confirmar" description="A curiosidade floresce com brincadeiras interativas que estimulam o movimento e a independência." href={`${base}maternal`} photo="espaco-educacao-galileu.webp" photoAlt="Espaço de faz de conta com mercadinho e oficina (foto de exemplo)" />
+        <StageCard title="Maternal I e II" age="Idade a confirmar" description="Abordagens criativas para descobrir as letras e os números, em um ambiente acolhedor." href={`${base}maternal`} photo="sala-aula-mural.webp" photoAlt="Sala de aula com mural de livro e foguete (foto de exemplo)" />
+        <StageCard title="Jardim I e II" age="Idade a confirmar" description="Projetos que desenvolvem a curiosidade e a convivência, com o olhar voltado à próxima etapa." href={`${base}pre-escola`} photo="sala-aula-lousa.webp" photoAlt="Sala de aula com estante de livros, lousa e tapete (foto de exemplo)" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section sand">
+    <div class="container">
+      <div class="section-header"><p class="eyebrow">ALÉM DA SALA</p><h2>Atividades e diferenciais da escola.</h2><p>O selo mostra se a atividade é incluída ou se é preciso consultar a escola. Os selos abaixo são só de exemplo.</p></div>
+      <ActivityGrid items={[
+        { icon: 'globe', title: 'PES English', text: 'Aulas dinâmicas focadas na conversação, em ensino bilíngue.', tag: 'Consulte' },
+        { icon: 'star', title: 'Escola da Inteligência', text: 'Desenvolvimento de habilidades emocionais e sociais.', tag: 'Consulte' },
+        { icon: 'heart', title: 'Devocional', text: 'Momentos de reflexão que integram valores e espiritualidade.', tag: 'Consulte' },
+        { icon: 'leaf', title: 'Território de Aprendizagem', text: 'Explorar a comunidade, a natureza e a cultura além da sala.' },
+        { icon: 'music', title: 'Musicalização', text: 'Expressão criativa que apoia o aprendizado.' },
+        { icon: 'star', title: 'Ballet', text: 'Expressão corporal e apreciação artística.', tag: 'Consulte' },
+        { icon: 'shield', title: 'Judô', text: 'Coordenação motora, disciplina física e confiança.', tag: 'Consulte' },
+        { icon: 'chef', title: 'Culinária', text: 'Aventuras educativas na cozinha, que desenvolvem habilidades motoras.' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header"><p class="eyebrow">ACONTECE NO GALILEU</p><h2>A vida na escola ao longo do ano.</h2><p>Mosaico de eventos: o primeiro é o destaque. As fotos abaixo são de exemplo; cada evento vai ter as suas, com autorização.</p></div>
+      <EventGallery items={[
+        { photo: 'aluno-lupa-galileu.webp', alt: 'Criança observa o jardim com uma lupa (foto de exemplo)', title: 'Território de Aprendizagem', caption: 'Descobrir além dos livros: comunidade, natureza e cultura.' },
+        { photo: 'alunos-computador.webp', alt: 'Crianças fazendo atividade ao lado de notebooks (foto de exemplo)', title: 'Expo Galileu', caption: 'As conquistas de cada criança em exposição.' },
+        { photo: 'sala-aula-galileu.webp', alt: 'Sala com parede de peças de montar (foto de exemplo)', title: 'Mostra Cultural e Ação Global', caption: 'Valores sociais e solidariedade.' },
+        { photo: 'espaco-educacao-galileu.webp', alt: 'Espaço de faz de conta (foto de exemplo)', title: 'Semana das Crianças', caption: 'Atividades lúdicas e momentos especiais.' },
+        { photo: 'sala-aula-mural.webp', alt: 'Sala com mural de livro e foguete (foto de exemplo)', title: 'Festa da Família', caption: 'Criatividade e alegria com as famílias.' },
+      ]} />
+    </div>
+  </section>
+</BaseLayout>
