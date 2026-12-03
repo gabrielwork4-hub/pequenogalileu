@@ -29,6 +29,7 @@ Os documentos de planejamento continuam em `docs/`, que é a fonte oficial. Esta
 
 ## Dentro desta central
 
+- [Planejamento do site](../6-planejamento/00-PLANEJAMENTO.md)
 - [Painel das páginas](../4-conteudo-das-paginas/PAINEL.md)
 - [Checklist de documentos](../3-documentos-da-escola/CHECKLIST-DOCUMENTOS.md)
 - [Registro de modificações](../2-modificacoes/REGISTRO-DE-MODIFICACOES.md)

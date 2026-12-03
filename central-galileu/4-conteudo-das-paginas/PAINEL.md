@@ -28,6 +28,8 @@ Visão única do que falta em cada página. Atualize a coluna **Estado** sempre 
 
 ## Por onde continuar
 
+O [planejamento do site](../6-planejamento/00-PLANEJAMENTO.md) reúne as decisões D1 a D8 que ordenam todas as fichas abaixo.
+
 O material da escola fechou quase todo o bloco de identificação e boa parte do de matrícula. O que mais destrava agora, nesta ordem:
 
 1. **Responder as conferências 1 a 6** em [Conferências com a escola](../3-documentos-da-escola/CONFERENCIAS-COM-A-ESCOLA.md): WhatsApp, lista de turmas, "até o Ensino Médio", e-mail e relação com o JJR, condição de 2027 e horários. Elas decidem o que é escrito em várias páginas.
