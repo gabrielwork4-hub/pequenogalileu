@@ -17,7 +17,7 @@ O problema mais sério estava fora do código das páginas: o GitHub Pages respo
 | Contato | sem schema, sem trilha | `ContactPage` + `Preschool` + `BreadcrumbList` | A página de NAP passa a declarar a mesma entidade da home. |
 | Matrículas e Agendar visita | sem trilha | `BreadcrumbList` visível | Mesma navegação e marcação das outras páginas internas. |
 | Título de Matrículas | "Matrículas 2027" | "Matrículas 2027 no Rio Pequeno" | Leva a intenção local ao título. |
-| Descrição da home | 186 caracteres | 154 caracteres | Cabe no snippet sem corte. |
+| Descrição da home | 181 caracteres | 154 caracteres | Cabe no snippet sem corte. |
 | Artigos do blog (quando publicados) | `og:type` website, sem schema | `og:type` article, `article:published_time` e `BlogPosting` | Rascunhos continuam sem schema e com `noindex`. |
 | Feed RSS | sem descoberta | `<link rel="alternate">` quando houver artigo publicado | — |
 | Links do rodapé | 18 px de altura | área de toque ≥ 24 px | Falha "target-size" do Lighthouse (acessibilidade mobile). |
