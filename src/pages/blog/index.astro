@@ -1,12 +1,16 @@
 ---
 import BaseLayout from '../../components/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { posts, publishedPosts, site } from '../../data/site';
+import { clusters, posts, publishedPosts } from '../../data/blog';
+import { site } from '../../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const visiblePosts = site.preview ? posts : publishedPosts;
+const groups = Object.entries(clusters).map(([key, label]) => ({
+  key, label, articles: visiblePosts.filter((post) => post.cluster === key),
+})).filter(({ articles }) => articles.length > 0);
 const description = publishedPosts.length
-  ? 'Leituras sobre adaptação, cotidiano e perguntas para escolher uma escola infantil.'
-  : 'Leituras em preparação sobre adaptação, cotidiano e perguntas para escolher uma escola infantil.';
+  ? 'Leituras sobre acolhimento, desenvolvimento, aprendizagem e escolha de uma escola infantil.'
+  : 'Leituras em preparação sobre acolhimento, desenvolvimento, aprendizagem e escolha de uma escola infantil.';
 ---
 <BaseLayout title="Conteúdo para famílias | O Pequeno Galileu" description={description} noindex={!publishedPosts.length}>
   <div class="container"><Breadcrumbs items={[{ label: 'Conteúdo para famílias' }]} /></div>
@@ -15,13 +19,18 @@ const description = publishedPosts.length
     <h1>Conteúdo para famílias</h1>
     <p>{description}</p>
   </div></section>
-  {visiblePosts.length > 0 && <section class="section"><div class="container"><div class="grid-3">
-    {visiblePosts.map((post) => (
-      <article class="card article-card">
-        <small>{post.status !== 'published' && 'Rascunho · '}{post.category}</small>
-        <h2>{post.title}</h2><p>{post.excerpt}</p>
-        <a class="read" href={`${base}blog/${post.slug}`}>{post.status === 'published' ? 'Ler artigo' : 'Ler rascunho'}</a>
-      </article>
-    ))}
-  </div></div></section>}
+  {groups.map(({ key, label, articles }) => (
+    <section class="section" aria-labelledby={`cluster-${key}`}><div class="container">
+      <div class="section-header"><h2 id={`cluster-${key}`}>{label}</h2></div>
+      <div class="grid-3">
+        {articles.map((post) => (
+          <article class="card article-card">
+            <small>{post.status !== 'published' && 'Rascunho · '}{post.category}</small>
+            <h3><a class="read" href={`${base}blog/${post.slug}`}>{post.title}</a></h3>
+            <p>{post.excerpt}</p>
+          </article>
+        ))}
+      </div>
+    </div></section>
+  ))}
 </BaseLayout>

@@ -2,6 +2,7 @@
 import BaseLayout from '../components/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Callout from '../components/Callout.astro';
+import FamilyArticles from '../components/FamilyArticles.astro';
 import ActivityGrid from '../components/ActivityGrid.astro';
 import StageCard from '../components/StageCard.astro';
 import { etapas, positivo, propostaTextos } from '../data/conteudo';
@@ -22,5 +23,6 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
   <section class="section sand"><div class="container"><div class="section-header"><h2>A proposta em cada etapa</h2><p>Conheça como cada etapa acolhe e acompanha as crianças.</p></div><div class="stage-grid">{etapas.map((etapa) => <StageCard title={etapa.nome} description={etapa.resumo} href={`${base}${etapa.pagina}${etapa.ancora}`} icon={etapa.icone} />)}</div></div></section>
 
+  <FamilyArticles pillar="/proposta-pedagogica" />
   <Callout title="Converse sobre a proposta com a equipe." />
 </BaseLayout>
