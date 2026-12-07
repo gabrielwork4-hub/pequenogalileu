@@ -1,4 +1,4 @@
-import launch from '../../site.config.json';
+import launch from '../../site.config.json' with { type: 'json' };
 
 /**
  * Dados da escola com controle de confirmação.
