@@ -6,11 +6,11 @@ import TrustStrip from '../components/TrustStrip.astro';
 import StageCard from '../components/StageCard.astro';
 import ActivityGrid from '../components/ActivityGrid.astro';
 import { etapas, atividades, lema } from '../data/conteudo';
-import { preschoolSchema } from '../lib/schema';
+import { preschoolSchema, websiteSchema } from '../lib/schema';
 import { siteUrl } from '../lib/urls';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const origin = Astro.site ?? Astro.url;
-const schema = preschoolSchema(siteUrl('/', origin), siteUrl('og-default.jpg', origin));
+const schema = [websiteSchema(siteUrl('/', origin)), preschoolSchema(siteUrl('/', origin), siteUrl('og-default.jpg', origin))];
 // Quatro destaques na home; a lista completa fica em /vida-na-escola.
 const destaques = [
   atividades[0],
@@ -19,7 +19,7 @@ const destaques = [
   { icon: 'star' as const, title: 'Artes, esporte e culinária', text: 'Ballet, musicalização, judô e culinária também fazem parte das atividades da escola.' },
 ];
 ---
-<BaseLayout title="O Pequeno Galileu | Educação infantil no Rio Pequeno" description="Berçário, Mini Maternal, Maternal e Jardim no Rio Pequeno, em São Paulo. Proposta cristã, Sistema Positivo, inglês e atividades além da sala. Conheça a escola e solicite uma visita." schema={schema}>
+<BaseLayout title="O Pequeno Galileu | Educação infantil no Rio Pequeno" description="Berçário, Mini Maternal, Maternal e Jardim no Rio Pequeno, em São Paulo. Proposta cristã, Sistema Positivo e inglês. Conheça a escola e agende uma visita." schema={schema}>
   <section class="hero"><div class="container hero-grid"><div><span class="trust-chip"><span aria-hidden="true">✦</span> Berçário · Mini Maternal · Maternal · Jardim</span><h1>Educação infantil no Rio Pequeno.</h1><p class="lead">Conheça O Pequeno Galileu: uma escola que coloca a criança no centro do aprendizado. {lema.frase}, {lema.complemento}.</p><div class="hero-actions"><a class="button" href={`${base}agendar-visita`}>Solicitar uma visita</a><a class="button secondary" href={`${base}matriculas`}>Matrículas 2027</a></div></div><div class="hero-art"><Photo name="aluno-lupa-galileu.webp" alt="Criança observa o jardim da escola com uma lupa" widths={[360, 480, 711]} sizes="(max-width: 900px) min(92vw, 420px), 426px" loading="eager" fetchpriority="high" /><div class="hero-proof"><strong>Uma escolha feita com calma.</strong><span>Conheça os espaços e converse com a equipe.</span></div></div></div></section>
 
   <TrustStrip items={[

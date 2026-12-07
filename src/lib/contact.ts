@@ -1,9 +1,11 @@
 import { facts, pageLabels, site } from '../data/site';
+import { cleanPath } from './urls';
 
 /** Caminho da página sem a base de publicação e sem barra final. "/" para a home. */
 export function relativePath(pathname: string, base: string): string {
-  const rel = pathname.startsWith(base) ? pathname.slice(base.length) : pathname.replace(/^\//, '');
-  return '/' + rel.replace(/\/index\.html$/, '').replace(/\/$/, '');
+  const path = cleanPath(pathname);
+  const rel = path.startsWith(base) ? path.slice(base.length) : path.replace(/^\//, '');
+  return '/' + rel.replace(/\/$/, '');
 }
 
 /**
