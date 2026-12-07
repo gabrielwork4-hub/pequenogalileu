@@ -12,8 +12,8 @@ O problema mais sério estava fora do código das páginas: o GitHub Pages respo
 
 | Item | Antes | Depois | Por quê |
 | --- | --- | --- | --- |
-| Formato do build | `bercario/index.html` | `bercario.html` (`build.format: 'file'`) | O GitHub Pages serve `/bercario` direto do `.html`, sem 301. Canonical, sitemap e links passam a apontar para uma URL que responde 200. |
-| JSON-LD da home | só `Preschool` | `WebSite` + `Preschool` (com `logo` e `description`) | Ajuda o Google a ligar nome do site, marca e escola. |
+| Formato do build | `bercario/index.html` | `bercario.html` (`build.format: 'file'`); o `404.html` leva links antigos `/pagina/` para `/pagina` | O GitHub Pages serve `/bercario` direto do `.html`, sem 301. Canonical, sitemap e links passam a apontar para uma URL que responde 200. |
+| JSON-LD da home | só `Preschool` | `WebSite` + `Preschool` (com `logo` e `description`; as turmas só entram depois de confirmadas) | Ajuda o Google a ligar nome do site, marca e escola. |
 | Contato | sem schema, sem trilha | `ContactPage` + `Preschool` + `BreadcrumbList` | A página de NAP passa a declarar a mesma entidade da home. |
 | Matrículas e Agendar visita | sem trilha | `BreadcrumbList` visível | Mesma navegação e marcação das outras páginas internas. |
 | Título de Matrículas | "Matrículas 2027" | "Matrículas 2027 no Rio Pequeno" | Leva a intenção local ao título. |
