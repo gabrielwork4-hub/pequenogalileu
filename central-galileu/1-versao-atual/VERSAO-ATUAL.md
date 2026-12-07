@@ -67,7 +67,7 @@ Os dados vêm do material recebido em 02/12/2026. Telefone, WhatsApp e e-mail s�
 | Telefone | (11) 3719-1646 | Igual em todo o material. |
 | WhatsApp | vazio | Dois números diferentes no material; aguardando a escola. |
 | E-mail | secretariagalileu@colegiojjr.com.br | Domínio do Colégio JJR; confirmar se é o público. |
-| Endereço | Rua Miguel Sevílio, 175 — Rio Pequeno, São Paulo/SP | Falta CEP e complemento. |
+| Endereço | Rua Miguel Sevílio, 175 — Rio Pequeno, São Paulo/SP, CEP 05379-180 | CEP aprovado por Gabriel; complemento pendente. |
 | Períodos | Meio período: manhã 8h às 12h ou tarde 13h às 17h; integral a combinar | Aparecem em Matrículas e, quando for o lançamento, no cabeçalho. |
 | Turmas | Berçário; Mini Maternal; Maternal I e II; Jardim I e II | Une a capa e a página 4 do informativo, que divergem. Aguardando a lista oficial. |
 | Idades das etapas | Provisórias, **não exibidas** | O material não informa idades. |

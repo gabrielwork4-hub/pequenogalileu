@@ -41,7 +41,7 @@ As **perguntas 1 a 6** mudam o que será escrito em várias páginas e devem vir
 Ainda é preciso pedir à escola, nesta ordem de impacto:
 
 1. **Idades** de cada turma e idade mínima de ingresso.
-2. **CEP, complemento** e referência de chegada.
+2. **Complemento** e referência de chegada. Gabriel aprovou o CEP 05379-180 do Perfil da Empresa no Google.
 3. **Rotina e cuidados**: adaptação, dia a dia por etapa, alimentação, descanso, higiene, comunicação com a família, retirada e desfralde, com quem aprova cada texto.
 4. **Passos da matrícula**, situação de vagas, calendário letivo.
 5. **Um exemplo real de experiência por etapa**, com contexto e o que foi observado.

@@ -15,6 +15,7 @@ export function preschoolSchema(homeUrl: string, imageUrl: string): Record<strin
   if (facts.address.confirmed) {
     address.streetAddress = addressParts.street;
   }
+  if (site.postalCode) address.postalCode = site.postalCode;
 
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',

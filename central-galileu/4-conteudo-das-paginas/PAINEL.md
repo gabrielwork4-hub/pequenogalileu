@@ -17,7 +17,7 @@ Visão única do que falta em cada página. Atualize a coluna **Estado** sempre 
 | [04](04-pre-escola.md) | Pré-escola (Jardim I e II) | 1 | Texto gerado (aguarda aprovação) | Idades; confirmar que a pré-escola é o Jardim I e II | Baixo a moderado | Coordenação |
 | [05](05-matriculas.md) | Matrículas | 1 | Texto gerado (aguarda aprovação) | Passos reais da matrícula; situação de vagas | Moderado | Secretaria/direção |
 | [06](06-agendar-visita.md) | Agendar visita | 1 | WhatsApp e telefone definidos | Destinatário e prazo de resposta | **Alto** (dados de famílias) | Responsável pelo site/privacidade |
-| [07](07-contato.md) | Contato | 1 | WhatsApp e telefone definidos | Alinhar Instagram; CEP; horário de atendimento; e-mail público | Baixo | Direção/secretaria |
+| [07](07-contato.md) | Contato | 1 | WhatsApp, telefone e CEP definidos | Alinhar Instagram; complemento; horário de atendimento; e-mail público | Baixo | Direção/secretaria |
 | [08](08-a-escola.md) | A escola | 2 | Texto gerado (aguarda aprovação) | Ano de fundação; equipe; autorização; relação com o Colégio JJR | Moderado | Direção |
 | [09](09-proposta-pedagogica.md) | Proposta pedagógica | 2 | Texto gerado (aguarda aprovação) | Aval da coordenação; um exemplo real por etapa | Baixo a moderado | Coordenação |
 | [10](10-rotina-e-cuidados.md) | Rotina e cuidados | 2 | Fatos extraídos (parcial) | Todos os procedimentos reais. O material não traz; a página saiu do menu principal e segue no rodapé | **Alto** (saúde, alimentação, retirada) | Coordenação + responsável técnico |

@@ -26,7 +26,7 @@ https://gabrielwork4-hub.github.io/pequenogalileu/
 
 **6. Matrículas 2027.** O flyer falava em "condição especial até 30/11". Há alguma condição valendo agora para novas matrículas?
 
-**7. Endereço.** Qual é o CEP e há complemento?
+**7. Endereço.** O CEP 05379-180 já foi confirmado. Há complemento ou referência de chegada?
 
 **8. Ano de fundação.** O flyer diz "25 anos". Em que ano a escola foi fundada?
 

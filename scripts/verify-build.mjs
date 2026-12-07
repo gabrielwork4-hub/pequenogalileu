@@ -11,6 +11,7 @@ const instagramUrl = 'https://www.instagram.com/o_pequenogalileu/';
 const mapsProfileUrl = 'https://www.google.com/maps?cid=2135161781780163902';
 const schoolTelephone = '+551137191646';
 const schoolWhatsApp = 'https://wa.me/5511957373127';
+const schoolPostalCode = '05379-180';
 const contactEmail = JSON.parse(readFileSync(new URL('../src/data/contact-email.json', import.meta.url), 'utf8'));
 const schoolEmail = contactEmail.confirmed ? contactEmail.value : null;
 const errors = [];
@@ -76,6 +77,8 @@ for (const file of files) {
   expect(tags('h1').length === 1, path, 'expected exactly one H1');
   for (const image of tags('img')) expect(attr(image, 'alt') !== undefined, path, `missing alt on ${attr(image, 'src')}`);
   if (!redirectTarget) {
+    expect(tags('footer').some((node) => text(node).includes(`CEP ${schoolPostalCode}`)),
+      path, 'expected the confirmed postal code in the footer');
     const isTelephone = (node) => attr(node, 'href') === `tel:${schoolTelephone}`;
     const isWhatsApp = (node) => attr(node, 'href')?.startsWith(`${schoolWhatsApp}?text=`);
     const linksIn = (region) => tags(region).flatMap((node) => [...elements(node)].filter((child) => child.tagName === 'a'));
@@ -109,6 +112,10 @@ for (const file of files) {
     expect(tags('main').some((node) => [...elements(node)].some((child) =>
       child.tagName === 'a' && attr(child, 'href') === mapsProfileUrl)),
       path, 'expected the verified Google Maps profile on the contact page');
+  }
+  if ([`${base}contato`, `${base}quem-somos`].includes(normalize(path))) {
+    expect(tags('main').some((node) => text(node).includes(`CEP ${schoolPostalCode}`)),
+      path, 'expected the confirmed postal code in main content');
   }
   if (path === base) {
     const values = tags('section').find((node) => attr(node, 'id') === 'jeito-galileu');
@@ -165,6 +172,8 @@ for (const file of files) {
         expect(Array.isArray(schema.sameAs) && schema.sameAs.includes(mapsProfileUrl) && schema.hasMap === mapsProfileUrl,
           path, 'expected the verified Google Maps profile in Preschool sameAs and hasMap');
         expect(schema.telephone === schoolTelephone, path, 'expected the confirmed telephone in Preschool');
+        expect(schema.address?.['@type'] === 'PostalAddress' && schema.address.postalCode === schoolPostalCode,
+          path, 'expected the confirmed postal code in Preschool PostalAddress');
         expect(schoolEmail ? schema.email === schoolEmail : !Object.hasOwn(schema, 'email'),
           path, 'Preschool email must match the school confirmation');
       }

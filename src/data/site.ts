@@ -20,8 +20,9 @@ export const facts = {
   address: fact(
     { street: 'Rua Miguel Sevílio, 175', neighborhood: 'Rio Pequeno', locality: 'São Paulo', region: 'SP', country: 'BR' },
     false,
-    'Rua e número confirmados no briefing (bio do Instagram e QEdu); CEP e complemento ainda pendentes',
+    'Rua e número confirmados no briefing (bio do Instagram e QEdu); complemento ainda pendente',
   ),
+  postalCode: fact('05379-180', true, 'Perfil da Empresa no Google Maps; publicação aprovada por Gabriel em 07/12/2026', true),
   periods: fact(
     { meioPeriodo: { manha: '8h às 12h', tarde: '13h às 17h' }, integral: 'a combinar com a secretaria' },
     false,
@@ -44,7 +45,8 @@ export const unconfirmedFacts = () => Object.entries(facts).filter(([, f]) => !f
 
 const { meioPeriodo, integral } = facts.periods.value;
 const { street, neighborhood, locality, region } = addressParts;
-const address = `${street} — ${neighborhood}, ${locality}/${region}`;
+const postalCode = facts.postalCode.confirmed ? facts.postalCode.value : null;
+const address = `${street} — ${neighborhood}, ${locality}/${region}${postalCode ? `, CEP ${postalCode}` : ''}`;
 const mapsProfileUrl = facts.mapsProfile.confirmed ? facts.mapsProfile.value : null;
 
 export const site = {
@@ -56,6 +58,7 @@ export const site = {
   whatsapp: facts.whatsapp.value,
   email: facts.email.value,
   address,
+  postalCode,
   mapsProfileUrl,
   mapUrl: mapsProfileUrl ?? `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: address })}`,
   openingHours: `Meio período: manhã das ${meioPeriodo.manha} ou tarde das ${meioPeriodo.tarde}. Integral ${integral}.`,

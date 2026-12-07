@@ -11,7 +11,7 @@ Marque `[x]` quando o documento estiver na pasta e a ficha da página atualizada
 | ✓ | Documento ou informação | Pasta | Alimenta | Quem entrega |
 | --- | --- | --- | --- | --- |
 | [x] | Nome institucional exato e nome de uso público | 01 | Todas as páginas, rodapé, dados estruturados | Direção |
-| [~] | Endereço completo com CEP, complemento e referência de chegada *Recebido: rua e número. Falta CEP, complemento e referência.* | 01 | Contato, rodapé, início | Direção/secretaria |
+| [~] | Endereço completo com CEP, complemento e referência de chegada *Recebido: rua e número; CEP 05379-180 aprovado por Gabriel. Faltam complemento e referência.* | 01 | Contato, rodapé, início | Direção/secretaria |
 | [~] | Telefone, WhatsApp oficial (com horário de resposta) e e-mail público *Telefone e e-mail recebidos. O WhatsApp aparece com dois números diferentes.* | 01 | Contato, visita, rodapé, botão de WhatsApp | Secretaria |
 | [~] | Horário de atendimento ao público e horário de funcionamento da escola *Recebidos os períodos escolares. Falta o horário de atendimento.* | 01 | Contato, cabeçalho, rotina | Secretaria |
 | [x] | Perfil oficial de Instagram e outros canais | 01 | Contato, rodapé | Direção |
