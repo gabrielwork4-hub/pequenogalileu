@@ -3,15 +3,16 @@ import { navigation, site } from '../data/site';
 import Logo from './Logo.astro';
 const path = Astro.url.pathname;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const currentPath = path.startsWith(base) ? `/${path.slice(base.length)}` : path;
+const currentPath = (path.startsWith(base) ? `/${path.slice(base.length)}` : path).replace(/\/$/, '');
+const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
 const withBase = (href: string) => `${base}${href.replace(/^\//, '')}`;
 ---
 <header class="site-header">
   <div class="utility"><div class="container"><span>{site.city}</span><span>{site.preview ? 'Prévia com informações provisórias' : site.openingHours}</span></div></div>
   <div class="nav-wrap container">
     <a class="brand" href={base} aria-label="O Pequeno Galileu Educação infantil, página inicial"><Logo size={64} /><span><b>O Pequeno Galileu</b> <small>Educação infantil</small></span></a>
-    <nav class="desktop-nav" aria-label="Navegação principal">{navigation.map((item) => <a class:list={[{ active: currentPath === item.href }]} href={withBase(item.href)} aria-current={currentPath === item.href ? 'page' : undefined}>{item.label}</a>)}</nav>
-    <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Navegação móvel">{navigation.map((item) => <a class:list={[{ active: currentPath === item.href }]} href={withBase(item.href)} aria-current={currentPath === item.href ? 'page' : undefined}>{item.label}</a>)}<a href={withBase('/rotina-e-cuidados')}>Rotina e cuidados</a><a href={withBase('/proposta-pedagogica')}>Proposta pedagógica</a><a href={withBase('/duvidas-frequentes')}>Perguntas frequentes</a><a href={withBase('/agendar-visita')}>Agendar visita</a></nav></details>
+    <nav class="desktop-nav" aria-label="Navegação principal">{navigation.map((item) => <a class:list={[{ active: isCurrent(item.href) }]} href={withBase(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}</nav>
+    <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Navegação móvel">{navigation.map((item) => <a class:list={[{ active: isCurrent(item.href) }]} href={withBase(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}<a href={withBase('/rotina-e-cuidados')}>Rotina e cuidados</a><a href={withBase('/proposta-pedagogica')}>Proposta pedagógica</a><a href={withBase('/duvidas-frequentes')}>Perguntas frequentes</a><a href={withBase('/agendar-visita')}>Agendar visita</a></nav></details>
     <a class="button compact" href={withBase('/agendar-visita')}>Agendar visita</a>
   </div>
 </header>
