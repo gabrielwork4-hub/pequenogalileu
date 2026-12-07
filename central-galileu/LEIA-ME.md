@@ -11,7 +11,7 @@ Esta pasta reúne em um só lugar **a versão atual do site, o registro de tudo 
 | `1-versao-atual/` | Retrato do site hoje: o que está pronto, o que é provisório, como rodar e como gerar o pacote para a Área de Trabalho. | `VERSAO-ATUAL.md` |
 | `2-modificacoes/` | O que já foi feito (histórico) e o registro de cada mudança nova, com motivo, aprovação e commit. | `REGISTRO-DE-MODIFICACOES.md` |
 | `3-documentos-da-escola/` | Caixa de entrada dos documentos que a escola entrega, separada por tema, com o registro do que já chegou e as perguntas pendentes. **Os arquivos ficam fora do repositório público.** | `CONFERENCIAS-COM-A-ESCOLA.md` |
-| `4-conteudo-das-paginas/` | Uma ficha por página pendente: o que falta, de qual documento vem cada informação e o que não pode ser escrito. | `PAINEL.md` |
+| `4-conteudo-das-paginas/` | Uma ficha por página pendente: o que falta, de qual documento vem cada informação e o que não pode ser escrito. | `PAINEL.md` · [Briefings de escrita do blog](4-conteudo-das-paginas/14-briefings-blog.md) |
 | `5-referencias/` | Índice dos documentos de planejamento que já existem em `docs/` (arquitetura, briefing, auditoria etc.). | `INDICE.md` |
 | `6-planejamento/` | O que trazer para o site, como enquadrar a escola, seções e fotos de cada página, estratégia de busca orgânica e inventário de fotos. | `00-PLANEJAMENTO.md` |
 
