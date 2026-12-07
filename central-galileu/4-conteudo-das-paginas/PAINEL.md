@@ -21,7 +21,7 @@ Visão única do que falta em cada página. Atualize a coluna **Estado** sempre 
 | [08](08-a-escola.md) | A escola | 2 | Texto gerado (aguarda aprovação) | Ano de fundação; equipe; autorização; relação com o Colégio JJR | Moderado | Direção |
 | [09](09-proposta-pedagogica.md) | Proposta pedagógica | 2 | Texto gerado (aguarda aprovação) | Aval da coordenação; um exemplo real por etapa | Baixo a moderado | Coordenação |
 | [10](10-rotina-e-cuidados.md) | Rotina e cuidados | 2 | Fatos extraídos (parcial) | Todos os procedimentos reais. O material não traz; a página saiu do menu principal e segue no rodapé | **Alto** (saúde, alimentação, retirada) | Coordenação + responsável técnico |
-| [11](11-estrutura-e-espacos.md) | Estrutura e espaços | 2 | Quatro espaços confirmados; galeria existente mantida | Fotos da horta, do refeitório, do berçário e do ateliê de artes; inventário completo; legendas e autorização de imagem | Moderado | Direção |
+| [11](11-estrutura-e-espacos.md) | Estrutura e espaços | 2 | Quatro espaços confirmados; três com foto, galeria existente mantida | Foto do berçário; inventário completo e legendas | Moderado | Direção |
 | [12](12-duvidas-frequentes.md) | Perguntas frequentes | 2 | Texto gerado (aguarda aprovação) | Respostas sobre adaptação e rotina dependem das fichas 02 e 10 | Moderado | Secretaria/coordenação |
 | [13](13-blog-e-artigos.md) | Blog e 3 artigos | 3 | Aguardando decisão editorial | Aprovar, revisar ou retirar; revisores por assunto | **Alto** (alimentação infantil, segurança) | Coordenação + profissionais competentes |
 | [14](14-privacidade-e-termos.md) | Privacidade e termos | 4 | Aguardando definição do formulário | Fluxo real de dados | **Alto** (dados de crianças e famílias) | Privacidade/jurídico |

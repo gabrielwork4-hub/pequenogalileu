@@ -23,7 +23,7 @@ Esta é a página mais avançada. A galeria já usa **seis fotos reais da escola
 
 A sétima foto (`aluno-lupa-galileu.webp`) está no destaque da home. Os títulos descrevem o que a imagem mostra, mas **não identificam o ambiente** da escola (por exemplo, a sala de qual etapa).
 
-A seção **Conheça nossos espaços** apresenta horta, refeitório, berçário e ateliê de artes em cartões sem foto.
+A seção **Conheça nossos espaços** apresenta fotos da horta, do refeitório e do ateliê de artes; o cartão do berçário mantém o link para a página da etapa e ainda não tem foto.
 
 ## O que falta para o texto final
 
@@ -31,9 +31,9 @@ A seção **Conheça nossos espaços** apresenta horta, refeitório, berçário 
 - Dizer quais grupos usam cada ambiente e para quê (cuidado, brincar, alimentação, descanso, movimento).
 - Legendas que a coordenação aprove.
 - Entrada, saída, circulação, acessibilidade e orientações de acesso confirmadas.
-- ~~Autorização de uso de imagem das fotos publicadas que mostram crianças (`aluno-lupa-galileu`, `alunos-computador`)~~ **Feita em 03/12/2026**, informada pelo responsável pelo site; falta a autorização das fotos novas.
+- Autorização das fotos com crianças já usadas (`aluno-lupa-galileu`, `alunos-computador`): registrada em 03/12/2026. Gabriel confirmou a autorização do novo lote de fotos do Pequeno Galileu em 07/12/2026 (ver [inventário de fotos](../6-planejamento/04-inventario-de-fotos.md)).
 - Atualizar os avisos "imagens ilustrativas" das etapas quando as autorizações estiverem registradas (ver [M-10](../2-modificacoes/REGISTRO-DE-MODIFICACOES.md)).
-- **Fotos pendentes:** horta, refeitório, berçário e ateliê de artes. Pedir à escola os originais que identifiquem cada ambiente e, se houver crianças, a autorização documentada. Os WebPs atuais não identificam esses quatro espaços e as três fotos encaminhadas do Colégio Jean Jacques Rousseau não são do Pequeno Galileu.
+- **Foto pendente:** berçário. Nenhuma imagem do novo lote identifica com segurança esse ambiente. Pedir à escola uma foto identificada.
 - Fotos de fachada e entrada e da área de descanso, se houver. A página 2 da apresentação mostra a placa "E.E.I. O Pequeno Galileu"; pedir o original em boa resolução.
 
 Antes das fotos novas, a direção pode enviar só o **inventário em texto** dos espaços, para evitar legendas genéricas.

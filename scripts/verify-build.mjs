@@ -76,6 +76,12 @@ for (const file of files) {
     expect(tags(region).some((node) => [...elements(node)].some(instagramLink)),
       path, `expected the official Instagram link in ${region}`);
   }
+  if (path === base) {
+    const values = tags('section').find((node) => attr(node, 'id') === 'jeito-galileu');
+    expect(values && [...elements(values)].some((node) => node.tagName === 'img' &&
+      attr(node, 'src')?.includes('/espaco-ludico-mural-de-lapis.') && attr(node, 'alt')?.trim()),
+      path, 'expected the photo of the play space in O jeito Galileu');
+  }
   if (normalize(path) === `${base}estrutura-e-espacos`) {
     const spaces = tags('section').find((node) => attr(node, 'aria-labelledby') === 'conheca-nossos-espacos');
     const list = spaces && [...elements(spaces)].find((node) => node.tagName === 'ul');
@@ -85,6 +91,13 @@ for (const file of files) {
       path, 'expected four confirmed spaces in the spaces list');
     expect(cards[2] && [...elements(cards[2])].some((node) => node.tagName === 'a' && attr(node, 'href') === `${base}bercario`),
       path, 'expected the Berçário card to link to the Berçário page');
+    const spacePhotos = ['horta-galileu', 'refeitorio-galileu', null, 'atelie-de-artes-galileu'];
+    for (const [index, name] of spacePhotos.entries()) {
+      if (!name) continue;
+      expect(cards[index] && [...elements(cards[index])].some((node) => node.tagName === 'img' &&
+        attr(node, 'src')?.includes(`/${name}.`) && attr(node, 'alt')?.trim()),
+        path, `expected a descriptive photo for ${name}`);
+    }
   }
   expect(canonicals.length === 1 && attr(canonicals[0], 'href') === expectedCanonical, path, `expected canonical ${expectedCanonical}`);
   if (redirectTarget) {
