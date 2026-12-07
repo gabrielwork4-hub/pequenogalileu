@@ -14,9 +14,11 @@
 
 > **Decisão de 07/12/2026:** Gabriel escolheu o WhatsApp **(11) 95737-3127**, das páginas 6 e 8 da Apresentação 2027. A [bio do Instagram](https://www.instagram.com/o_pequenogalileu/), o [post de 26/11](https://www.instagram.com/o_pequenogalileu/p/DgNscmCvEF8/), a capa e o flyer mostram **(11) 95735-3127**, que não será usado no site. O telefone fixo **(11) 3719-1646** bate com a bio e a fachada (`IMG_9782` e `IMG_9783`). Telefone e WhatsApp são exibidos independentemente; o e-mail continua oculto.
 
+> **Google Maps, conferido em 07/12/2026:** o [perfil enviado por Gabriel](https://www.google.com/maps?cid=2135161781780163902), “ESC.PART. O PEQUENO GALILEU” (instituição educacional), bate com o endereço e o telefone fixo do site. O link de Contato e os dados estruturados usam essa ficha. Ela não mostra WhatsApp de atendimento nem e-mail; o CEP 05379-180 e o horário de segunda a sexta, das 7h às 18h, não foram adotados sem confirmação da escola. O perfil aponta para `www.opequenogalileu.com/site/index-aw.php`, endereço que não resolveu no DNS na conferência.
+
 ## O que está no site hoje
 
-- Endereço **Rua Miguel Sevílio, 175 — Rio Pequeno, São Paulo/SP**, observado em perfis públicos, com link "Abrir rota no mapa" (busca no Google Maps).
+- Endereço **Rua Miguel Sevílio, 175 — Rio Pequeno, São Paulo/SP**, observado em perfis públicos, com o link “Ver no Google Maps” para o perfil da escola.
 - Cartão "Atendimento": "Horários de atendimento e períodos escolares a confirmar".
 - Cartão "Canais": "Telefone, WhatsApp e e-mail serão divulgados após confirmação".
 - Nota: "As informações operacionais e o formulário de visita ainda estão em revisão."
@@ -26,10 +28,10 @@
 ## O que falta para o texto final
 
 - Endereço completo com CEP, complemento e referência de chegada.
-- Links de mapa e rota (Google Maps e Waze) conferidos pela escola.
+- Conferir link de rota no Waze, se for incluído.
 - Teste de recebimento dos contatos pela escola e confirmação do e-mail público.
 - Distinguir horário de atendimento da secretaria e horário escolar.
-- Remover ou confirmar o horário provisório de `site.openingHours` ("segunda a sexta, das 7h às 19h"): hoje só aparece quando `preview` for desligado, e nenhum material da escola o confirma.
+- Confirmar com a escola os períodos provisórios de `site.openingHours` antes do lançamento. O horário exibido pelo Google diverge do antigo registro de 7h às 19h e não confirma os períodos escolares.
 - Alinhar o número divulgado no Instagram ao escolhido para o site.
 - Chamada para solicitar visita e conhecer matrículas.
 - Só exibir o e-mail quando for confirmado em `src/data/contact-email.json`.
