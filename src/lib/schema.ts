@@ -1,7 +1,5 @@
 import { addressParts, facts, site } from '../data/site';
 
-const preschoolId = `${site.url}/#escola`;
-
 /**
  * Dados estruturados da escola (schema.org). Só entram os campos que a escola já confirmou
  * em src/data/site.ts; o que ainda é provisório fica de fora, para o Google nunca receber
@@ -22,7 +20,7 @@ export function preschoolSchema(imageUrl: string): Record<string, unknown> {
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Preschool',
-    '@id': preschoolId,
+    '@id': `${site.url}/#escola`,
     name: site.name,
     url: site.url,
     inLanguage: 'pt-BR',
@@ -34,17 +32,4 @@ export function preschoolSchema(imageUrl: string): Record<string, unknown> {
   if (facts.email.confirmed) schema.email = site.email;
   if (facts.instagram.confirmed) schema.sameAs = [`https://www.instagram.com/${site.instagram}/`];
   return schema;
-}
-
-export function aboutPageSchema(url: string, name: string, description: string): Record<string, unknown> {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'AboutPage',
-    '@id': url,
-    url,
-    name,
-    description,
-    inLanguage: 'pt-BR',
-    about: { '@id': preschoolId },
-  };
 }

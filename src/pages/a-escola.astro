@@ -1,7 +1,7 @@
 ---
 import { site } from '../data/site';
 
-const path = '/quem-somos/';
+const path = '/quem-somos';
 const destination = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${path.slice(1)}`;
 const canonical = new URL(path, site.url).href;
 ---

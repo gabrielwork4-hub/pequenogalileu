@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const read = (path) => readFile(new URL(`../dist/${path}`, import.meta.url), 'utf8');
-const canonical = 'https://www.opequenogalileu.com/quem-somos/';
+const canonical = 'https://www.opequenogalileu.com/quem-somos';
 const about = await read('quem-somos/index.html');
 const home = await read('index.html');
 const base = home.match(/<a class="brand" href="([^"]+)"/)[1];
@@ -27,12 +27,12 @@ test('Quem somos tem URL canônica, vínculo com Preschool e chamada para visita
 
 test('A escola redireciona para Quem somos e os links internos levam direto ao conteúdo', async () => {
   const legacy = await read('a-escola/index.html');
-  assert.ok(legacy.includes(`<meta http-equiv="refresh" content="0; url=${base}quem-somos/">`));
+  assert.ok(legacy.includes(`<meta http-equiv="refresh" content="0; url=${base}quem-somos">`));
   assert.ok(legacy.includes(`<link rel="canonical" href="${canonical}">`));
   assert.match(legacy, /<meta name="robots" content="noindex,follow">/);
-  assert.ok(home.includes(`href="${base}quem-somos/">Saiba mais sobre o Galileu</a>`));
+  assert.ok(home.includes(`href="${base}quem-somos">Saiba mais sobre o Galileu</a>`));
   for (const page of ['proposta-pedagogica', 'duvidas-frequentes']) {
-    assert.ok((await read(`${page}/index.html`)).includes(`href="${base}quem-somos/#valores"`));
+    assert.ok((await read(`${page}/index.html`)).includes(`href="${base}quem-somos#valores"`));
   }
   const sitemap = await read('sitemap-index.xml');
   assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));

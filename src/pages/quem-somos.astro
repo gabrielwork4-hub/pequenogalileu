@@ -4,13 +4,23 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import StageCard from '../components/StageCard.astro';
 import { etapas, lema } from '../data/conteudo';
 import { site } from '../data/site';
-import { aboutPageSchema } from '../lib/schema';
+import { preschoolSchema } from '../lib/schema';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const path = '/quem-somos/';
 const title = 'Quem Somos | O Pequeno Galileu, Educação Infantil no Rio Pequeno';
 const description = "Conheça a história, a proposta pedagógica e os princípios d'O Pequeno Galileu, no Rio Pequeno, em São Paulo. Agende uma visita.";
-const schema = aboutPageSchema(new URL(path, site.url).href, title, description);
+const url = new URL('/quem-somos', site.url).href;
+const preschool = preschoolSchema(new URL(`${base}og-default.jpg`, Astro.site ?? site.url).href);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  '@id': url,
+  url,
+  name: title,
+  description,
+  inLanguage: 'pt-BR',
+  about: { '@id': preschool['@id'] },
+};
 const principios = [
   { nome: 'Individualidade', ideia: 'Reconhecer os talentos de cada criança e respeitar seu tempo de aprender.' },
   { nome: 'Autogoverno', ideia: 'Reconhecer as próprias emoções e aprender a fazer escolhas com autonomia e autocontrole.' },
@@ -21,8 +31,8 @@ const principios = [
   { nome: 'Aliança', ideia: 'Construir uma parceria entre a criança, a família e a escola.' },
 ];
 ---
-<BaseLayout {title} {description} {schema} canonicalPath={path}>
-  <div class="container"><Breadcrumbs items={[{ label: 'Quem somos' }]} currentHref={path} /></div>
+<BaseLayout {title} {description} {schema}>
+  <div class="container"><Breadcrumbs items={[{ label: 'Quem somos' }]} /></div>
   <section class="page-hero">
     <div class="container page-hero-grid">
       <div>

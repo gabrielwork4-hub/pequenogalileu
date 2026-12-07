@@ -68,7 +68,7 @@ if (!site.preview) {
 }
 
 export const navigation = [
-  { href: '/quem-somos/', label: 'A escola' },
+  { href: '/quem-somos', label: 'A escola' },
   { href: '/bercario', label: 'Berçário' },
   { href: '/maternal', label: 'Maternal' },
   { href: '/pre-escola', label: 'Pré-escola' },
