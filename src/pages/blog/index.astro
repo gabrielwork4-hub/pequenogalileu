@@ -1,7 +1,27 @@
 ---
 import BaseLayout from '../../components/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { posts } from '../../data/site';
+import { posts, publishedPosts, site } from '../../data/site';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const visiblePosts = site.preview ? posts : publishedPosts;
+const description = publishedPosts.length
+  ? 'Leituras sobre adaptação, cotidiano e perguntas para escolher uma escola infantil.'
+  : 'Leituras em preparação sobre adaptação, cotidiano e perguntas para escolher uma escola infantil.';
 ---
-<BaseLayout title="Conteúdo para famílias | O Pequeno Galileu" description="Leituras em preparação sobre adaptação, cotidiano e perguntas para escolher uma escola infantil." noindex><div class="container"><Breadcrumbs items={[{label:'Conteúdo para famílias'}]} /></div><section class="page-hero"><div class="container narrow"><p class="eyebrow">Em preparação</p><h1>Conteúdo para famílias</h1><p>Estas leituras ajudam a preparar perguntas e conversas com a escola. São rascunhos editoriais: a coordenação e os profissionais responsáveis ainda vão revisar os conteúdos antes da publicação final.</p></div></section><section class="section"><div class="container"><div class="grid-3">{posts.map((post) => <article class="card article-card"><small>Rascunho · {post.category}</small><h2>{post.title}</h2><p>{post.excerpt}</p><a class="read" href={`${base}blog/${post.slug}`}>Ler rascunho</a></article>)}</div></div></section></BaseLayout>
+<BaseLayout title="Conteúdo para famílias | O Pequeno Galileu" description={description} noindex={!publishedPosts.length}>
+  <div class="container"><Breadcrumbs items={[{ label: 'Conteúdo para famílias' }]} /></div>
+  <section class="page-hero"><div class="container narrow">
+    {!publishedPosts.length && <p class="eyebrow">Em preparação</p>}
+    <h1>Conteúdo para famílias</h1>
+    <p>{description}</p>
+  </div></section>
+  {visiblePosts.length > 0 && <section class="section"><div class="container"><div class="grid-3">
+    {visiblePosts.map((post) => (
+      <article class="card article-card">
+        <small>{post.status !== 'published' && 'Rascunho · '}{post.category}</small>
+        <h2>{post.title}</h2><p>{post.excerpt}</p>
+        <a class="read" href={`${base}blog/${post.slug}`}>{post.status === 'published' ? 'Ler artigo' : 'Ler rascunho'}</a>
+      </article>
+    ))}
+  </div></div></section>}
+</BaseLayout>

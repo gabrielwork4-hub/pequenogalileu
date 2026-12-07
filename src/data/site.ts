@@ -18,7 +18,11 @@ export const facts = {
   // Preencher com o número certo e confirmar. Enquanto for null, nenhum link de WhatsApp é gerado.
   whatsapp: fact<string | null>(null, false, 'Dois números diferentes no material; aguardando a escola'),
   email: fact('secretariagalileu@colegiojjr.com.br', false, 'Apresentação 2027, p.6 (domínio do Colégio JJR; confirmar se é o e-mail público)'),
-  address: fact('Rua Miguel Sevílio, 175 — Rio Pequeno, São Paulo/SP', false, 'Apresentação 2027 (p.6, p.8) e flyer; falta CEP e complemento'),
+  address: fact(
+    { street: 'Rua Miguel Sevílio, 175', neighborhood: 'Rio Pequeno', locality: 'São Paulo', region: 'SP', country: 'BR' },
+    false,
+    'Apresentação 2027 (p.6, p.8) e flyer; falta CEP e complemento',
+  ),
   periods: fact(
     { meioPeriodo: { manha: '8h às 12h', tarde: '13h às 17h' }, integral: 'a combinar com a secretaria' },
     false,
@@ -34,22 +38,24 @@ export const facts = {
 };
 
 /** Endereço em partes, para os dados estruturados. Vale o mesmo status de confirmação de `facts.address`. */
-export const addressParts = { street: 'Rua Miguel Sevílio, 175', neighborhood: 'Rio Pequeno', locality: 'São Paulo', region: 'SP', country: 'BR' };
+export const addressParts = facts.address.value;
 
-export const unconfirmedFacts = () => Object.entries(facts).filter(([, f]) => !f.confirmed && !f.optional).map(([key]) => key);
+export const unconfirmedFacts = () => Object.entries(facts).filter(([, f]) => !f.optional && (!f.confirmed || f.value === null)).map(([key]) => key);
 
 const { meioPeriodo, integral } = facts.periods.value;
+const { street, neighborhood, locality, region } = addressParts;
+const address = `${street} — ${neighborhood}, ${locality}/${region}`;
 
 export const site = {
   name: 'O Pequeno Galileu',
   preview: launch.preview,
-  url: 'https://www.opequenogalileu.com',
   locale: 'pt_BR',
-  city: 'Rio Pequeno, São Paulo/SP',
+  city: `${neighborhood}, ${locality}/${region}`,
   phone: facts.phone.value,
   whatsapp: facts.whatsapp.value,
   email: facts.email.value,
-  address: facts.address.value,
+  address,
+  mapUrl: `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: address })}`,
   openingHours: `Meio período: manhã das ${meioPeriodo.manha} ou tarde das ${meioPeriodo.tarde}. Integral ${integral}.`,
   instagram: facts.instagram.value,
   /** Telefone, WhatsApp e e-mail só aparecem quando os três estão confirmados e o WhatsApp tem número. */
@@ -99,3 +105,5 @@ export const posts = [
   { slug: 'introducao-alimentar-com-respeito', category: 'Alimentação infantil', title: 'Introdução alimentar: o que perguntar à escola', excerpt: 'Uma conversa sobre refeições, orientações individuais e comunicação com a família.', minutes: '3 min', published: '', status: 'draft' },
   { slug: 'seguranca-na-educacao-infantil', category: 'Segurança e cuidado', title: 'Segurança na escola infantil: perguntas para uma visita', excerpt: 'O que perguntar à equipe sobre espaços, entrada, saída e comunicação.', minutes: '3 min', published: '', status: 'draft' },
 ];
+
+export const publishedPosts = posts.filter((post) => post.status === 'published');
