@@ -20,5 +20,8 @@ const canonical = new URL(path, site.url).href;
       <h1>Esta página mudou de endereço</h1>
       <p><a href={destination}>Acesse a página Quem somos</a>.</p>
     </main>
+    <script is:inline data-destination={destination}>
+      location.replace(document.currentScript.dataset.destination + location.hash);
+    </script>
   </body>
 </html>

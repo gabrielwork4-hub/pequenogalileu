@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { runInNewContext } from 'node:vm';
 
 const read = (path) => readFile(new URL(`../dist/${path}`, import.meta.url), 'utf8');
 const canonical = 'https://www.opequenogalileu.com/quem-somos';
@@ -37,4 +38,15 @@ test('A escola redireciona para Quem somos e os links internos levam direto ao c
   const sitemap = await read('sitemap-index.xml');
   assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
   assert.doesNotMatch(sitemap, /\/a-escola\/?<\/loc>/);
+});
+
+test('O redirecionamento preserva o fragmento da URL antiga', async () => {
+  const legacy = await read('a-escola/index.html');
+  const [, destination, script] = legacy.match(/<script data-destination="([^"]+)">([\s\S]+?)<\/script>/);
+  const locations = [];
+  runInNewContext(script, {
+    document: { currentScript: { dataset: { destination } } },
+    location: { hash: '#valores', replace: (url) => locations.push(url) },
+  });
+  assert.deepEqual(locations, [`${base}quem-somos#valores`]);
 });
