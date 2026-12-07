@@ -8,6 +8,7 @@ import TrustStrip from '../../components/TrustStrip.astro';
 import StageCard from '../../components/StageCard.astro';
 import ActivityGrid from '../../components/ActivityGrid.astro';
 import EventGallery from '../../components/EventGallery.astro';
+import { site } from '../../data/site';
 
 export function getStaticPaths() {
   return import.meta.env.DEV ? [{ params: { slug: 'componentes' } }] : [];
@@ -22,7 +23,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     { icon: 'book', title: 'Sistema Positivo', text: 'Livros e plataforma digital' },
     { icon: 'globe', title: 'Inglês na rotina', text: 'PES English, com foco em conversação' },
     { icon: 'clock', title: 'Período integral', text: 'Meio período ou integral' },
-    { icon: 'pin', title: 'No Rio Pequeno', text: 'Rua Miguel Sevílio, 175' },
+    { icon: 'pin', title: 'No Rio Pequeno', text: site.address },
   ]} />
 
   <section class="section">

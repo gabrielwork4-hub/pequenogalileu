@@ -55,4 +55,6 @@ Levantadas na [auditoria](../../docs/auditoria-blocos-e-enriquecimento.md) e no 
 
 | M-32 | 07/12/2026 | Contato e dados estruturados | Trocar a busca genérica pelo perfil verificado do Google Maps em Contato, `sameAs` e `hasMap`. Endereço e telefone batem; CEP e horários não foram adotados. | Perfil do Google enviado por Gabriel | — | — |
 
+| M-33 | 07/12/2026 | Endereço e dados estruturados | Publicar o CEP 05379-180 no endereço exibido e no `PostalAddress` da escola. O horário do Google continua pendente. | Perfil da Empresa no Google | Gabriel (07/12/2026, publicação do CEP) | — |
+
 *(Copie a linha acima a cada nova mudança.)*
