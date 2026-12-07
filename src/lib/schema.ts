@@ -26,7 +26,7 @@ export function preschoolSchema(homeUrl: string, imageUrl: string, logoUrl = new
     inLanguage: 'pt-BR',
     image: imageUrl,
     logo: logoUrl,
-    description: 'Escola de educação infantil no Rio Pequeno, em São Paulo: Berçário, Mini Maternal, Maternal I e II e Jardim I e II.',
+    description: `Escola de educação infantil no Rio Pequeno, em São Paulo${facts.groups.confirmed ? `: ${facts.groups.value.replaceAll('; ', ', ')}` : ''}.`,
     address,
     areaServed: [addressParts.neighborhood, 'Butantã', addressParts.locality],
   };
