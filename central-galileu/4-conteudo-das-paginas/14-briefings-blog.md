@@ -21,7 +21,7 @@ Base: estratégia de clusters e dados do Ahrefs (Brasil, 07/12/2026). Vol = busc
   - 1 link para o pilar, no primeiro terço do texto.
   - 1 link para a página da etapa.
   - 2 ou 3 links para posts irmãos do mesmo cluster.
-  - No máximo 1 link para outro cluster.
+  - No máximo 2 links para outros clusters, só quando o tema for diretamente relacionado.
   - CTA final para `/agendar-visita`.
   - Âncoras descritivas, nunca "clique aqui". Links só para posts publicados.
 - **Formato:** H2 a cada 200–300 palavras, listas quando ajudarem, uma FAQ curta no fim (3 a 4 perguntas reais da lista do briefing) e imagens próprias com alt descritivo (sem nome de criança legível).
