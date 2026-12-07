@@ -5,11 +5,12 @@ import Photo from '../components/Photo.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import StageCard from '../components/StageCard.astro';
 import ActivityGrid from '../components/ActivityGrid.astro';
-import { site } from '../data/site';
 import { etapas, atividades, lema } from '../data/conteudo';
 import { preschoolSchema } from '../lib/schema';
+import { siteUrl } from '../lib/urls';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const schema = preschoolSchema(new URL(`${base}og-default.jpg`, Astro.site ?? site.url).toString());
+const origin = Astro.site ?? Astro.url;
+const schema = preschoolSchema(siteUrl('/', origin), siteUrl('og-default.jpg', origin));
 // Quatro destaques na home; a lista completa fica em /vida-na-escola.
 const destaques = [
   atividades[0],

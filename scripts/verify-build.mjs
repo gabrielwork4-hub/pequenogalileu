@@ -1,0 +1,125 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { posix } from 'node:path';
+import { parse } from 'parse5';
+import config from '../astro.config.mjs';
+
+const dist = new URL('../dist/', import.meta.url);
+const { preview } = JSON.parse(readFileSync(new URL('../site.config.json', import.meta.url), 'utf8'));
+const base = config.base.replace(/\/?$/, '/');
+const origin = new URL(config.site).origin;
+const errors = [];
+const expect = (condition, path, description) => {
+  if (!condition) errors.push(`${path}: ${description}`);
+};
+
+function* filesIn(directory = '') {
+  for (const item of readdirSync(new URL(directory, dist), { withFileTypes: true })) {
+    const path = posix.join(directory, item.name);
+    if (item.isDirectory()) yield* filesIn(`${path}/`);
+    else yield path;
+  }
+}
+
+function* elements(node) {
+  if (node.tagName) yield node;
+  for (const child of node.childNodes ?? []) yield* elements(child);
+}
+
+const attr = (element, name) => element.attrs.find((a) => a.name === name)?.value;
+const text = (node) => node.value ?? (node.childNodes ?? []).map(text).join('');
+const normalize = (path) => path.replace(/\/$/, '') || '/';
+const files = new Set(filesIn());
+const hasBlogArticles = [...files].some((file) => file.startsWith('blog/') && file.endsWith('.html') && file !== 'blog/index.html');
+const pages = new Map();
+const titles = new Map();
+const descriptions = new Map();
+const sitemap = readFileSync(new URL('sitemap-index.xml', dist), 'utf8');
+const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
+const robots = readFileSync(new URL('robots.txt', dist), 'utf8');
+const sitemapDirectives = robots.match(/^sitemap:.*$/gim) ?? [];
+
+function uniqueValue(values, seen, page, label) {
+  const value = values[0]?.trim();
+  expect(values.length === 1 && value, page, `expected one non-empty ${label}`);
+  if (!value) return;
+  expect(!seen.has(value), page, `duplicate ${label} also used by ${seen.get(value)}`);
+  seen.set(value, page);
+}
+
+expect(/^User-agent: \*$/m.test(robots) && /^Allow: \/$/m.test(robots) && !/^Disallow:[ \t]*\S/im.test(robots),
+  'robots.txt', 'expected crawling to be allowed so crawlers can read page directives');
+expect(preview ? sitemapDirectives.length === 0 :
+  sitemapDirectives.length === 1 && sitemapDirectives[0] === `Sitemap: ${origin}${base}sitemap-index.xml`,
+  'robots.txt', 'sitemap directive does not match the build mode or site URL');
+expect(!preview || sitemapUrls.size === 0, 'sitemap-index.xml', 'preview must not list pages for indexing');
+
+for (const file of files) {
+  if (!file.endsWith('.html')) continue;
+  const path = `${base}${file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')}`;
+  const canonical = `${origin}${path === base ? base : normalize(path)}`;
+  const nodes = [...elements(parse(readFileSync(new URL(file, dist), 'utf8')))];
+  const tags = (tag) => nodes.filter((node) => node.tagName === tag);
+  const meta = (name, attribute = 'name') => tags('meta').filter((node) => attr(node, attribute) === name)
+    .map((node) => attr(node, 'content'));
+  const canonicals = tags('link').filter((node) => attr(node, 'rel') === 'canonical');
+  const indexable = !preview && !['404.html', '404/index.html'].includes(file) &&
+    (normalize(path) !== `${base}blog` || hasBlogArticles);
+  uniqueValue(tags('title').map(text), titles, path, 'title');
+  uniqueValue(meta('description'), descriptions, path, 'description');
+  expect(tags('h1').length === 1, path, 'expected exactly one H1');
+  for (const image of tags('img')) expect(attr(image, 'alt') !== undefined, path, `missing alt on ${attr(image, 'src')}`);
+  expect(canonicals.length === 1 && attr(canonicals[0], 'href') === canonical, path, `expected canonical ${canonical}`);
+  const ogUrls = meta('og:url', 'property');
+  expect(ogUrls.length === 1 && ogUrls[0] === canonical, path, 'og:url must match canonical');
+  const ogImages = meta('og:image', 'property');
+  const twitterImages = meta('twitter:image');
+  expect(ogImages.length === 1 && ogImages[0]?.startsWith(`${origin}${base}`) &&
+    twitterImages.length === 1 && twitterImages[0] === ogImages[0], path, 'social images must use the same site URL');
+  const directives = meta('robots');
+  expect(directives.length === 1 && directives[0] === (indexable ? 'index,follow' : 'noindex,follow'),
+    path, 'robots meta directive does not match the build mode or route');
+  expect(sitemapUrls.delete(canonical) === indexable, path, 'sitemap membership does not match indexability');
+  for (const script of tags('script').filter((node) => attr(node, 'type') === 'application/ld+json')) {
+    try {
+      const schema = JSON.parse(text(script));
+      if (schema['@type'] !== 'BreadcrumbList') continue;
+      const crumbs = schema.itemListElement;
+      expect(crumbs.every(({ item }) => item?.startsWith(`${origin}${base}`)) && crumbs.at(-1)?.item === canonical,
+        path, 'breadcrumb URLs must use the same site URL and end at the canonical URL');
+    } catch {
+      expect(false, path, 'invalid JSON-LD');
+    }
+  }
+  pages.set(normalize(path), {
+    url: canonical,
+    ids: new Set(nodes.flatMap((node) => [attr(node, 'id')]).filter(Boolean)),
+    links: tags('a').map((node) => attr(node, 'href')).filter((href) => href !== undefined),
+  });
+}
+
+for (const url of sitemapUrls) expect(false, 'sitemap-index.xml', `unknown URL ${url}`);
+expect(pages.size > 0, 'dist', 'no HTML pages found; run npm run build first');
+let links = 0;
+for (const { url, links: hrefs } of pages.values()) {
+  for (const href of hrefs) {
+    try {
+      const target = new URL(href, url);
+      if (target.origin !== origin) continue;
+      links += 1;
+      const pathname = decodeURIComponent(target.pathname);
+      const page = pages.get(normalize(pathname));
+      const file = pathname.startsWith(base) && pathname.slice(base.length);
+      const fragment = decodeURIComponent(target.hash.slice(1));
+      expect(page ? !fragment || page.ids.has(fragment) : files.has(file), url, `broken link ${href}`);
+    } catch {
+      expect(false, url, `invalid link ${href}`);
+    }
+  }
+}
+
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exitCode = 1;
+} else {
+  console.log(`Verified ${pages.size} HTML pages and ${links} internal links (${preview ? 'preview' : 'production'}).`);
+}

@@ -1,20 +1,22 @@
 ---
+import { pageUrl, siteUrl } from '../lib/urls';
+
 interface Crumb { label: string; href?: string }
 interface Props { items: Crumb[] }
 const { items } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const withBase = (href: string) => `${base}${href.replace(/^\//, '')}`;
-const origin = Astro.site ?? new URL(Astro.url.origin);
+const origin = Astro.site ?? Astro.url;
 const trilha = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Início', item: new URL(base, origin).toString() },
+    { '@type': 'ListItem', position: 1, name: 'Início', item: siteUrl('/', origin) },
     ...items.map((item, i) => ({
       '@type': 'ListItem',
       position: i + 2,
       name: item.label,
-      item: new URL(item.href ? withBase(item.href) : Astro.url.pathname, origin).toString(),
+      item: item.href ? siteUrl(item.href, origin) : pageUrl(Astro.url.pathname, origin),
     })),
   ],
 };

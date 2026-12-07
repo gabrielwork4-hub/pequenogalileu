@@ -1,3 +1,8 @@
 import type { APIRoute } from 'astro';
 import { site } from '../data/site';
-export const GET: APIRoute = () => new Response(`User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap-index.xml\n`, { headers: { 'Content-Type': 'text/plain' } });
+import { siteUrl } from '../lib/urls';
+
+export const GET: APIRoute = ({ site: origin, url }) => {
+  const sitemap = site.preview ? '' : `Sitemap: ${siteUrl('/sitemap-index.xml', origin ?? url)}\n`;
+  return new Response(`User-agent: *\nAllow: /\n${sitemap}`, { headers: { 'Content-Type': 'text/plain' } });
+};
