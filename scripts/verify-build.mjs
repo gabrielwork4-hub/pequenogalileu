@@ -33,6 +33,7 @@ function* elements(node) {
 }
 
 const attr = (element, name) => element.attrs.find((a) => a.name === name)?.value;
+const hasClass = (element, name) => attr(element, 'class')?.split(/\s+/).includes(name);
 const text = (node) => node.value ?? (node.childNodes ?? []).map(text).join('');
 const normalize = (path) => path.replace(/\/$/, '') || '/';
 const files = new Set(filesIn());
@@ -93,6 +94,12 @@ for (const file of files) {
       path, 'email links must match the school confirmation');
     expect(tags('a').some((node) => attr(node, 'data-origin') === 'botao-flutuante' && isWhatsApp(node)),
       path, 'expected the official WhatsApp in the floating button');
+    const dock = nodes.find((node) => hasClass(node, 'whatsapp-dock'));
+    const content = nodes.find((node) => hasClass(node, 'site-content'));
+    expect(dock && content && dock.parentNode === content.parentNode && hasClass(dock.parentNode, 'has-whatsapp') &&
+      [...elements(dock)].some((node) => node.tagName === 'a' && hasClass(node, 'whatsapp-float') && isWhatsApp(node)) &&
+      ['header', 'main', 'footer'].every((tag) => content.childNodes.some((node) => node.tagName === tag)),
+      path, 'expected the mobile WhatsApp dock outside the page content');
     if ([`${base}contato`, `${base}agendar-visita`].includes(normalize(path))) {
       const mainLinks = linksIn('main');
       expect(mainLinks.some(isTelephone) && mainLinks.some(isWhatsApp), path, 'expected phone and WhatsApp in main content');
