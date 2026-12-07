@@ -6,13 +6,13 @@ Tabela viva. Cada foto que entra no site passa por aqui. **Não registrar nomes 
 
 ## 1. Fotos que já estão no site
 
-Vistas em 03/12/2026. Quatro das sete mostram salas vazias; três mostram crianças. **Autorização registrada em 03/12/2026** para as duas fotos com crianças que estão no site, por informação do responsável pelo site (as fotos foram enviadas à escola, que as autorizou). O termo assinado fica com a escola. A autorização vale só para estas duas: as fotos do PDF e as novas seguem pendentes.
+Lote inicial, visto em 03/12/2026. **Autorização registrada em 03/12/2026** para as duas fotos desse lote com crianças, por informação do responsável pelo site (as fotos foram enviadas à escola, que as autorizou). O termo assinado fica com a escola. As fotos do PDF não estão cobertas por essa autorização; o lote de 07/12 está registrado na seção 3.
 
 | Arquivo | O que mostra | Crianças | Onde está hoje | Autorização | Uso recomendado |
 | --- | --- | --- | --- | --- | --- |
 | `aluno-lupa-galileu.webp` | Menino com uma lupa na frente do rosto, na terra do jardim; camiseta com o logo da escola. Vertical. | Sim, rosto | Abertura da home | Sim (03/12/2026) | Excelente para o Território de Aprendizagem. Foto enviada à escola e autorizada. |
 | `alunos-computador.webp` | Três crianças fazendo atividade na apostila, ao lado de notebooks. Vertical. | Sim, rostos parciais | Galeria de espaços | Sim (03/12/2026) | Seção do Sistema Positivo e da tecnologia. Foto enviada à escola e autorizada. |
-| `espaco-educacao-galileu.webp` | Espaço de faz de conta com mercadinho, feirinha e oficina, piso de quebra-cabeça. | Não | Home e galeria | Sem rosto | Espaços e vida na escola. Há um mural com personagens de terceiros ao fundo: evitar recortes que o destaquem. |
+| `espaco-educacao-galileu.webp` | Espaço de faz de conta com mercadinho, feirinha e oficina, piso de quebra-cabeça. | Não | Galeria de espaços | Sem rosto | Espaços e vida na escola. Há um mural com personagens de terceiros ao fundo: evitar recortes que o destaquem. |
 | `sala-aula-galileu.webp` | Sala com parede de peças de montar e mesas pequenas. | Não | Galeria | Sem rosto | Identificar a turma que a usa. |
 | `sala-aula-lousa.webp` | Sala com lousa, estante de livros e jogos, tapete roxo. | Não | Galeria | Sem rosto | Cantinho de leitura. Mesma sala de `sala-rosa-galileu`. |
 | `sala-aula-mural.webp` | Sala com mural de livro, foguete e letras, mesas coloridas. | Não | Galeria | Sem rosto | Boa candidata à imagem de compartilhamento. |
@@ -39,10 +39,15 @@ Preencher à medida que chegarem. A lista do que fotografar está em [02, seçã
 
 | Arquivo | Prioridade | O que mostra | Etapa ou área | Crianças | Autorização | Seção de destino | Legenda e texto alternativo | Estado |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | — | — | — | — | — |
+| `9f40b1d7-b711-4e15-adfa-e3f7f1b7b24d.jpg` → `horta-galileu.webp` | Alta | Crianças com lupas ao redor de um canteiro de terra | Horta | Sim | Sim (Gabriel, 07/12/2026) | Estrutura e espaços | Crianças com lupas ao redor de um canteiro de terra com bordas de madeira | No site |
+| `7c0ec69f-0574-4668-9743-098cad21ef12.jpg` → `refeitorio-galileu.webp` | Alta | Mesas infantis, cadeiras coloridas e parede ilustrada | Refeitório | Não | Sem rosto | Estrutura e espaços | Mesas infantis com cadeiras coloridas e parede ilustrada com alimentos | No site |
+| `0fcf2197-ac8b-44d8-915d-c453e80a7cb6.jpg` → `atelie-de-artes-galileu.webp` | Alta | Mesa curva, cadeiras coloridas e materiais de arte | Ateliê de artes | Não | Sem rosto | Estrutura e espaços | Mesa curva, cadeiras coloridas e prateleiras com pincéis e materiais de arte | No site (recorte sem etiquetas) |
+| `8172e26f-5c2d-4c5e-9e4a-0699238bc50f.jpg` → `espaco-ludico-mural-de-lapis.webp` | Média | Mesa redonda, piso colorido e mural de lápis | Espaço lúdico | Não | Sem rosto | Home, O jeito Galileu | Mesa redonda com cadeiras infantis, piso de encaixe colorido e mural de lápis | No site |
+
+Em 07/12/2026, Gabriel confirmou a autorização de uso de imagem das crianças do Pequeno Galileu nas fotos enviadas. Além da foto de horta selecionada acima, o lote inclui imagens com crianças em `IMG_1133.heic`, `IMG_1141.heic`, `IMG_1146.heic`, `IMG_1149.heic`, `IMG_1153.heic`, `IMG_1156.heic`, `IMG_1161.heic`, `0aa60306-8c87-468e-bf02-0813ae658aea.jpg`, `49449d41-245e-48b6-a24c-207d71c330e8.jpg`, `84e3f706-6de3-4d30-9f16-8e2733a78d80.jpg` e `fd8127f2-5ed0-40eb-a12f-b83d0e5fc07c.jpg`. Nenhuma dessas outras fotos foi adicionada neste lote. Fotos com dados pessoais legíveis e o acervo separado do Colégio Jean Jacques Rousseau continuam fora do site.
 
 **Estados:** `Recebida` → `Autorizada` → `Tratada` (WebP, tamanhos) → `No site`.
 
 ## 4. Lacunas conhecidas
 
-Hoje não há nenhuma foto de: fachada em boa resolução, berçário, refeição, descanso, pátio, equipe, recepção, atividades de diferenciais (inglês, ballet, judô, musicalização, culinária, devocional) e eventos. Esses são os pontos que mais pesam para a família decidir e que o site hoje não mostra.
+Ainda falta uma foto que identifique o berçário. A foto do refeitório mostra o ambiente vazio, não uma refeição. As fotos de fachada recebidas não foram usadas porque a placa exibe telefone ainda não confirmado para o site. Continuam faltando imagens de descanso, pátio, equipe, recepção, atividades de diferenciais (inglês, ballet, judô, musicalização, culinária, devocional) e eventos.

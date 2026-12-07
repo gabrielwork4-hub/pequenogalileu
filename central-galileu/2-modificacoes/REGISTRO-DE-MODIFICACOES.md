@@ -49,4 +49,6 @@ Levantadas na [auditoria](../../docs/auditoria-blocos-e-enriquecimento.md) e no 
 
 | M-29 | 07/12/2026 | Rodapé, Contato e dados estruturados | Link para o Instagram oficial [@o_pequenogalileu](https://www.instagram.com/o_pequenogalileu/), independente da validação de telefone, WhatsApp e e-mail. | Link enviado por Gabriel | Gabriel (07/12/2026) | — |
 
+| M-30 | 07/12/2026 | Estrutura e espaços; Início | Fotos da horta, do refeitório e do ateliê nos cartões e foto do espaço lúdico na home. Berçário continua sem foto identificada. | Drive e anexos do lote de 07/12; foto de crianças autorizada | Gabriel (07/12/2026, uso de imagem) | — |
+
 *(Copie a linha acima a cada nova mudança.)*
