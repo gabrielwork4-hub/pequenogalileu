@@ -11,15 +11,13 @@ import Header from './Header.astro';
 import Footer from './Footer.astro';
 import WhatsAppButton from './WhatsAppButton.astro';
 import { site } from '../data/site';
+import { pageUrl, siteUrl } from '../lib/urls';
 interface Props { title: string; description: string; image?: string; imageAlt?: string; noindex?: boolean; schema?: Record<string, unknown> | Record<string, unknown>[] }
 const { title, description, image = 'og-default.jpg', imageAlt = 'O Pequeno Galileu: educação infantil no Rio Pequeno, São Paulo', noindex = false, schema } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const previewBuild = base !== '/';
-const basePath = base.slice(0, -1);
-const canonicalPath = previewBuild && Astro.url.pathname.startsWith(basePath) ? Astro.url.pathname.slice(basePath.length) || '/' : Astro.url.pathname;
-const canonical = new URL(canonicalPath, site.url).toString();
-// A imagem de compartilhamento usa o endereço onde o site está publicado (prévia ou domínio oficial).
-const imageUrl = new URL(`${base}${image.replace(/^\//, '')}`, Astro.site ?? site.url).toString();
+const origin = Astro.site ?? Astro.url;
+const canonical = pageUrl(Astro.url.pathname, origin);
+const imageUrl = siteUrl(image, origin);
 const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 ---
 <!doctype html>
@@ -33,7 +31,7 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     <link rel="icon" type="image/png" href={`${base}icon-192.png`} sizes="192x192" />
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     <meta name="theme-color" content="#741c3b" />
-    <meta name="robots" content={noindex || previewBuild || site.preview ? 'noindex,follow' : 'index,follow'} />
+    <meta name="robots" content={noindex || site.preview ? 'noindex,follow' : 'index,follow'} />
     <link rel="preload" href={jakartaLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={literataLatin} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />

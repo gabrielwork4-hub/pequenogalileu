@@ -5,7 +5,7 @@ import { addressParts, facts, site } from '../data/site';
  * em src/data/site.ts; o que ainda é provisório fica de fora, para o Google nunca receber
  * telefone, endereço ou horário errados.
  */
-export function preschoolSchema(imageUrl: string): Record<string, unknown> {
+export function preschoolSchema(homeUrl: string, imageUrl: string): Record<string, unknown> {
   const address: Record<string, unknown> = {
     '@type': 'PostalAddress',
     addressLocality: addressParts.locality,
@@ -14,19 +14,18 @@ export function preschoolSchema(imageUrl: string): Record<string, unknown> {
   };
   if (facts.address.confirmed) {
     address.streetAddress = addressParts.street;
-    address.addressNeighborhood = addressParts.neighborhood;
   }
 
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Preschool',
-    '@id': `${site.url}/#escola`,
+    '@id': `${homeUrl}#escola`,
     name: site.name,
-    url: site.url,
+    url: homeUrl,
     inLanguage: 'pt-BR',
     image: imageUrl,
     address,
-    areaServed: ['Rio Pequeno', 'Butantã', 'São Paulo'],
+    areaServed: [addressParts.neighborhood, 'Butantã', addressParts.locality],
   };
   if (facts.phone.confirmed) schema.telephone = `+55${site.phone.replace(/\D/g, '')}`;
   if (facts.email.confirmed) schema.email = site.email;

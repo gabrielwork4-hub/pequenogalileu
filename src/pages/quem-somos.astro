@@ -5,12 +5,14 @@ import StageCard from '../components/StageCard.astro';
 import { etapas, lema } from '../data/conteudo';
 import { site } from '../data/site';
 import { preschoolSchema } from '../lib/schema';
+import { pageUrl, siteUrl } from '../lib/urls';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const title = 'Quem Somos | O Pequeno Galileu, Educação Infantil no Rio Pequeno';
 const description = "Conheça a história, a proposta pedagógica e os princípios d'O Pequeno Galileu, no Rio Pequeno, em São Paulo. Agende uma visita.";
-const url = new URL('/quem-somos', site.url).href;
-const preschool = preschoolSchema(new URL(`${base}og-default.jpg`, Astro.site ?? site.url).href);
+const origin = Astro.site ?? Astro.url;
+const url = pageUrl(Astro.url.pathname, origin);
+const preschool = preschoolSchema(siteUrl('/', origin), siteUrl('og-default.jpg', origin));
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',

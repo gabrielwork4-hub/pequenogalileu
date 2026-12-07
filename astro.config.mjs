@@ -10,7 +10,7 @@ const production = launch.preview === false;
 const isGitHubPreview = process.env.GITHUB_ACTIONS === 'true' && !production;
 
 export default defineConfig({
-  site: isGitHubPreview ? 'https://gabrielwork4-hub.github.io' : 'https://www.opequenogalileu.com',
+  site: production ? 'https://www.opequenogalileu.com' : isGitHubPreview ? 'https://gabrielwork4-hub.github.io' : 'http://localhost:4321',
   base: isGitHubPreview ? '/pequenogalileu' : '/',
   output: 'static',
   trailingSlash: 'never',

@@ -1,9 +1,9 @@
 ---
-import { site } from '../data/site';
+import { siteUrl } from '../lib/urls';
 
 const path = '/quem-somos';
 const destination = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${path.slice(1)}`;
-const canonical = new URL(path, site.url).href;
+const canonical = siteUrl(path, Astro.site ?? Astro.url);
 ---
 <!doctype html>
 <html lang="pt-BR">

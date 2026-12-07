@@ -2,12 +2,14 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
+import config from '../astro.config.mjs';
 
 const read = (path) => readFile(new URL(`../dist/${path}`, import.meta.url), 'utf8');
-const canonical = 'https://www.opequenogalileu.com/quem-somos';
+const { preview } = JSON.parse(await readFile(new URL('../site.config.json', import.meta.url), 'utf8'));
+const base = config.base.replace(/\/?$/, '/');
+const canonical = new URL(`${base}quem-somos`, config.site).href;
 const about = await read('quem-somos/index.html');
 const home = await read('index.html');
-const base = home.match(/<a class="brand" href="([^"]+)"/)[1];
 const schemas = (html) => Array.from(
   html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs),
   ([, json]) => JSON.parse(json),
@@ -36,7 +38,8 @@ test('A escola redireciona para Quem somos e os links internos levam direto ao c
     assert.ok((await read(`${page}/index.html`)).includes(`href="${base}quem-somos#valores"`));
   }
   const sitemap = await read('sitemap-index.xml');
-  assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
+  if (preview) assert.doesNotMatch(sitemap, /<loc>/);
+  else assert.ok(sitemap.includes(`<loc>${canonical}</loc>`));
   assert.doesNotMatch(sitemap, /\/a-escola\/?<\/loc>/);
 });
 
