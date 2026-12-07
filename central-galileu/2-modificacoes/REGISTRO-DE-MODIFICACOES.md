@@ -20,7 +20,7 @@ Levantadas na [auditoria](../../docs/auditoria-blocos-e-enriquecimento.md) e no 
 | M-08 | Home | Reescrever frases abstratas ("Presença que acolhe", "Uma escola na escala da infância") com fatos e cenas reais. | Diretriz de revitalização editorial do plano. | Feita (`afa1e52`): as frases genéricas da home saíram; entraram os textos da escola | Fichas 01, 09 e 10 |
 | M-09 | Home | Incluir bloco de localização, rota e duas ou três respostas curtas antes do convite final. | Previsto na arquitetura e ainda ausente. | Depende | Endereço e horários confirmados (ficha 07) |
 | M-10 | Etapas e A escola | Atualizar os avisos de "imagens ilustrativas / fotos provisórias" quando as fotos forem autorizadas. | Hoje os avisos contradizem as fotos reais já exibidas. | Feita (`afa1e52`): avisos de "imagens ilustrativas" removidos. A autorização de imagem das duas fotos com crianças foi registrada em 03/12/2026 (ficha 11) | Autorização de uso (briefing §7) |
-| M-11 | Dados centrais | Trocar telefone, WhatsApp, e-mail, endereço completo, horário e idades pelos valores aprovados; ligar `contactReady`. | Remover tudo o que é provisório. | Depende | Fichas 02 a 07 |
+| M-11 | Dados centrais | Trocar telefone, WhatsApp, e-mail, endereço completo, horário e idades pelos valores aprovados. | Remover tudo o que é provisório. | Feita em parte (M-31): telefone e WhatsApp liberados separadamente; demais pendências mantidas. | Fichas 02 a 07 |
 | M-12 | Marca | Escurecer as letras apagadas do logo. (A imagem de compartilhamento já foi trocada por `og-default.jpg`.) | Decisão de marca registrada no plano. | Depende (a imagem de compartilhamento já foi feita) | Logo oficial e aprovação da direção |
 | M-13 | Lançamento | Desligar `preview`, habilitar canais, conferir domínio, sitemap, RSS e indexação. | Etapa 10 do plano. | Depende | Todas as fichas aprovadas |
 | M-14 | Início, menu, etapas | Alinhar os nomes das etapas aos da escola (Berçário, Mini Maternal, Maternal I e II, Jardim I e II) e decidir o destino de `/maternal` e `/pre-escola`. | A Apresentação 2027 usa nomes diferentes dos do site. | Feita (`afa1e52`): nomes da escola nas páginas e nos cartões; `/maternal` reúne Mini Maternal e Maternal I e II, `/pre-escola` é o Jardim I e II | [Conferências](../3-documentos-da-escola/CONFERENCIAS-COM-A-ESCOLA.md) 2 e 9 |
@@ -50,5 +50,7 @@ Levantadas na [auditoria](../../docs/auditoria-blocos-e-enriquecimento.md) e no 
 | M-29 | 07/12/2026 | Rodapé, Contato e dados estruturados | Link para o Instagram oficial [@o_pequenogalileu](https://www.instagram.com/o_pequenogalileu/), independente da validação de telefone, WhatsApp e e-mail. | Link enviado por Gabriel | Gabriel (07/12/2026) | — |
 
 | M-30 | 07/12/2026 | Estrutura e espaços; Início | Fotos da horta, do refeitório e do ateliê nos cartões e foto do espaço lúdico na home. Berçário continua sem foto identificada. | Drive e anexos do lote de 07/12; foto de crianças autorizada | Gabriel (07/12/2026, uso de imagem) | — |
+
+| M-31 | 07/12/2026 | Contato, rodapé, CTAs e dados estruturados | Publicar WhatsApp (11) 95737-3127 e telefone fixo (11) 3719-1646, sem exibir o e-mail pendente. Instagram divulga um WhatsApp diferente. | Apresentação 2027, p.6 e p.8; Instagram e fachada para o fixo | Gabriel (07/12/2026, escolha do WhatsApp) | — |
 
 *(Copie a linha acima a cada nova mudança.)*

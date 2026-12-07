@@ -12,6 +12,8 @@
 
 > **Atualização de 03/12/2026:** o texto atual desta página foi gerado na linha do informativo da escola (commit `afa1e52`, hoje na `main`). A seção "O que está no site hoje" abaixo descreve a versão anterior.
 
+> **Decisão de 07/12/2026:** Gabriel escolheu o WhatsApp **(11) 95737-3127**, das páginas 6 e 8 da Apresentação 2027. A [bio do Instagram](https://www.instagram.com/o_pequenogalileu/), o [post de 26/11](https://www.instagram.com/o_pequenogalileu/p/DgNscmCvEF8/), a capa e o flyer mostram **(11) 95735-3127**, que não será usado no site. O telefone fixo **(11) 3719-1646** bate com a bio e a fachada (`IMG_9782` e `IMG_9783`). Telefone e WhatsApp são exibidos independentemente; o e-mail continua oculto.
+
 ## O que está no site hoje
 
 - Endereço **Rua Miguel Sevílio, 175 — Rio Pequeno, São Paulo/SP**, observado em perfis públicos, com link "Abrir rota no mapa" (busca no Google Maps).
@@ -25,12 +27,12 @@
 
 - Endereço completo com CEP, complemento e referência de chegada.
 - Links de mapa e rota (Google Maps e Waze) conferidos pela escola.
-- Telefone, WhatsApp oficial e e-mail validados, **testados** pela escola.
+- Teste de recebimento dos contatos pela escola e confirmação do e-mail público.
 - Distinguir horário de atendimento da secretaria e horário escolar.
 - Remover ou confirmar o horário provisório de `site.openingHours` ("segunda a sexta, das 7h às 19h"): hoje só aparece quando `preview` for desligado, e nenhum material da escola o confirma.
-- Resolver o conflito do WhatsApp e o e-mail antes de ligar `contactReady`.
+- Alinhar o número divulgado no Instagram ao escolhido para o site.
 - Chamada para solicitar visita e conhecer matrículas.
-- Depois de confirmar os dados: atualizar `site.ts`, ligar `contactReady` e conferir rodapé, botão de WhatsApp, convite final e dados estruturados da home de uma só vez.
+- Só exibir o e-mail quando for confirmado em `src/data/contact-email.json`.
 
 ## Respostas aprovadas
 
@@ -41,8 +43,8 @@
 | Nome institucional exato e nome de uso público | `[EXTRAÍDO]` "Escola de Educação Infantil O Pequeno Galileu" (logo e capa); a placa da fachada diz "E.E.I. O Pequeno Galileu". Nome de uso: "O Pequeno Galileu". Falta a razão social, se for exibida. | Apresentação 2027, capa e p.2 | |
 | Endereço completo, CEP e complemento | `[EXTRAÍDO]` Rua Miguel Sevílio, 175, Rio Pequeno, São Paulo/SP (a capa grafa "Servilio", sem acento; vale a grafia das páginas 6 e 8 e do flyer). CEP e complemento: `[CONFIRMAR]` | Apresentação 2027, p.6, p.8; flyer | |
 | Referência de chegada (ponto conhecido, estacionamento, transporte) | `[CONFIRMAR]` | | |
-| Telefone | `[EXTRAÍDO]` (11) 3719-1646, igual na capa, páginas 6 e 8, na placa da fachada e no flyer. | Apresentação 2027, capa, p.2, p.6, p.8; flyer | |
-| WhatsApp oficial e horário de resposta | **CONFLITO.** (11) 95735-3127 na capa e no flyer; (11) 95737-3127 nas páginas 6 e 8. Não ligar `contactReady` antes de a escola dizer qual é o certo. Horário de resposta: `[CONFIRMAR]` | Apresentação 2027, capa, p.6, p.8; flyer | |
+| Telefone | (11) 3719-1646 | Apresentação 2027, flyer, Instagram oficial e fachada | Conferido em 07/12/2026 |
+| WhatsApp oficial e horário de resposta | (11) 95737-3127 para o site. Instagram, capa e flyer divulgam (11) 95735-3127. Horário de resposta: `[CONFIRMAR]` | Apresentação 2027, p.6 e p.8 | Gabriel, 07/12/2026 |
 | E-mail público | `[EXTRAÍDO]` secretariagalileu@colegiojjr.com.br, no domínio do Colégio JJR. O site traz contato@opequenogalileu.com.br, não confirmado. Confirmar qual é o e-mail público e a relação com o JJR. | Apresentação 2027, p.6 | |
 | Horário de atendimento ao público | `[CONFIRMAR]` | | |
 | Horário de funcionamento da escola | `[EXTRAÍDO]` Meio período: manhã 08:00 às 12:00, tarde 13:00 às 17:00. Integral: à combinar. A tabela de valores cita integral de até 10 e de até 12 horas. O horário provisório do site (7h às 19h) não aparece no material. | Apresentação 2027, p.6 e p.7 | |

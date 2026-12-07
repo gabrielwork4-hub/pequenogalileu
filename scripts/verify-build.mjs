@@ -8,6 +8,10 @@ const { preview } = JSON.parse(readFileSync(new URL('../site.config.json', impor
 const base = config.base.replace(/\/?$/, '/');
 const origin = new URL(config.site).origin;
 const instagramUrl = 'https://www.instagram.com/o_pequenogalileu/';
+const schoolTelephone = '+551137191646';
+const schoolWhatsApp = 'https://wa.me/5511957373127';
+const contactEmail = JSON.parse(readFileSync(new URL('../src/data/contact-email.json', import.meta.url), 'utf8'));
+const schoolEmail = contactEmail.confirmed ? contactEmail.value : null;
 const errors = [];
 const expect = (condition, path, description) => {
   if (!condition) errors.push(`${path}: ${description}`);
@@ -70,6 +74,30 @@ for (const file of files) {
   uniqueValue(tags('title').map(text), titles, path, 'title');
   expect(tags('h1').length === 1, path, 'expected exactly one H1');
   for (const image of tags('img')) expect(attr(image, 'alt') !== undefined, path, `missing alt on ${attr(image, 'src')}`);
+  if (!redirectTarget) {
+    const isTelephone = (node) => attr(node, 'href') === `tel:${schoolTelephone}`;
+    const isWhatsApp = (node) => attr(node, 'href')?.startsWith(`${schoolWhatsApp}?text=`);
+    const linksIn = (region) => tags(region).flatMap((node) => [...elements(node)].filter((child) => child.tagName === 'a'));
+    const footerLinks = linksIn('footer');
+    expect(footerLinks.some(isTelephone) && footerLinks.some(isWhatsApp), path, 'expected phone and WhatsApp in footer');
+    const hasSchoolEmail = (node) => attr(node, 'href') === `mailto:${schoolEmail}`;
+    expect(schoolEmail ? footerLinks.some(hasSchoolEmail) :
+      !tags('a').some((node) => attr(node, 'href')?.startsWith('mailto:')),
+      path, 'email links must match the school confirmation');
+    expect(tags('a').some((node) => attr(node, 'data-origin') === 'botao-flutuante' && isWhatsApp(node)),
+      path, 'expected the official WhatsApp in the floating button');
+    if ([`${base}contato`, `${base}agendar-visita`].includes(normalize(path))) {
+      const mainLinks = linksIn('main');
+      expect(mainLinks.some(isTelephone) && mainLinks.some(isWhatsApp), path, 'expected phone and WhatsApp in main content');
+      if (schoolEmail && normalize(path) === `${base}contato`) {
+        expect(mainLinks.some(hasSchoolEmail), path, 'expected the confirmed email in contact content');
+      }
+    }
+    if (path === base) {
+      expect(tags('a').some((node) => attr(node, 'data-origin') === 'convite-final' && isWhatsApp(node)),
+        path, 'expected the official WhatsApp in the final call to action');
+    }
+  }
   if (path === base || normalize(path) === `${base}contato`) {
     const instagramLink = (node) => node.tagName === 'a' && attr(node, 'href') === instagramUrl;
     const region = path === base ? 'footer' : 'main';
@@ -128,6 +156,9 @@ for (const file of files) {
       const schema = JSON.parse(text(script));
       if (schema['@type'] === 'Preschool') {
         hasSchoolInstagram = Array.isArray(schema.sameAs) && schema.sameAs.includes(instagramUrl);
+        expect(schema.telephone === schoolTelephone, path, 'expected the confirmed telephone in Preschool');
+        expect(schoolEmail ? schema.email === schoolEmail : !Object.hasOwn(schema, 'email'),
+          path, 'Preschool email must match the school confirmation');
       }
       if (schema['@type'] !== 'BreadcrumbList') continue;
       const crumbs = schema.itemListElement;

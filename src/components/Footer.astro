@@ -1,15 +1,27 @@
 ---
 import { navigation, publishedPosts, site } from '../data/site';
-import { telHref } from '../lib/contact';
+import { mailtoHref, telHref, whatsappFor } from '../lib/contact';
 import Logo from './Logo.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const withBase = (href: string) => `${base}${href.replace(/^\//, '')}`;
+const tel = telHref();
+const email = mailtoHref();
+const whatsapp = whatsappFor(Astro.url.pathname, base);
 ---
 <footer>
   <div class="container footer-grid">
     <div><a class="brand" href={base} aria-label="O Pequeno Galileu Educação infantil, página inicial"><Logo size={80} /><span><b>O Pequeno Galileu</b> <small>Educação infantil</small></span></a><p>Uma escola para a primeira infância, feita de afeto, escuta e descoberta.</p></div>
     <div><h2>Navegação</h2><ul>{navigation.map((item) => <li><a href={withBase(item.href)}>{item.label}</a></li>)}<li><a href={withBase('/rotina-e-cuidados')}>Rotina e cuidados</a></li><li><a href={withBase('/proposta-pedagogica')}>Proposta pedagógica</a></li><li><a href={withBase('/duvidas-frequentes')}>Perguntas frequentes</a></li>{publishedPosts.length > 0 && <li><a href={withBase('/blog')}>Conteúdo para famílias</a></li>}</ul></div>
-    <div><h2>Contato</h2><p>{site.address}</p>{site.contactReady ? <p><a href={telHref() ?? undefined} data-cta="telefone" data-origin="rodape">{site.phone}</a><br/><a href={`mailto:${site.email}`}>{site.email}</a></p> : <p>{site.contactPendingMessage}</p>}{site.instagramUrl && <p><a href={site.instagramUrl}>Instagram oficial</a></p>}<p><a href={withBase('/contato')}>Endereço e rota</a></p></div>
+    <div>
+      <h2>Contato</h2>
+      <p>{site.address}</p>
+      {tel && <p><a href={tel} data-cta="telefone" data-origin="rodape">{site.phone}</a></p>}
+      {whatsapp && <p><a href={whatsapp} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-origin="rodape">Falar pelo WhatsApp</a></p>}
+      {email && <p><a href={email}>{site.email}</a></p>}
+      {!tel && !whatsapp && !email && <p>{site.contactPendingMessage}</p>}
+      {site.instagramUrl && <p><a href={site.instagramUrl}>Instagram oficial</a></p>}
+      <p><a href={withBase('/contato')}>Endereço e rota</a></p>
+    </div>
   </div>
   <div class="container footer-bottom">© {new Date().getFullYear()} {site.name}. {site.preview && 'Prévia com dados e imagens provisórios. '}<a href={withBase('/privacidade')}>Privacidade</a> · <a href={withBase('/termos-de-uso')}>Termos</a></div>
 </footer>

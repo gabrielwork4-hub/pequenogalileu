@@ -6,26 +6,22 @@
 | Lote | 1 — percurso de visita |
 | Risco editorial | **Alto** no trecho de coleta de dados de famílias e crianças |
 | Quem aprova | Responsável pelo site e por privacidade; secretaria para o fluxo de resposta |
-| Estado | Fatos extraídos (parcial) |
+| Estado | WhatsApp e telefone definidos; fluxo de atendimento a confirmar |
 
 ## O que está no site hoje
 
 - Texto explica o valor da visita e que o pedido "só se torna um agendamento depois que a escola confirma data e horário".
-- Formulário com nome do responsável, telefone, e-mail opcional, etapa de interesse e mensagem opcional.
-- O botão está **desativado** ("Envio disponível após validação do canal") e a página diz: "Este formulário é uma prévia visual e não transmite dados."
-- Link para Contato e para a política de privacidade.
-- Este é o destino de quase todos os botões "Solicitar uma visita" do site. Enquanto ele não funcionar, a conversão não existe.
+- O botão abre o WhatsApp com mensagem pronta, sem formulário nem envio de dados pelo site. A página também oferece ligação e link para Contato.
 
 ## O que falta para o texto final
 
-- Decidir o **canal e o destinatário** dos pedidos (quem recebe, com que ferramenta) e o **prazo real de resposta**.
+- Confirmar o **destinatário** dos pedidos no WhatsApp e o **prazo real de resposta**.
 - Texto do que a família verá na visita, com quem conversará e, se a escola quiser informar, a duração.
 - Estados de envio: sucesso, erro e confirmação com o próximo passo.
 - Aviso de privacidade correspondente ao fluxo real (ver [ficha 14](14-privacidade-e-termos.md)).
-- Alternativa por telefone ou WhatsApp, depois que os números forem confirmados.
 - Orientação de chegada.
 
-**Decisão técnica em aberto.** O site é estático e publicado no GitHub Pages: não há servidor para receber o formulário. Enviar dados exige um serviço externo de formulário ou uma função hospedada à parte, ou simplesmente um link para o WhatsApp ou e-mail da escola. A escolha muda quem trata os dados, o que a política de privacidade precisa dizer e o que a escola precisa contratar. Ela deve ser tomada **antes** de implementar o envio. O trabalho de interface pode avançar antes (ver [M-04](../2-modificacoes/REGISTRO-DE-MODIFICACOES.md)).
+**Canal adotado:** WhatsApp da escola, sem ativar o formulário estático. A equipe ainda precisa confirmar o fluxo de atendimento (ver [ficha 07](07-contato.md)).
 
 ## Respostas aprovadas
 
@@ -33,13 +29,13 @@
 
 | Informação | Resposta aprovada | Fonte (documento) | Aprovada por / data |
 | --- | --- | --- | --- |
-| Quem recebe os pedidos e por qual canal | `[CONFIRMAR]` | | |
+| Quem recebe os pedidos e por qual canal | WhatsApp; destinatário `[CONFIRMAR]` | [Ficha 07](07-contato.md) | Gabriel, 07/12/2026 (canal) |
 | Prazo real de resposta | `[CONFIRMAR]` | | |
 | Como a visita acontece (com quem, onde, duração) | `[CONFIRMAR]` | | |
 | Ferramenta de formulário escolhida e quem tem acesso aos dados | `[CONFIRMAR]` | | |
 | Por quanto tempo os pedidos são guardados | `[CONFIRMAR]` | | |
 | Campos coletados no primeiro contato | `[CONFIRMAR]` | | |
-| Canal alternativo (telefone, WhatsApp) | `[EXTRAÍDO]` Telefone (11) 3719-1646, igual em todo o material. O WhatsApp aparece com dois números diferentes: ver [ficha 07](07-contato.md). | Apresentação 2027, capa, p.6 e p.8; flyer | |
+| Canal alternativo | Telefone (11) 3719-1646 | Apresentação 2027, Instagram e fachada; ver [ficha 07](07-contato.md) | Conferido em 07/12/2026 |
 
 ## Proposta editorial
 

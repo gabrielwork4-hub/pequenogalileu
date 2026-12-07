@@ -1,4 +1,5 @@
 import launch from '../../site.config.json';
+import contactEmail from './contact-email.json';
 
 /**
  * Dados da escola com controle de confirmação.
@@ -13,11 +14,9 @@ type Fact<T = string> = { value: T; confirmed: boolean; source: string; optional
 const fact = <T = string>(value: T, confirmed: boolean, source: string, optional = false): Fact<T> => ({ value, confirmed, source, optional });
 
 export const facts = {
-  phone: fact('(11) 3719-1646', false, 'Apresentação 2027 (capa, p.6, p.8) e flyer: igual em todos os lugares'),
-  // Conflito no material da escola: 5511957353127 (capa e flyer) × 5511957373127 (p.6 e p.8).
-  // Preencher com o número certo e confirmar. Enquanto for null, nenhum link de WhatsApp é gerado.
-  whatsapp: fact<string | null>(null, false, 'Dois números diferentes no material; aguardando a escola'),
-  email: fact('secretariagalileu@colegiojjr.com.br', false, 'Apresentação 2027, p.6 (domínio do Colégio JJR; confirmar se é o e-mail público)'),
+  phone: fact('(11) 3719-1646', true, 'Apresentação 2027, Instagram oficial e placa da escola (conferidos em 07/12/2026)'),
+  whatsapp: fact<string | null>('5511957373127', true, 'Apresentação 2027, p.6 e p.8 (escolha de Gabriel em 07/12/2026)'),
+  email: fact(contactEmail.value, contactEmail.confirmed, contactEmail.source),
   address: fact(
     { street: 'Rua Miguel Sevílio, 175', neighborhood: 'Rio Pequeno', locality: 'São Paulo', region: 'SP', country: 'BR' },
     false,
@@ -58,8 +57,6 @@ export const site = {
   mapUrl: `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: address })}`,
   openingHours: `Meio período: manhã das ${meioPeriodo.manha} ou tarde das ${meioPeriodo.tarde}. Integral ${integral}.`,
   instagramUrl: facts.instagram.confirmed ? `https://www.instagram.com/${facts.instagram.value}/` : null,
-  /** Telefone, WhatsApp e e-mail só aparecem quando os três estão confirmados e o WhatsApp tem número. */
-  contactReady: facts.phone.confirmed && facts.whatsapp.confirmed && facts.email.confirmed && Boolean(facts.whatsapp.value),
   contactPendingMessage: 'Canais em validação com a escola.',
   notice: 'Dados de contato e imagens provisórios — aguardando validação da escola.',
 };
