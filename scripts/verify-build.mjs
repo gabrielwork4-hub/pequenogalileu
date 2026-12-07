@@ -8,6 +8,7 @@ const { preview } = JSON.parse(readFileSync(new URL('../site.config.json', impor
 const base = config.base.replace(/\/?$/, '/');
 const origin = new URL(config.site).origin;
 const instagramUrl = 'https://www.instagram.com/o_pequenogalileu/';
+const mapsProfileUrl = 'https://www.google.com/maps?cid=2135161781780163902';
 const schoolTelephone = '+551137191646';
 const schoolWhatsApp = 'https://wa.me/5511957373127';
 const contactEmail = JSON.parse(readFileSync(new URL('../src/data/contact-email.json', import.meta.url), 'utf8'));
@@ -104,6 +105,11 @@ for (const file of files) {
     expect(tags(region).some((node) => [...elements(node)].some(instagramLink)),
       path, `expected the official Instagram link in ${region}`);
   }
+  if (normalize(path) === `${base}contato`) {
+    expect(tags('main').some((node) => [...elements(node)].some((child) =>
+      child.tagName === 'a' && attr(child, 'href') === mapsProfileUrl)),
+      path, 'expected the verified Google Maps profile on the contact page');
+  }
   if (path === base) {
     const values = tags('section').find((node) => attr(node, 'id') === 'jeito-galileu');
     expect(values && [...elements(values)].some((node) => node.tagName === 'img' &&
@@ -156,6 +162,8 @@ for (const file of files) {
       const schema = JSON.parse(text(script));
       if (schema['@type'] === 'Preschool') {
         hasSchoolInstagram = Array.isArray(schema.sameAs) && schema.sameAs.includes(instagramUrl);
+        expect(Array.isArray(schema.sameAs) && schema.sameAs.includes(mapsProfileUrl) && schema.hasMap === mapsProfileUrl,
+          path, 'expected the verified Google Maps profile in Preschool sameAs and hasMap');
         expect(schema.telephone === schoolTelephone, path, 'expected the confirmed telephone in Preschool');
         expect(schoolEmail ? schema.email === schoolEmail : !Object.hasOwn(schema, 'email'),
           path, 'Preschool email must match the school confirmation');

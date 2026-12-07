@@ -53,4 +53,6 @@ Levantadas na [auditoria](../../docs/auditoria-blocos-e-enriquecimento.md) e no 
 
 | M-31 | 07/12/2026 | Contato, rodapé, CTAs e dados estruturados | Publicar WhatsApp (11) 95737-3127 e telefone fixo (11) 3719-1646, sem exibir o e-mail pendente. Instagram divulga um WhatsApp diferente. | Apresentação 2027, p.6 e p.8; Instagram e fachada para o fixo | Gabriel (07/12/2026, escolha do WhatsApp) | — |
 
+| M-32 | 07/12/2026 | Contato e dados estruturados | Trocar a busca genérica pelo perfil verificado do Google Maps em Contato, `sameAs` e `hasMap`. Endereço e telefone batem; CEP e horários não foram adotados. | Perfil do Google enviado por Gabriel | — | — |
+
 *(Copie a linha acima a cada nova mudança.)*

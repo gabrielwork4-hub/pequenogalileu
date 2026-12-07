@@ -30,6 +30,7 @@ export const facts = {
   // Nomes das turmas como aparecem no material. A capa e a página 4 divergem (Maternal I e II só aparece na página 4).
   groups: fact('Berçário; Mini Maternal; Maternal I e II; Jardim I e II', false, 'Apresentação 2027 (capa e p.4); aguardando a lista oficial'),
   instagram: fact('o_pequenogalileu', true, 'Confirmado por Gabriel em 07/12/2026 (Apresentação 2027, p.8)', true),
+  mapsProfile: fact('https://www.google.com/maps?cid=2135161781780163902', true, 'Perfil enviado por Gabriel; endereço e telefone conferidos em 07/12/2026', true),
   // Idades: o material não informa. Só aparecem no site depois de confirmadas.
   ageBercario: fact('A partir de 4 meses', false, 'Provisório: o material da escola não informa idades', true),
   ageMaternal: fact('1 a 3 anos', false, 'Provisório: o material da escola não informa idades', true),
@@ -44,6 +45,7 @@ export const unconfirmedFacts = () => Object.entries(facts).filter(([, f]) => !f
 const { meioPeriodo, integral } = facts.periods.value;
 const { street, neighborhood, locality, region } = addressParts;
 const address = `${street} — ${neighborhood}, ${locality}/${region}`;
+const mapsProfileUrl = facts.mapsProfile.confirmed ? facts.mapsProfile.value : null;
 
 export const site = {
   name: 'O Pequeno Galileu',
@@ -54,7 +56,8 @@ export const site = {
   whatsapp: facts.whatsapp.value,
   email: facts.email.value,
   address,
-  mapUrl: `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: address })}`,
+  mapsProfileUrl,
+  mapUrl: mapsProfileUrl ?? `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: address })}`,
   openingHours: `Meio período: manhã das ${meioPeriodo.manha} ou tarde das ${meioPeriodo.tarde}. Integral ${integral}.`,
   instagramUrl: facts.instagram.confirmed ? `https://www.instagram.com/${facts.instagram.value}/` : null,
   contactPendingMessage: 'Canais em validação com a escola.',
