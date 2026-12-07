@@ -41,6 +41,7 @@ Para publicar um artigo, preencher autoria, revisão e datas reais em `src/data/
 - **H1 do blog:** Conteúdo para famílias. **Título SEO:** Conteúdo para famílias | O Pequeno Galileu.
 - **Descrição:** Leituras sobre acolhimento, desenvolvimento, aprendizagem e escolha de uma escola infantil.
 - **Ligações:** rotina → desfralde, adaptação e alimentação; etapas → marcos do desenvolvimento; proposta pedagógica → brincar. Os artigos devolvem links para os pilares e as etapas pertinentes.
+- **Direcionamento de escrita:** [briefings por pauta e matriz de links](14-briefings-blog.md).
 - **Textos atuais:** [dados do blog](../../src/data/blog.ts). [Textos-base anteriores](../../docs/textos-base-site.md).
 
 ## Não escrever
