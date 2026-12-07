@@ -2,6 +2,7 @@
 import BaseLayout from '../components/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Callout from '../components/Callout.astro';
+import FamilyArticles from '../components/FamilyArticles.astro';
 import ActivityGrid from '../components/ActivityGrid.astro';
 import { programs } from '../data/conteudo';
 export function getStaticPaths() { return Object.keys(programs).map((program) => ({ params: { program } })); }
@@ -34,5 +35,6 @@ const idade = program.ageConfirmed ? ` · ${program.age}` : '';
 
   <section class="section sand"><div class="container content-grid"><div><h2>O que vale perguntar na visita</h2><ul class="question-list">{program.questions.map((question) => <li>{question}</li>)}</ul></div><div class="visit-panel"><h3>Veja os espaços da escola</h3><p>Conheça alguns ambientes da escola em fotos e, em uma visita, veja de perto como cada espaço é usado.</p><a class="text-link" href={`${base}estrutura-e-espacos`}>Conhecer os espaços</a></div></div></section>
 
+  <FamilyArticles pillar={`/${key}`} />
   <Callout title={`Conheça a etapa em uma visita.`} text="A equipe pode mostrar os espaços e explicar como organiza o cotidiano deste grupo." />
 </BaseLayout>

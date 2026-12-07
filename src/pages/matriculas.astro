@@ -2,6 +2,7 @@
 import BaseLayout from '../components/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Callout from '../components/Callout.astro';
+import FamilyArticles from '../components/FamilyArticles.astro';
 import { facts } from '../data/site';
 import { documentos } from '../data/conteudo';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -24,5 +25,6 @@ const { meioPeriodo, integral } = facts.periods.value;
 
   <section class="section sand"><div class="container content-grid"><div><h2>Encontre a etapa da criança</h2><p>Conheça o <a href={`${base}bercario`}>Berçário</a>, o <a href={`${base}maternal`}>Mini Maternal e o Maternal I e II</a> e a <a href={`${base}pre-escola`}>pré-escola (Jardim I e II)</a> antes de conversar com a equipe.</p></div><div><h2>Vagas e condições</h2><p>A disponibilidade de vagas e as condições de cada período são informadas pela secretaria diretamente às famílias. Veja também as <a href={`${base}duvidas-frequentes`}>perguntas frequentes</a>.</p></div></div></section>
 
+  <FamilyArticles pillar="/matriculas" />
   <Callout title="O próximo passo é conhecer a escola." text="A visita ajuda a relacionar as informações do site à experiência da sua família." />
 </BaseLayout>

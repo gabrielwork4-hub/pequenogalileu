@@ -104,10 +104,4 @@ export const pageLabels: Record<string, string> = {
   '/duvidas-frequentes': 'de perguntas frequentes',
 };
 
-export const posts = [
-  { slug: 'adaptacao-escolar-como-acolher-os-primeiros-dias', category: 'Adaptação e vínculo', title: 'Como acolher os primeiros dias de adaptação escolar', excerpt: 'Perguntas que ajudam família e escola a conversar sobre o começo da criança.', minutes: '4 min', published: '', status: 'draft' },
-  { slug: 'introducao-alimentar-com-respeito', category: 'Alimentação infantil', title: 'Introdução alimentar: o que perguntar à escola', excerpt: 'Uma conversa sobre refeições, orientações individuais e comunicação com a família.', minutes: '3 min', published: '', status: 'draft' },
-  { slug: 'seguranca-na-educacao-infantil', category: 'Segurança e cuidado', title: 'Segurança na escola infantil: perguntas para uma visita', excerpt: 'O que perguntar à equipe sobre espaços, entrada, saída e comunicação.', minutes: '3 min', published: '', status: 'draft' },
-];
-
-export const publishedPosts = posts.filter((post) => post.status === 'published');
+export { posts, publishedPosts } from './blog';

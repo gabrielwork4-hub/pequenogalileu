@@ -42,6 +42,9 @@ const titles = new Map();
 const descriptions = new Map();
 const sitemap = readFileSync(new URL('sitemap-index.xml', dist), 'utf8');
 const sitemapUrls = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
+const rss = readFileSync(new URL('rss.xml', dist), 'utf8');
+const feedArticles = new Set([...rss.matchAll(/<item>.*?<link>([^<]+)<\/link>.*?<\/item>/g)].map((match) => match[1]));
+const draftArticles = new Set();
 const robots = readFileSync(new URL('robots.txt', dist), 'utf8');
 const sitemapDirectives = robots.match(/^sitemap:.*$/gim) ?? [];
 
@@ -159,6 +162,18 @@ for (const file of files) {
       twitterImages.length === 1 && twitterImages[0] === ogImages[0], path, 'social images must use the same site URL');
   }
   const directives = meta('robots');
+  const blogPost = path.startsWith(`${base}blog/`) && normalize(path) !== `${base}blog`;
+  const draft = blogPost && tags('p').some((node) => text(node).startsWith('Rascunho editorial · '));
+  if (blogPost) {
+    if (draft) draftArticles.add(normalize(path));
+    expect(preview || !draft, path, 'draft article must not be generated in production');
+    expect(feedArticles.delete(canonical) === !draft, path, 'RSS membership must match article publication status');
+    expect(tags('a').some((node) => attr(node, 'href') === `${base}agendar-visita`), path, 'expected a link to schedule a visit');
+  }
+  if (!draft) {
+    expect(!tags('aside').some((node) => text(node).startsWith('Nota de revisão editorial:')),
+      path, 'editorial notes are only for drafts');
+  }
   expect(directives.length === 1 && directives[0] === (indexable ? 'index,follow' : 'noindex,follow'),
     path, 'robots meta directive does not match the build mode or route');
   expect(sitemapUrls.delete(canonical) === indexable, path, 'sitemap membership does not match indexability');
@@ -194,6 +209,7 @@ for (const file of files) {
 }
 
 for (const url of sitemapUrls) expect(false, 'sitemap-index.xml', `unknown URL ${url}`);
+for (const url of feedArticles) expect(false, 'rss.xml', `unknown article URL ${url}`);
 expect(pages.size > 0, 'dist', 'no HTML pages found; run npm run build first');
 let links = 0;
 for (const { url, links: hrefs } of pages.values()) {
@@ -204,6 +220,10 @@ for (const { url, links: hrefs } of pages.values()) {
       links += 1;
       const pathname = decodeURIComponent(target.pathname);
       const page = pages.get(normalize(pathname));
+      if (draftArticles.has(normalize(pathname))) {
+        expect(draftArticles.has(normalize(new URL(url).pathname)) || normalize(new URL(url).pathname) === `${base}blog`,
+          url, `unexpected link to draft ${href}`);
+      }
       const file = pathname.startsWith(base) && pathname.slice(base.length);
       const fragment = decodeURIComponent(target.hash.slice(1));
       expect(page ? !fragment || page.ids.has(fragment) : files.has(file), url, `broken link ${href}`);
