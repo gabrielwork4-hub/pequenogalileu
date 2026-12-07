@@ -1,4 +1,5 @@
-import launch from '../../site.config.json' with { type: 'json' };
+import launch from '../../site.config.json';
+import contactEmail from './contact-email.json';
 
 /**
  * Dados da escola com controle de confirmação.
@@ -15,7 +16,7 @@ const fact = <T = string>(value: T, confirmed: boolean, source: string, optional
 export const facts = {
   phone: fact('(11) 3719-1646', true, 'Apresentação 2027, Instagram oficial e placa da escola (conferidos em 07/12/2026)'),
   whatsapp: fact<string | null>('5511957373127', true, 'Apresentação 2027, p.6 e p.8 (escolha de Gabriel em 07/12/2026)'),
-  email: fact('secretariagalileu@colegiojjr.com.br', false, 'Apresentação 2027, p.6 (domínio do Colégio JJR; confirmar se é o e-mail público)'),
+  email: fact(contactEmail.value, contactEmail.confirmed, contactEmail.source),
   address: fact(
     { street: 'Rua Miguel Sevílio, 175', neighborhood: 'Rio Pequeno', locality: 'São Paulo', region: 'SP', country: 'BR' },
     false,

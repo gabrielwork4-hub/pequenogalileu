@@ -32,7 +32,7 @@
 - Remover ou confirmar o horário provisório de `site.openingHours` ("segunda a sexta, das 7h às 19h"): hoje só aparece quando `preview` for desligado, e nenhum material da escola o confirma.
 - Alinhar o número divulgado no Instagram ao escolhido para o site.
 - Chamada para solicitar visita e conhecer matrículas.
-- Só exibir o e-mail quando for confirmado em `site.ts`.
+- Só exibir o e-mail quando for confirmado em `src/data/contact-email.json`.
 
 ## Respostas aprovadas
 

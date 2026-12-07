@@ -2,7 +2,6 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { posix } from 'node:path';
 import { parse } from 'parse5';
 import config from '../astro.config.mjs';
-import { facts } from '../src/data/site.ts';
 
 const dist = new URL('../dist/', import.meta.url);
 const { preview } = JSON.parse(readFileSync(new URL('../site.config.json', import.meta.url), 'utf8'));
@@ -11,7 +10,8 @@ const origin = new URL(config.site).origin;
 const instagramUrl = 'https://www.instagram.com/o_pequenogalileu/';
 const schoolTelephone = '+551137191646';
 const schoolWhatsApp = 'https://wa.me/5511957373127';
-const schoolEmail = facts.email.confirmed ? facts.email.value : null;
+const contactEmail = JSON.parse(readFileSync(new URL('../src/data/contact-email.json', import.meta.url), 'utf8'));
+const schoolEmail = contactEmail.confirmed ? contactEmail.value : null;
 const errors = [];
 const expect = (condition, path, description) => {
   if (!condition) errors.push(`${path}: ${description}`);
