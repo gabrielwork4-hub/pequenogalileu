@@ -21,7 +21,7 @@ export const facts = {
   address: fact(
     { street: 'Rua Miguel Sevílio, 175', neighborhood: 'Rio Pequeno', locality: 'São Paulo', region: 'SP', country: 'BR' },
     false,
-    'Apresentação 2027 (p.6, p.8) e flyer; falta CEP e complemento',
+    'Rua e número confirmados no briefing (bio do Instagram e QEdu); CEP e complemento ainda pendentes',
   ),
   periods: fact(
     { meioPeriodo: { manha: '8h às 12h', tarde: '13h às 17h' }, integral: 'a combinar com a secretaria' },
@@ -60,6 +60,7 @@ export const site = {
   instagram: facts.instagram.value,
   /** Telefone, WhatsApp e e-mail só aparecem quando os três estão confirmados e o WhatsApp tem número. */
   contactReady: facts.phone.confirmed && facts.whatsapp.confirmed && facts.email.confirmed && Boolean(facts.whatsapp.value),
+  contactPendingMessage: 'Canais em validação com a escola.',
   notice: 'Dados de contato e imagens provisórios — aguardando validação da escola.',
 };
 

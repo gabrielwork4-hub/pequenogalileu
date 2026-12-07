@@ -31,7 +31,7 @@ const whatsapp = whatsappFor(Astro.url.pathname, base);
               <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
               {whatsapp && <li><a href={whatsapp} target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a></li>}
             </ul>
-          ) : <p>Os canais de atendimento serão divulgados em breve nesta página.</p>}
+          ) : <p>{site.contactPendingMessage}</p>}
         </article>
       </div>
       <div class="hero-actions">
