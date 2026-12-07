@@ -7,6 +7,7 @@ const dist = new URL('../dist/', import.meta.url);
 const { preview } = JSON.parse(readFileSync(new URL('../site.config.json', import.meta.url), 'utf8'));
 const base = config.base.replace(/\/?$/, '/');
 const origin = new URL(config.site).origin;
+const instagramUrl = 'https://www.instagram.com/o_pequenogalileu/';
 const errors = [];
 const expect = (condition, path, description) => {
   if (!condition) errors.push(`${path}: ${description}`);
@@ -69,6 +70,12 @@ for (const file of files) {
   uniqueValue(tags('title').map(text), titles, path, 'title');
   expect(tags('h1').length === 1, path, 'expected exactly one H1');
   for (const image of tags('img')) expect(attr(image, 'alt') !== undefined, path, `missing alt on ${attr(image, 'src')}`);
+  if (path === base || normalize(path) === `${base}contato`) {
+    const instagramLink = (node) => node.tagName === 'a' && attr(node, 'href') === instagramUrl;
+    const region = path === base ? 'footer' : 'main';
+    expect(tags(region).some((node) => [...elements(node)].some(instagramLink)),
+      path, `expected the official Instagram link in ${region}`);
+  }
   if (normalize(path) === `${base}estrutura-e-espacos`) {
     const spaces = tags('section').find((node) => attr(node, 'aria-labelledby') === 'conheca-nossos-espacos');
     const list = spaces && [...elements(spaces)].find((node) => node.tagName === 'ul');
@@ -97,9 +104,14 @@ for (const file of files) {
   expect(directives.length === 1 && directives[0] === (indexable ? 'index,follow' : 'noindex,follow'),
     path, 'robots meta directive does not match the build mode or route');
   expect(sitemapUrls.delete(canonical) === indexable, path, 'sitemap membership does not match indexability');
-  for (const script of tags('script').filter((node) => attr(node, 'type') === 'application/ld+json')) {
+  const schemas = tags('script').filter((node) => attr(node, 'type') === 'application/ld+json');
+  let hasSchoolInstagram = false;
+  for (const script of schemas) {
     try {
       const schema = JSON.parse(text(script));
+      if (schema['@type'] === 'Preschool') {
+        hasSchoolInstagram = Array.isArray(schema.sameAs) && schema.sameAs.includes(instagramUrl);
+      }
       if (schema['@type'] !== 'BreadcrumbList') continue;
       const crumbs = schema.itemListElement;
       expect(crumbs.every(({ item }) => item?.startsWith(`${origin}${base}`)) && crumbs.at(-1)?.item === canonical,
@@ -108,6 +120,7 @@ for (const file of files) {
       expect(false, path, 'invalid JSON-LD');
     }
   }
+  if (path === base) expect(hasSchoolInstagram, path, 'expected the official Instagram in Preschool sameAs');
   pages.set(normalize(path), {
     url: canonical,
     ids: new Set(nodes.flatMap((node) => [attr(node, 'id')]).filter(Boolean)),

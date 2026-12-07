@@ -47,4 +47,6 @@ Levantadas na [auditoria](../../docs/auditoria-blocos-e-enriquecimento.md) e no 
 
 | M-28 | 07/12/2026 | Estrutura e espaços | Seção “Conheça nossos espaços” com horta, refeitório, berçário (com link para a etapa) e ateliê de artes. Os quatro cartões ficam sem foto até a escola disponibilizar os originais autorizados. | Áudio encaminhado da dona da escola (03/12/2026) | Dona da escola (lista de ambientes) | — |
 
+| M-29 | 07/12/2026 | Rodapé, Contato e dados estruturados | Link para o Instagram oficial [@o_pequenogalileu](https://www.instagram.com/o_pequenogalileu/), independente da validação de telefone, WhatsApp e e-mail. | Link enviado por Gabriel | Gabriel (07/12/2026) | — |
+
 *(Copie a linha acima a cada nova mudança.)*

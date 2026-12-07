@@ -60,7 +60,7 @@ Para lançar: confirmar cada dado em `src/data/site.ts`, preencher o WhatsApp ce
 
 ## Dados da escola e confirmação
 
-Todos vêm do material recebido em 02/12/2026 e estão **como não confirmados**. Telefone, WhatsApp e e-mail só aparecem, e o botão de WhatsApp só liga, quando os três estiverem confirmados. As idades e o Instagram **não aparecem no site** enquanto não forem confirmados e não bloqueiam o lançamento.
+Os dados vêm do material recebido em 02/12/2026. Telefone, WhatsApp e e-mail só aparecem, e o botão de WhatsApp só liga, quando os três estiverem confirmados. As idades ainda não aparecem no site. As idades e o Instagram não bloqueiam o lançamento.
 
 | Dado | Valor no código | Observação |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ Todos vêm do material recebido em 02/12/2026 e estão **como não confirmados**
 | Períodos | Meio período: manhã 8h às 12h ou tarde 13h às 17h; integral a combinar | Aparecem em Matrículas e, quando for o lançamento, no cabeçalho. |
 | Turmas | Berçário; Mini Maternal; Maternal I e II; Jardim I e II | Une a capa e a página 4 do informativo, que divergem. Aguardando a lista oficial. |
 | Idades das etapas | Provisórias, **não exibidas** | O material não informa idades. |
-| Instagram | @o_pequenogalileu | **Não exibido** até confirmar. |
+| Instagram | [@o_pequenogalileu](https://www.instagram.com/o_pequenogalileu/) | Confirmado por Gabriel em 07/12/2026; exibido no rodapé, em Contato e no `sameAs` do Preschool. |
 
 ## Imagens e marca
 

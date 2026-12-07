@@ -32,6 +32,7 @@ const whatsapp = whatsappFor(Astro.url.pathname, base);
               {whatsapp && <li><a href={whatsapp} target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a></li>}
             </ul>
           ) : <p>{site.contactPendingMessage}</p>}
+          {site.instagramUrl && <p><a class="text-link" href={site.instagramUrl}>Instagram oficial</a></p>}
         </article>
       </div>
       <div class="hero-actions">

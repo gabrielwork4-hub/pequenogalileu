@@ -27,7 +27,6 @@
 - Links de mapa e rota (Google Maps e Waze) conferidos pela escola.
 - Telefone, WhatsApp oficial e e-mail validados, **testados** pela escola.
 - Distinguir horário de atendimento da secretaria e horário escolar.
-- Perfil oficial de Instagram (o material traz @o_pequenogalileu; falta a confirmação).
 - Remover ou confirmar o horário provisório de `site.openingHours` ("segunda a sexta, das 7h às 19h"): hoje só aparece quando `preview` for desligado, e nenhum material da escola o confirma.
 - Resolver o conflito do WhatsApp e o e-mail antes de ligar `contactReady`.
 - Chamada para solicitar visita e conhecer matrículas.
@@ -47,7 +46,7 @@
 | E-mail público | `[EXTRAÍDO]` secretariagalileu@colegiojjr.com.br, no domínio do Colégio JJR. O site traz contato@opequenogalileu.com.br, não confirmado. Confirmar qual é o e-mail público e a relação com o JJR. | Apresentação 2027, p.6 | |
 | Horário de atendimento ao público | `[CONFIRMAR]` | | |
 | Horário de funcionamento da escola | `[EXTRAÍDO]` Meio período: manhã 08:00 às 12:00, tarde 13:00 às 17:00. Integral: à combinar. A tabela de valores cita integral de até 10 e de até 12 horas. O horário provisório do site (7h às 19h) não aparece no material. | Apresentação 2027, p.6 e p.7 | |
-| Instagram oficial e outros canais | `[EXTRAÍDO]` @o_pequenogalileu | Apresentação 2027, p.8 | |
+| Instagram oficial | [@o_pequenogalileu](https://www.instagram.com/o_pequenogalileu/) | Apresentação 2027, p.8; link enviado por Gabriel | Gabriel, 07/12/2026 |
 
 ## Proposta editorial
 
