@@ -91,6 +91,10 @@ for (const file of files) {
       path, 'expected four confirmed spaces in the spaces list');
     expect(cards[2] && [...elements(cards[2])].some((node) => node.tagName === 'a' && attr(node, 'href') === `${base}bercario`),
       path, 'expected the Berçário card to link to the Berçário page');
+    const nurseryVisual = cards[2]?.childNodes.find((node) => node.tagName === 'div' && attr(node, 'aria-hidden') === 'true');
+    expect(nurseryVisual && [...elements(nurseryVisual)].some((node) => node.tagName === 'svg') &&
+      ![...elements(cards[2])].some((node) => node.tagName === 'img'),
+      path, 'expected a decorative illustration and no photo in the Berçário card');
     const spacePhotos = ['horta-galileu', 'refeitorio-galileu', null, 'atelie-de-artes-galileu'];
     for (const [index, name] of spacePhotos.entries()) {
       if (!name) continue;
