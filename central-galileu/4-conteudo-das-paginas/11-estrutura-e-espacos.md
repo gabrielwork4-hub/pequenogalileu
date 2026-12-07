@@ -23,15 +23,18 @@ Esta é a página mais avançada. A galeria já usa **seis fotos reais da escola
 
 A sétima foto (`aluno-lupa-galileu.webp`) está no destaque da home. Os títulos descrevem o que a imagem mostra, mas **não identificam o ambiente** da escola (por exemplo, a sala de qual etapa).
 
+A seção **Conheça nossos espaços** apresenta horta, refeitório, berçário e ateliê de artes em cartões sem foto.
+
 ## O que falta para o texto final
 
-- Confirmar **quais ambientes existem**, o nome oficial de cada um e para que servem.
+- Completar o inventário de ambientes, com nomes oficiais e usos.
 - Dizer quais grupos usam cada ambiente e para quê (cuidado, brincar, alimentação, descanso, movimento).
 - Legendas que a coordenação aprove.
 - Entrada, saída, circulação, acessibilidade e orientações de acesso confirmadas.
 - ~~Autorização de uso de imagem das fotos publicadas que mostram crianças (`aluno-lupa-galileu`, `alunos-computador`)~~ **Feita em 03/12/2026**, informada pelo responsável pelo site; falta a autorização das fotos novas.
 - Atualizar os avisos "imagens ilustrativas" das etapas quando as autorizações estiverem registradas (ver [M-10](../2-modificacoes/REGISTRO-DE-MODIFICACOES.md)).
-- Fotos de fachada e entrada, e das áreas de alimentação e descanso, se existirem. A página 2 da apresentação mostra a placa "E.E.I. O Pequeno Galileu"; pedir o original em boa resolução.
+- **Fotos pendentes:** horta, refeitório, berçário e ateliê de artes. Pedir à escola os originais que identifiquem cada ambiente e, se houver crianças, a autorização documentada. Os WebPs atuais não identificam esses quatro espaços e as três fotos encaminhadas do Colégio Jean Jacques Rousseau não são do Pequeno Galileu.
+- Fotos de fachada e entrada e da área de descanso, se houver. A página 2 da apresentação mostra a placa "E.E.I. O Pequeno Galileu"; pedir o original em boa resolução.
 
 Antes das fotos novas, a direção pode enviar só o **inventário em texto** dos espaços, para evitar legendas genéricas.
 
@@ -41,7 +44,7 @@ Antes das fotos novas, a direção pode enviar só o **inventário em texto** do
 
 | Informação | Resposta aprovada | Fonte (documento) | Aprovada por / data |
 | --- | --- | --- | --- |
-| Lista de ambientes existentes, com nome oficial e uso | `[CONFIRMAR]` O material não lista ambientes. Aparecem em foto a fachada com a placa (p.2) e salas e áreas externas em atividade (p.4 e p.5). | Apresentação 2027, p.2, p.4 e p.5 | |
+| Ambientes confirmados | Horta, refeitório, berçário e ateliê de artes. Nomes e detalhes dos demais ambientes ainda em aberto. | Áudio encaminhado da dona da escola | Dona da escola, 03/12/2026 |
 | Ambiente de cada foto já publicada | `[CONFIRMAR]` | | |
 | Etapas que usam cada ambiente | `[CONFIRMAR]` | | |
 | Acessibilidade e orientações de acesso | `[CONFIRMAR]` | | |
@@ -57,7 +60,7 @@ Antes das fotos novas, a direção pode enviar só o **inventário em texto** do
 
 ## Não escrever
 
-- Lactário, solário, horta, enfermaria, parque ou qualquer estrutura inferida de concorrentes.
+- Lactário, solário, enfermaria, parque ou qualquer estrutura inferida de concorrentes.
 - Legenda que dê nome ou função a um ambiente que a escola não confirmou.
 - Informação de acessibilidade não conferida.
 - Foto de criança sem autorização registrada.

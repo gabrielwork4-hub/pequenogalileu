@@ -69,6 +69,16 @@ for (const file of files) {
   uniqueValue(tags('title').map(text), titles, path, 'title');
   expect(tags('h1').length === 1, path, 'expected exactly one H1');
   for (const image of tags('img')) expect(attr(image, 'alt') !== undefined, path, `missing alt on ${attr(image, 'src')}`);
+  if (normalize(path) === `${base}estrutura-e-espacos`) {
+    const spaces = tags('section').find((node) => attr(node, 'aria-labelledby') === 'conheca-nossos-espacos');
+    const list = spaces && [...elements(spaces)].find((node) => node.tagName === 'ul');
+    const cards = list?.childNodes.filter((node) => node.tagName === 'li') ?? [];
+    const headings = cards.map((card) => card.childNodes.find((node) => node.tagName === 'h3'));
+    expect(headings.map((heading) => heading && text(heading)).join(', ') === 'Horta, Refeitório, Berçário, Ateliê de artes',
+      path, 'expected four confirmed spaces in the spaces list');
+    expect(cards[2] && [...elements(cards[2])].some((node) => node.tagName === 'a' && attr(node, 'href') === `${base}bercario`),
+      path, 'expected the Berçário card to link to the Berçário page');
+  }
   expect(canonicals.length === 1 && attr(canonicals[0], 'href') === expectedCanonical, path, `expected canonical ${expectedCanonical}`);
   if (redirectTarget) {
     const refresh = meta('refresh', 'http-equiv');
