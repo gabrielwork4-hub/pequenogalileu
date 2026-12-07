@@ -10,6 +10,7 @@ Este é o documento-mãe. Os detalhes estão em quatro arquivos:
 | [02 Seções e fotos](02-secoes-e-fotos.md) | Como cada página se organiza, qual foto cada seção pede e a lista do que fotografar. |
 | [03 SEO orgânico](03-seo-organico.md) | O que os dados de busca dizem, que página mira cada termo e o que fazer fora do site (Google Meu Negócio). |
 | [04 Inventário de fotos](04-inventario-de-fotos.md) | Tabela viva das fotos que já temos e das que vão chegar, com autorização e destino. |
+| [05 Revisão SEO 360](05-revisao-seo-360.md) | Revisão técnica e estratégica de 07/12/2026: o que foi corrigido, dados do Ahrefs e o que falta para o lançamento. |
 
 ## Status da execução (03/12/2026)
 

@@ -1,12 +1,14 @@
 ---
 import BaseLayout from '../components/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Callout from '../components/Callout.astro';
 import { facts } from '../data/site';
 import { documentos } from '../data/conteudo';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const { meioPeriodo, integral } = facts.periods.value;
 ---
-<BaseLayout title="Matrículas 2027 | O Pequeno Galileu" description="Matrículas 2027 no Pequeno Galileu, no Rio Pequeno: períodos de atendimento, documentos necessários e como falar com a secretaria.">
+<BaseLayout title="Matrículas 2027 no Rio Pequeno | O Pequeno Galileu" description="Matrículas 2027 no Pequeno Galileu, no Rio Pequeno: períodos de atendimento, documentos necessários e como falar com a secretaria.">
+  <div class="container"><Breadcrumbs items={[{ label: 'Matrículas' }]} /></div>
   <section class="page-hero"><div class="container narrow"><p class="eyebrow">Matrículas 2027</p><h1>Matrículas no Pequeno Galileu</h1><p>Estamos entusiasmados em receber as famílias para as matrículas de 2027. Para uma transição tranquila, é importante reunir a documentação necessária. Converse com a secretaria sobre a etapa da criança, a disponibilidade de vagas e as condições.</p><a class="button" href={`${base}agendar-visita`}>Solicitar uma visita</a></div></section>
 
   <section class="section"><div class="container"><div class="section-header"><h2>Como começar</h2><p>Quatro passos para conhecer a escola e organizar a matrícula.</p></div><ol class="steps"><li><strong>Fale com a escola</strong><span>Conte a idade da criança e a etapa de interesse.</span></li><li><strong>Conheça a escola</strong><span>Converse com a equipe e veja os espaços em uma visita.</span></li><li><strong>Receba as orientações</strong><span>A secretaria informa vagas, períodos e condições vigentes.</span></li><li><strong>Reúna a documentação</strong><span>Confira a lista de documentos nesta página.</span></li></ol></div></section>

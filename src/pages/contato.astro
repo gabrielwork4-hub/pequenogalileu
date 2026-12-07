@@ -1,14 +1,25 @@
 ---
 import BaseLayout from '../components/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { site } from '../data/site';
+import { preschoolSchema } from '../lib/schema';
+import { pageUrl, siteUrl } from '../lib/urls';
 import { mailtoHref, telHref, whatsappFor } from '../lib/contact';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const tel = telHref();
 const email = mailtoHref();
 const whatsapp = whatsappFor(Astro.url.pathname, base);
+const origin = Astro.site ?? Astro.url;
+const url = pageUrl(Astro.url.pathname, origin);
+const preschool = preschoolSchema(siteUrl('/', origin), siteUrl('og-default.jpg', origin));
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'ContactPage', '@id': url, url, name: 'Contato e localização', inLanguage: 'pt-BR', about: { '@id': preschool['@id'] } },
+  preschool,
+];
 ---
-<BaseLayout title="Contato e localização | O Pequeno Galileu" description={`Encontre O Pequeno Galileu em ${site.address} e veja como falar com a escola.`}>
+<BaseLayout title="Contato e localização | O Pequeno Galileu" description={`Encontre O Pequeno Galileu em ${site.address} e veja como falar com a escola.`} {schema}>
+  <div class="container"><Breadcrumbs items={[{ label: 'Contato' }]} /></div>
   <section class="section">
     <div class="container">
       <p class="eyebrow">{site.city}</p>

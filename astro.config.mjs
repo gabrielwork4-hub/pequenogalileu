@@ -14,4 +14,5 @@ export default defineConfig({
   base: isGitHubPreview ? '/pequenogalileu' : '/',
   output: 'static',
   trailingSlash: 'never',
+  build: { format: 'file' },
 });
