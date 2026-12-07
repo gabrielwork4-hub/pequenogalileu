@@ -79,6 +79,16 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     .has-whatsapp > .site-content {
       position: relative;
       overflow: auto;
+      container-type: size;
+    }
+
+    .has-whatsapp :global(.mobile-menu) {
+      position: static;
+    }
+
+    .has-whatsapp :global(.mobile-menu[open] nav) {
+      right: 1rem;
+      max-height: min(75vh, calc(100cqh - 100% - .6rem));
     }
 
     .whatsapp-dock {
