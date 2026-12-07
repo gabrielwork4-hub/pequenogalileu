@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { publishedPosts, site } from '../data/site';
 import { siteUrl } from '../lib/urls';
-const routes = ['/', '/a-escola', '/proposta-pedagogica', '/rotina-e-cuidados', '/vida-na-escola', '/estrutura-e-espacos', '/bercario', '/maternal', '/pre-escola', '/matriculas', '/agendar-visita', '/contato', '/duvidas-frequentes', '/privacidade', '/termos-de-uso'];
+const routes = ['/', '/quem-somos', '/proposta-pedagogica', '/rotina-e-cuidados', '/vida-na-escola', '/estrutura-e-espacos', '/bercario', '/maternal', '/pre-escola', '/matriculas', '/agendar-visita', '/contato', '/duvidas-frequentes', '/privacidade', '/termos-de-uso'];
 export const GET: APIRoute = ({ site: origin, url }) => {
   const blogRoutes = publishedPosts.length ? ['/blog', ...publishedPosts.map((post) => `/blog/${post.slug}`)] : [];
   const urls = site.preview ? '' : [...routes, ...blogRoutes]

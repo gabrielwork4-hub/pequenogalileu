@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import StageCard from '../components/StageCard.astro';
+import { etapas, lema } from '../data/conteudo';
+import { site } from '../data/site';
+import { preschoolSchema } from '../lib/schema';
+import { pageUrl, siteUrl } from '../lib/urls';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const title = 'Quem Somos | O Pequeno Galileu, Educação Infantil no Rio Pequeno';
+const description = "Conheça a história, a proposta pedagógica e os princípios d'O Pequeno Galileu, no Rio Pequeno, em São Paulo. Agende uma visita.";
+const origin = Astro.site ?? Astro.url;
+const url = pageUrl(Astro.url.pathname, origin);
+const preschool = preschoolSchema(siteUrl('/', origin), siteUrl('og-default.jpg', origin));
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  '@id': url,
+  url,
+  name: title,
+  description,
+  inLanguage: 'pt-BR',
+  about: { '@id': preschool['@id'] },
+};
+const principios = [
+  { nome: 'Individualidade', ideia: 'Reconhecer os talentos de cada criança e respeitar seu tempo de aprender.' },
+  { nome: 'Autogoverno', ideia: 'Reconhecer as próprias emoções e aprender a fazer escolhas com autonomia e autocontrole.' },
+  { nome: 'Caráter', ideia: 'Praticar a honestidade e tratar as outras pessoas com respeito e empatia.' },
+  { nome: 'Mordomia', ideia: 'Usar bem o tempo e cuidar dos materiais, dos espaços e da natureza.' },
+  { nome: 'Semeadura e Colheita', ideia: 'Entender que nossas escolhas têm consequências e que podemos aprender com elas e recomeçar.' },
+  { nome: 'Soberania', ideia: 'Viver a fé cristã com humildade e respeito ao próximo.' },
+  { nome: 'Aliança', ideia: 'Construir uma parceria entre a criança, a família e a escola.' },
+];
+---
+<BaseLayout {title} {description} {schema}>
+  <div class="container"><Breadcrumbs items={[{ label: 'Quem somos' }]} /></div>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <p class="eyebrow">Educação infantil no Rio Pequeno</p>
+        <h1>Quem somos</h1>
+        <p>O Pequeno Galileu nasceu de um sonho: acolher a infância e ajudar cada criança a crescer com autonomia, valores e caráter. Somos uma escola de educação infantil no Rio Pequeno, em São Paulo.</p>
+        <a class="button" href={`${base}agendar-visita`}>Agendar visita</a>
+      </div>
+      <blockquote class="lede-quote">{lema.frase}, {lema.complemento}.</blockquote>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Como o Pequeno Galileu nasceu</h2>
+      <p>A escola surgiu do desejo de unir educação e cuidado. Desde o começo, a ideia era oferecer um lugar onde as crianças pudessem aprender com afeto, conviver com respeito e viver a infância sem pressa.</p>
+    </div>
+  </section>
+
+  <section class="section sand">
+    <div class="container narrow">
+      <h2>Nossa proposta pedagógica</h2>
+      <p>A criança está no centro do aprendizado. As metodologias ativas dão espaço para ela fazer perguntas, experimentar e colaborar. Nos Territórios de Aprendizagem, a natureza, a comunidade e a cultura também fazem parte do que se aprende.</p>
+      <p>Os livros e a plataforma digital do Sistema Positivo de Ensino apoiam esse trabalho.</p>
+      <a class="text-link" href={`${base}proposta-pedagogica`}>Conheça a proposta pedagógica</a>
+    </div>
+  </section>
+
+  <section class="section" id="valores">
+    <div class="container narrow">
+      <h2>Educação por Princípios</h2>
+      <p>Nossa missão é formar pessoas independentes, equilibradas e conscientes. Seguimos uma filosofia educacional cristã reformada e respeitamos as singularidades de cada criança.</p>
+      <dl class="principios">
+        {principios.map(({ nome, ideia }) => (
+          <div><dt>{nome}</dt><dd>{ideia}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section sand">
+    <div class="container narrow">
+      <h2>O dia a dia</h2>
+      <p>O PES English trabalha a conversação em inglês, a Escola da Inteligência desenvolve habilidades sociais e emocionais, e o Devocional abre espaço para a reflexão. Entre as atividades da escola estão balé, judô, musicalização e culinária.</p>
+      <p>Ao longo do ano, a escola também realiza eventos como a Expo Galileu, a Mostra Cultural e Ação Global, a Copinha Galileu, a Semana das Crianças e a Festa da Família.</p>
+      <a class="text-link" href={`${base}vida-na-escola`}>Conheça a vida na escola</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Espaços e cuidado</h2>
+      <p>No mercadinho, na feirinha e na oficina de brincadeira, as crianças têm espaço para imaginar e explorar. A equipe acompanha cada criança de perto, respeitando suas necessidades. As famílias podem escolher meio período ou combinar com a secretaria o atendimento integral.</p>
+      <p>Estamos na {site.address}.</p>
+      <a class="text-link" href={`${base}estrutura-e-espacos`}>Conheça os espaços da escola</a>
+    </div>
+  </section>
+
+  <section class="section sand">
+    <div class="container">
+      <div class="section-header">
+        <h2>Etapas atendidas</h2>
+        <p>Do Berçário à Pré-escola, cada etapa acompanha um momento da infância.</p>
+      </div>
+      <div class="stage-grid">
+        {etapas.map(({ nome, resumo, pagina, ancora, icone }) => (
+          <StageCard title={nome} description={resumo} href={`${base}${pagina}${ancora}`} icon={icone} />
+        ))}
+      </div>
+      <p class="pillars-note"><a class="text-link" href={`${base}matriculas`}>Saiba como funcionam as matrículas</a></p>
+    </div>
+  </section>
+
+  <section class="callout">
+    <div class="container callout-inner">
+      <div>
+        <h2>Uma história que continua</h2>
+        <p>O Colégio Jean Jacques Rousseau surgiu para dar continuidade à caminhada escolar iniciada no Galileu. Homologado em 30 de setembro de 2010, o colégio abriu as portas em 3 de fevereiro de 2011. Em 2018, ex-alunos do Galileu estavam entre os formandos das primeiras turmas de 9º ano e de Ensino Médio do JJR.</p>
+        <p><a href="https://www.colegiojjr.com.br/sobre-nos/">Leia a história do Colégio JJR</a>.</p>
+      </div>
+      <div class="cta-stack"><a class="button" href={`${base}agendar-visita`}>Agendar visita</a></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .principios { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+  .principios div { padding: 1rem; background: #fff; border-radius: .85rem; }
+  .principios dt { font-weight: 700; }
+  .principios dd { margin: .35rem 0 0; }
+  .callout p a { text-decoration: underline; }
+</style>

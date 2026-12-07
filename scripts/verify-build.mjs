@@ -57,24 +57,32 @@ for (const file of files) {
   if (!file.endsWith('.html')) continue;
   const path = `${base}${file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')}`;
   const canonical = `${origin}${path === base ? base : normalize(path)}`;
+  const redirectTarget = normalize(path) === `${base}a-escola` ? `${base}quem-somos` : null;
+  const expectedCanonical = redirectTarget ? `${origin}${redirectTarget}` : canonical;
   const nodes = [...elements(parse(readFileSync(new URL(file, dist), 'utf8')))];
   const tags = (tag) => nodes.filter((node) => node.tagName === tag);
   const meta = (name, attribute = 'name') => tags('meta').filter((node) => attr(node, attribute) === name)
     .map((node) => attr(node, 'content'));
   const canonicals = tags('link').filter((node) => attr(node, 'rel') === 'canonical');
-  const indexable = !preview && !['404.html', '404/index.html'].includes(file) &&
+  const indexable = !redirectTarget && !preview && !['404.html', '404/index.html'].includes(file) &&
     (normalize(path) !== `${base}blog` || hasBlogArticles);
   uniqueValue(tags('title').map(text), titles, path, 'title');
-  uniqueValue(meta('description'), descriptions, path, 'description');
   expect(tags('h1').length === 1, path, 'expected exactly one H1');
   for (const image of tags('img')) expect(attr(image, 'alt') !== undefined, path, `missing alt on ${attr(image, 'src')}`);
-  expect(canonicals.length === 1 && attr(canonicals[0], 'href') === canonical, path, `expected canonical ${canonical}`);
-  const ogUrls = meta('og:url', 'property');
-  expect(ogUrls.length === 1 && ogUrls[0] === canonical, path, 'og:url must match canonical');
-  const ogImages = meta('og:image', 'property');
-  const twitterImages = meta('twitter:image');
-  expect(ogImages.length === 1 && ogImages[0]?.startsWith(`${origin}${base}`) &&
-    twitterImages.length === 1 && twitterImages[0] === ogImages[0], path, 'social images must use the same site URL');
+  expect(canonicals.length === 1 && attr(canonicals[0], 'href') === expectedCanonical, path, `expected canonical ${expectedCanonical}`);
+  if (redirectTarget) {
+    const refresh = meta('refresh', 'http-equiv');
+    expect(refresh.length === 1 && refresh[0] === `0; url=${redirectTarget}`, path, `expected meta refresh to ${redirectTarget}`);
+    expect(tags('a').some((link) => attr(link, 'href') === redirectTarget), path, `expected a fallback link to ${redirectTarget}`);
+  } else {
+    uniqueValue(meta('description'), descriptions, path, 'description');
+    const ogUrls = meta('og:url', 'property');
+    expect(ogUrls.length === 1 && ogUrls[0] === canonical, path, 'og:url must match canonical');
+    const ogImages = meta('og:image', 'property');
+    const twitterImages = meta('twitter:image');
+    expect(ogImages.length === 1 && ogImages[0]?.startsWith(`${origin}${base}`) &&
+      twitterImages.length === 1 && twitterImages[0] === ogImages[0], path, 'social images must use the same site URL');
+  }
   const directives = meta('robots');
   expect(directives.length === 1 && directives[0] === (indexable ? 'index,follow' : 'noindex,follow'),
     path, 'robots meta directive does not match the build mode or route');

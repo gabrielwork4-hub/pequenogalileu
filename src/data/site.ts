@@ -75,7 +75,7 @@ if (!site.preview) {
 }
 
 export const navigation = [
-  { href: '/a-escola', label: 'A escola' },
+  { href: '/quem-somos', label: 'A escola' },
   { href: '/bercario', label: 'Berçário' },
   { href: '/maternal', label: 'Maternal' },
   { href: '/pre-escola', label: 'Pré-escola' },
@@ -87,7 +87,7 @@ export const navigation = [
 /** Como a página é citada na mensagem pronta do WhatsApp ("Vi a página ..."). */
 export const pageLabels: Record<string, string> = {
   '/': 'inicial',
-  '/a-escola': 'da escola',
+  '/quem-somos': 'Quem somos',
   '/proposta-pedagogica': 'da proposta pedagógica',
   '/bercario': 'do Berçário',
   '/maternal': 'do Mini Maternal e do Maternal',
