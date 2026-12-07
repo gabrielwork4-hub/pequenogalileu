@@ -45,4 +45,8 @@ Levantadas na [auditoria](../../docs/auditoria-blocos-e-enriquecimento.md) e no 
 | M-26 | 03/12/2026 | Imagens | Autorização de imagem registrada para as duas fotos com crianças já no site (lupa; livros e notebooks), informada pelo responsável: as fotos foram enviadas à escola, que as autorizou. As duas ficam na prévia. As demais fotos continuam pendentes. | Resposta à pergunta sobre retirar as fotos | Você (03/12/2026) | — |
 | M-27 | 03/12/2026 | Publicação | `main` atualizada com os textos em preto (M-24) e os registros. A faixa "Prévia de revisão" existia só na página temporária (não vai à `main`) e foi retirada de lá. | Pedido: "vincular à main, sem essa prévia de revisão" | Você (03/12/2026) | `9c4c518` |
 
+| M-28 | 07/12/2026 | Estrutura e espaços | Seção “Conheça nossos espaços” com horta, refeitório, berçário (com link para a etapa) e ateliê de artes. Os quatro cartões ficam sem foto até a escola disponibilizar os originais autorizados. | Áudio encaminhado da dona da escola (03/12/2026) | Dona da escola (lista de ambientes) | — |
+
+| M-29 | 07/12/2026 | Rodapé, Contato e dados estruturados | Link para o Instagram oficial [@o_pequenogalileu](https://www.instagram.com/o_pequenogalileu/), independente da validação de telefone, WhatsApp e e-mail. | Link enviado por Gabriel | Gabriel (07/12/2026) | — |
+
 *(Copie a linha acima a cada nova mudança.)*

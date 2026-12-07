@@ -30,7 +30,7 @@ export const facts = {
   ),
   // Nomes das turmas como aparecem no material. A capa e a página 4 divergem (Maternal I e II só aparece na página 4).
   groups: fact('Berçário; Mini Maternal; Maternal I e II; Jardim I e II', false, 'Apresentação 2027 (capa e p.4); aguardando a lista oficial'),
-  instagram: fact('o_pequenogalileu', false, 'Apresentação 2027, p.8', true),
+  instagram: fact('o_pequenogalileu', true, 'Confirmado por Gabriel em 07/12/2026 (Apresentação 2027, p.8)', true),
   // Idades: o material não informa. Só aparecem no site depois de confirmadas.
   ageBercario: fact('A partir de 4 meses', false, 'Provisório: o material da escola não informa idades', true),
   ageMaternal: fact('1 a 3 anos', false, 'Provisório: o material da escola não informa idades', true),
@@ -57,7 +57,7 @@ export const site = {
   address,
   mapUrl: `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: address })}`,
   openingHours: `Meio período: manhã das ${meioPeriodo.manha} ou tarde das ${meioPeriodo.tarde}. Integral ${integral}.`,
-  instagram: facts.instagram.value,
+  instagramUrl: facts.instagram.confirmed ? `https://www.instagram.com/${facts.instagram.value}/` : null,
   /** Telefone, WhatsApp e e-mail só aparecem quando os três estão confirmados e o WhatsApp tem número. */
   contactReady: facts.phone.confirmed && facts.whatsapp.confirmed && facts.email.confirmed && Boolean(facts.whatsapp.value),
   contactPendingMessage: 'Canais em validação com a escola.',

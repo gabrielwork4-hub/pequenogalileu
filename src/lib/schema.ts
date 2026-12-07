@@ -29,6 +29,6 @@ export function preschoolSchema(homeUrl: string, imageUrl: string): Record<strin
   };
   if (facts.phone.confirmed) schema.telephone = `+55${site.phone.replace(/\D/g, '')}`;
   if (facts.email.confirmed) schema.email = site.email;
-  if (facts.instagram.confirmed) schema.sameAs = [`https://www.instagram.com/${site.instagram}/`];
+  if (site.instagramUrl) schema.sameAs = [site.instagramUrl];
   return schema;
 }
