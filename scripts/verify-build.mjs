@@ -95,11 +95,12 @@ for (const file of files) {
     expect(tags('a').some((node) => attr(node, 'data-origin') === 'botao-flutuante' && isWhatsApp(node)),
       path, 'expected the official WhatsApp in the floating button');
     const dock = nodes.find((node) => hasClass(node, 'whatsapp-dock'));
-    const content = nodes.find((node) => hasClass(node, 'site-content'));
-    expect(dock && content && dock.parentNode === content.parentNode && hasClass(dock.parentNode, 'has-whatsapp') &&
+    const [body] = tags('body');
+    const [html] = tags('html');
+    expect(dock?.parentNode === body && hasClass(html, 'has-whatsapp') &&
       [...elements(dock)].some((node) => node.tagName === 'a' && hasClass(node, 'whatsapp-float') && isWhatsApp(node)) &&
-      ['header', 'main', 'footer'].every((tag) => content.childNodes.some((node) => node.tagName === tag)),
-      path, 'expected the mobile WhatsApp dock outside the page content');
+      ['header', 'main', 'footer'].every((tag) => body.childNodes.some((node) => node.tagName === tag)),
+      path, 'expected document-level content and a separate mobile WhatsApp dock');
     if ([`${base}contato`, `${base}agendar-visita`].includes(normalize(path))) {
       const mainLinks = linksIn('main');
       expect(mainLinks.some(isTelephone) && mainLinks.some(isWhatsApp), path, 'expected phone and WhatsApp in main content');

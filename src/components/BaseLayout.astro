@@ -23,7 +23,7 @@ const imageUrl = siteUrl(image, origin);
 const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 ---
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class:list={[{ 'has-whatsapp': whatsapp }]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -56,13 +56,11 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     <title>{title}</title>
     {schemas.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
-  <body class:list={[{ 'has-whatsapp': whatsapp }]}>
-    <div class="site-content">
-      <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-      <Header />
-      <main id="conteudo" tabindex="-1"><slot /></main>
-      <Footer />
-    </div>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <Header />
+    <main id="conteudo" tabindex="-1"><slot /></main>
+    <Footer />
     {whatsapp && <div class="whatsapp-dock"><WhatsAppButton href={whatsapp} /></div>}
   </body>
 </html>
@@ -70,16 +68,17 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 <style>
   @media (max-width: 520px) {
     .has-whatsapp {
-      display: grid;
-      grid-template-rows: minmax(0, 1fr) auto;
-      height: 100vh;
-      height: 100dvh;
+      --whatsapp-dock-height: calc(4.15rem + 1px + env(safe-area-inset-bottom, 0px));
+      scroll-padding-top: 8rem;
+      scroll-padding-bottom: var(--whatsapp-dock-height);
     }
 
-    .has-whatsapp > .site-content {
-      position: relative;
-      overflow: auto;
-      container-type: size;
+    .has-whatsapp > body {
+      padding-bottom: var(--whatsapp-dock-height);
+    }
+
+    .has-whatsapp :global(section[id]) {
+      scroll-margin-top: 0;
     }
 
     .has-whatsapp :global(.mobile-menu) {
@@ -88,14 +87,22 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 
     .has-whatsapp :global(.mobile-menu[open] nav) {
       right: 1rem;
-      max-height: min(75vh, calc(100cqh - 100% - .6rem));
+      max-height: min(75vh, calc(100vh - var(--whatsapp-dock-height) - 100% - .6rem));
+      max-height: min(75vh, calc(100dvh - var(--whatsapp-dock-height) - 100% - .6rem));
     }
 
     .whatsapp-dock {
+      position: fixed;
+      inset-inline: 0;
+      bottom: 0;
+      z-index: 20;
       display: flex;
+      align-items: center;
       justify-content: flex-end;
-      padding: .5rem max(1rem, env(safe-area-inset-right)) calc(.5rem + env(safe-area-inset-bottom));
+      height: var(--whatsapp-dock-height);
+      padding: 0 max(1rem, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px);
       border-top: 1px solid var(--line);
+      background: var(--cream);
       overflow: hidden;
     }
 
