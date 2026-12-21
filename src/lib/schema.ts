@@ -26,7 +26,10 @@ export function preschoolSchema(homeUrl: string, imageUrl: string, logoUrl = new
     inLanguage: 'pt-BR',
     image: imageUrl,
     logo: logoUrl,
-    description: `Escola de educação infantil no Rio Pequeno, em São Paulo${facts.groups.confirmed ? `: ${facts.groups.value.replaceAll('; ', ', ')}` : ''}.`,
+    description: [
+      `Escola de educação infantil no Rio Pequeno, em São Paulo${facts.groups.confirmed ? `: ${facts.groups.value.replaceAll('; ', ', ')}` : ''}.`,
+      facts.schoolPrograms.confirmed ? facts.schoolPrograms.value : null,
+    ].filter(Boolean).join(' '),
     address,
     areaServed: [addressParts.neighborhood, 'Butantã', addressParts.locality],
   };

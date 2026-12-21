@@ -9,17 +9,24 @@
 .trust-text{display:block;margin-top:.15rem;font-size:.82rem;color:#eadfe6}
 
 .stage-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin:0;padding:0;list-style:none}
-.stage-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(116,28,59,.09);border-radius:1.5rem;background:#fff;box-shadow:0 12px 28px rgba(43,16,32,.07)}
-.stage-card figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:#f3e3e9}
+.stage-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--play-accent);border-radius:1.65rem;background:#fff;box-shadow:0 12px 28px rgba(43,16,32,.07)}
+.stage-visual{position:relative;display:grid;place-items:center;aspect-ratio:2/1;overflow:hidden;background:
+  radial-gradient(circle at 16% 22%,var(--play-accent) 0 4px,transparent 5px),
+  radial-gradient(circle at 90% 72%,var(--play-accent) 0 6px,transparent 7px),
+  radial-gradient(ellipse at 0% 105%,#fff8 0 24%,transparent 24.5%),
+  radial-gradient(ellipse at 100% -15%,#fff8 0 32%,transparent 32.5%),var(--play-pastel)}
+.stage-icon{position:relative;display:grid;place-items:center;width:4.25rem;height:4.25rem;border-radius:40% 60% 48% 52%;background:#fff;color:var(--play-ink)}
+.stage-icon svg{width:2.15rem;height:2.15rem;stroke-width:1.5}
+.stage-card figure{position:absolute;inset:0;margin:0;overflow:hidden}
+.stage-visual:has(figure) .stage-icon{justify-self:start;align-self:end;width:2.65rem;height:2.65rem;margin:.6rem .8rem;background:var(--play-pastel)}
+.stage-visual:has(figure) .stage-icon svg{width:1.4rem;height:1.4rem}
 .stage-card figure img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
 .stage-card:hover figure img{transform:scale(1.03)}
 .stage-body{display:flex;flex:1;flex-direction:column;gap:.5rem;padding:1.4rem 1.4rem 1.5rem}
 .stage-body h3{margin:0;font-size:1.3rem}
 .stage-body p{margin:0;color:var(--muted);font-size:.93rem}
 .stage-body a{margin-top:auto;padding-top:.5rem;color:var(--clay);font-weight:700}
-.stage-age{align-self:flex-start;padding:.26rem .65rem;border-radius:999px;background:#f5e6eb;color:#741c3b;font-size:.76rem;font-weight:700}
-.stage-grid>*:nth-child(2) .stage-age{background:#e9efdf;color:#344b31}
-.stage-grid>*:nth-child(3) .stage-age{background:#fbf0d7;color:#76500e}
+.stage-age{align-self:flex-start;padding:.26rem .65rem;border-radius:999px;background:var(--play-pastel);color:var(--play-ink);font-size:.76rem;font-weight:700}
 
 .activity-grid{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:1rem;margin:0;padding:0;list-style:none}
 .activity{padding:1.5rem;border:1px solid var(--line);border-top:4px solid #741c3b;border-radius:1.2rem;background:#fff}
@@ -61,13 +68,6 @@
 @media(max-width:1000px){.event-gallery-featured{grid-template-columns:repeat(2,1fr)}.event-main{grid-row:span 1;min-height:300px}}
 @media(max-width:520px){.stage-grid,.activity-grid,.trust-grid{grid-template-columns:1fr}.event-gallery,.event-gallery-featured{grid-template-columns:1fr}.event-main{grid-column:auto}.event{min-height:210px}}
 @media(prefers-reduced-motion:reduce){.stage-card figure img,.event img{transition:none}.stage-card:hover figure img,.event:hover img{transform:none}}
-
-/* Banner do cartão de etapa sem foto */
-.stage-banner{display:grid;place-items:center;aspect-ratio:16/7;color:#f6d7a1;background:linear-gradient(135deg,#741c3b 0%,#a22e58 100%)}
-.stage-banner svg{width:2.6rem;height:2.6rem;stroke-width:1.4}
-.stage-grid>*:nth-child(2) .stage-banner{background:linear-gradient(135deg,#344b31 0%,#5a704e 100%);color:#f4e7c0}
-.stage-grid>*:nth-child(3) .stage-banner{background:linear-gradient(135deg,#8c651a 0%,#d9a443 100%);color:#fff7e0}
-.stage-grid>*:nth-child(4) .stage-banner{background:linear-gradient(135deg,#2b1020 0%,#741c3b 100%)}
 
 /* Horários e documentos da matrícula */
 .hours-table{width:100%;max-width:640px;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:1.1rem;overflow:hidden;background:#fff}

@@ -2,7 +2,7 @@
 /** Grade de cartões com ícone, título e texto. `tag` é opcional (ex.: "Consulte"); `columns` define a largura da grade. */
 import Icon from './Icon.astro';
 import type { IconName } from '../lib/icons';
-interface Props { items: { icon: IconName; title: string; text: string; tag?: string }[]; columns?: 3 | 4 }
+interface Props { items: { icon: IconName; title: string; text: string; tag?: string }[]; columns?: 2 | 3 | 4 }
 const { items, columns = 4 } = Astro.props;
 ---
 <ul class="activity-grid" style={`--cols:${columns}`}>
