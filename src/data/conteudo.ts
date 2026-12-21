@@ -98,13 +98,13 @@ export const atividadeSocioemocional = { icon: 'chat' as const, title: escolaDaI
 export const atividadeBiblioteca = { icon: 'book' as const, title: 'Biblioteca', text: 'Folhear livros, ouvir histórias e descobrir personagens são convites à leitura desde a primeira infância.' };
 export const atividadeLudoterapia = { icon: 'heart' as const, title: 'Sala da Ludoterapia', text: 'Um espaço da escola para brincar e se expressar.', tag: notaEtapasAtendidas };
 
-export const espacosEmFotos = [
-  { id: 'bercario', title: 'Berçário', text: 'Um ambiente da escola dedicado aos bebês.', icon: 'heart', photo: { name: 'bercario-galileu.webp', alt: 'Berços brancos e assentos baixos com almofadas coloridas' } },
-  { id: 'horta', title: 'Horta e Horticultura', text: 'Plantar, regar e observar o crescimento das plantas aproxima as crianças da natureza, em sintonia com o Território de Aprendizagem.', icon: 'leaf', photo: { name: 'horta-galileu.webp', alt: 'Crianças com lupas ao redor de um canteiro de terra com bordas de madeira' } },
-  { id: 'maker-e-culinaria', title: 'Espaço Maker e Culinária', text: 'Um espaço para criar com as próprias mãos, testar ideias e explorar ingredientes e texturas ao preparar receitas em grupo.', icon: 'chef', photo: { name: 'espaco-maker-culinaria-galileu.webp', alt: 'Mesa em U, painel de utensílios e mural de arco-íris' } },
-  { id: 'sala-das-profissoes', title: 'Sala das Profissões', text: 'No mercadinho, na feirinha e na oficina, as crianças inventam papéis e exploram situações do cotidiano pelo faz de conta.', icon: 'users', photo: { name: 'sala-das-profissoes-galileu.webp', alt: 'Mercadinho, feirinha e oficina de faz de conta junto a um piso colorido' } },
-  { id: 'sala-da-ludoterapia', ...atividadeLudoterapia, photo: { name: 'sala-ludoterapia-galileu.webp', alt: 'Lousa digital com moldura laranja, tapete roxo e brinquedos sobre bancos coloridos' } },
-] satisfies { id: string; title: string; text: string; icon: IconName; photo: { name: string; alt: string } }[];
+export const espacosEmFotos: { id: string; title: string; homeTitle?: string; text: string; icon: IconName; photo: { name: string; alt: string } }[] = [
+  { id: 'bercario', title: 'Berçário', text: 'O berçário é dedicado ao cuidado dos bebês.', icon: 'heart', photo: { name: 'bercario-galileu.webp', alt: 'Berços brancos e assentos baixos com almofadas coloridas' } },
+  { id: 'horta', title: 'Horta', homeTitle: 'Horta e Horticultura', text: 'As crianças plantam, regam e observam as plantas crescerem em uma vivência de horticultura ligada ao Território de Aprendizagem.', icon: 'leaf', photo: { name: 'horta-galileu.webp', alt: 'Crianças com lupas ao redor de um canteiro com bordas de madeira' } },
+  { id: 'maker-e-culinaria', title: 'Espaço Maker e Culinária', text: 'As crianças criam com as próprias mãos, testam ideias e exploram ingredientes e texturas ao preparar receitas em grupo.', icon: 'chef', photo: { name: 'espaco-maker-culinaria-galileu.webp', alt: 'Mesa em U, painel de utensílios e mural de arco-íris' } },
+  { id: 'sala-das-profissoes', title: 'Sala das Profissões', text: 'As crianças assumem papéis e exploram situações do cotidiano ao brincar de mercadinho, feirinha e oficina.', icon: 'users', photo: { name: 'sala-das-profissoes-galileu.webp', alt: 'Mercadinho, feirinha e oficina de faz de conta sobre um piso colorido' } },
+  { id: 'sala-da-ludoterapia', ...atividadeLudoterapia, text: 'As crianças encontram um espaço para brincar e se expressar.', photo: { name: 'sala-ludoterapia-galileu.webp', alt: 'Lousa digital com moldura laranja, tapete roxo e brinquedos sobre bancos coloridos' } },
+];
 
 export const atividades: { icon: IconName; title: string; text: string; tag?: string }[] = [
   { icon: 'globe', title: 'PES English', text: 'Ensino bilíngue, com aulas dinâmicas focadas na conversação para preparar os alunos para o mundo.' },

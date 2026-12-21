@@ -176,6 +176,10 @@ for (const file of files) {
     expectSectionPhoto(tags('section').find((node) => attr(node, 'id') === 'adaptacao-e-cuidados'), 'refeicao-ao-ar-livre');
   }
   if (normalize(path) === `${base}estrutura-e-espacos`) {
+    expect(tags('h1').map(text)[0] === 'Estrutura e espaços da escola' &&
+      tags('title').map(text)[0] === 'Estrutura e espaços | O Pequeno Galileu' &&
+      meta('description')[0]?.includes('a estrutura e os espaços do Pequeno Galileu'),
+    path, 'expected aligned page heading, title and description');
     const spaces = tags('section').find((node) => attr(node, 'aria-labelledby') === 'conheca-nossos-espacos');
     expectVisit(spaces);
     expectVisit(sectionById('outros-espacos'));
@@ -187,7 +191,7 @@ for (const file of files) {
     }));
     const spacePhotos = [
       ['Berçário', 'bercario-galileu'],
-      ['Horta e Horticultura', 'horta-galileu'],
+      ['Horta', 'horta-galileu'],
       ['Espaço Maker e Culinária', 'espaco-maker-culinaria-galileu'],
       ['Sala das Profissões', 'sala-das-profissoes-galileu'],
       ['Sala da Ludoterapia', 'sala-ludoterapia-galileu'],
@@ -201,6 +205,22 @@ for (const file of files) {
     for (const [title, name] of spacePhotos) {
       expectSectionPhoto(cardsByTitle.get(title), name);
     }
+    const horta = cardsByTitle.get('Horta');
+    expect(horta && attr(horta, 'id') === 'horta', path, 'expected the Horta card to keep the #horta anchor');
+    for (const [title, name] of [
+      ['Sala de estimulação do berçário', 'estimulacao-bercario-galileu'],
+      ['Atividades em grupo', 'alunos-computador'],
+      ['Sala de aula com mural', 'sala-aula-mural'],
+      ['Jogos e brinquedos da Sala da Ludoterapia', 'jogos-ludoterapia-galileu'],
+      ['Mesas para atividades em grupo', 'sala-aula-galileu'],
+      ['Sala de aula com cortinas cor-de-rosa', 'sala-rosa-galileu'],
+    ]) {
+      const photoCard = tags('article').find((card) => card.childNodes.some((node) => node.tagName === 'h2' && text(node) === title));
+      expectSectionPhoto(photoCard, name);
+    }
+    const main = tags('main')[0];
+    expect([...elements(main)].filter((node) => node.tagName === 'a' && attr(node, 'href') === `${base}agendar-visita`)
+      .every((link) => text(link) === 'Solicitar uma visita'), path, 'expected consistent visit link labels');
   }
   if (normalize(path) === `${base}duvidas-frequentes`) {
     for (const [question, answer] of [

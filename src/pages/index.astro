@@ -34,10 +34,10 @@ const destaques = [
   <section class="section home-spaces" id="espacos-e-vivencias"><div class="container">
     <div class="section-header"><p class="eyebrow">ESPAÇOS E VIVÊNCIAS</p><h2>Lugares para brincar e descobrir.</h2><p>Um passeio em fotos pelos espaços onde as crianças plantam, inventam e brincam de faz de conta.</p></div>
     <ul class="home-spaces-grid" role="list">
-      {espacosEmFotos.map(({ id, title, icon, photo }) => <li>
+      {espacosEmFotos.map(({ id, title, homeTitle, icon, photo }) => <li>
         <a class="home-space" href={`${base}estrutura-e-espacos#${id}`}>
           <Photo name={photo.name} alt={photo.alt} widths={[320, 480, 640]} sizes="(max-width: 520px) 92vw, (max-width: 1000px) 46vw, 225px" />
-          <div><span aria-hidden="true"><Icon name={icon} /></span><h3>{title}</h3></div>
+          <div><span aria-hidden="true"><Icon name={icon} /></span><h3>{homeTitle ?? title}</h3></div>
         </a>
       </li>)}
     </ul>
