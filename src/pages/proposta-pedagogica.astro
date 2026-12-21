@@ -5,6 +5,7 @@ import Callout from '../components/Callout.astro';
 import FamilyArticles from '../components/FamilyArticles.astro';
 import ActivityGrid from '../components/ActivityGrid.astro';
 import StageCard from '../components/StageCard.astro';
+import Photo from '../components/Photo.astro';
 import { etapas, positivo, propostaTextos } from '../data/conteudo';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
@@ -14,7 +15,13 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
   <section class="section"><div class="container narrow"><h2>Valores e identidade</h2><p>{propostaTextos.identidade}</p><p><a class="text-link" href={`${base}quem-somos#valores`}>Conheça a escola</a></p></div></section>
 
-  <section class="section sand"><div class="container content-grid"><div><h2>A criança no centro</h2><p>{propostaTextos.metodologias}</p></div><div><h2>Território de Aprendizagem</h2><p>{propostaTextos.territorios}</p><a class="text-link" href={`${base}vida-na-escola`}>Veja a vida na escola</a></div></div></section>
+  <section class="section sand" id="experiencias"><div class="container content-grid">
+    <div><h2>A criança no centro</h2><p>{propostaTextos.metodologias}</p><h2>Território de Aprendizagem</h2><p>{propostaTextos.territorios}</p><a class="text-link" href={`${base}vida-na-escola`}>Veja a vida na escola</a></div>
+    <figure class="editorial-photo">
+      <Photo name="exploracao-materiais-naturais.webp" alt="Crianças exploram folhas e galhos espalhados no chão da sala" sizes="(max-width: 850px) 92vw, 480px" />
+      <figcaption>Uma atividade de exploração com materiais naturais.</figcaption>
+    </figure>
+  </div></section>
 
   <section class="section" id="positivo"><div class="container"><div class="section-header"><p class="eyebrow">MATERIAL DIDÁTICO</p><h2>Sistema Positivo de Ensino.</h2><p>{positivo.intro}</p></div>
     <ActivityGrid items={positivo.pilares} />

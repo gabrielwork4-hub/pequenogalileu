@@ -3,15 +3,26 @@ import BaseLayout from '../components/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Callout from '../components/Callout.astro';
 import ActivityGrid from '../components/ActivityGrid.astro';
+import EventGallery from '../components/EventGallery.astro';
 import { eventos, atividades, territorio } from '../data/conteudo';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-// Quando houver fotos autorizadas de cada evento, trocar o ActivityGrid de eventos pelo EventGallery (ver /dev/componentes).
+const fotos = [
+  { photo: 'criancas-com-lupas.webp', title: 'Investigar com lupas', alt: 'Duas crianças olham através de lupas', caption: 'A curiosidade abre espaço para descobertas.' },
+  { photo: 'atividade-culinaria.webp', title: 'Culinária em grupo', alt: 'Crianças de touca preparam ingredientes em uma mesa coletiva', caption: 'Ingredientes e utensílios em uma atividade coletiva.' },
+  { photo: 'atividade-estrela-de-papel.webp', title: 'Criações em papel', alt: 'Criança mostra uma estrela amarela durante uma atividade de arte', caption: 'Formas e cores em uma atividade de arte.' },
+  { photo: 'brincadeira-com-espuma.webp', title: 'Brincadeira com espuma', alt: 'Duas crianças brincam com espuma diante de um painel colorido', caption: 'Um registro de brincadeira na escola.' },
+];
 ---
 <BaseLayout title="Vida na escola | O Pequeno Galileu" description="Eventos, Território de Aprendizagem e atividades como inglês (PES English), musicalização, judô, ballet e culinária no Pequeno Galileu, no Rio Pequeno.">
   <div class="container"><Breadcrumbs items={[{label:'Vida na escola'}]} /></div>
   <section class="page-hero"><div class="container narrow"><p class="eyebrow">Além da sala de aula</p><h1>A vida na escola</h1><p>Aprender vai além dos livros no Pequeno Galileu. Eventos, projetos e atividades fazem parte do ano e levam as crianças a explorar a comunidade, a natureza e a cultura.</p></div></section>
 
   <section class="section"><div class="container content-grid"><div><h2>{territorio.title}</h2><p>{territorio.text}</p><p><a class="text-link" href={`${base}proposta-pedagogica`}>Conheça a proposta pedagógica</a></p></div><blockquote class="lede-quote">O mundo ao nosso redor é uma extensão do aprendizado.</blockquote></div></section>
+
+  <section class="section" id="galeria"><div class="container">
+    <div class="section-header"><h2>A vida na escola em imagens</h2><p>Registros de atividades, descobertas e brincadeiras no Pequeno Galileu.</p></div>
+    <EventGallery items={fotos} captionBelow />
+  </div></section>
 
   <section class="section sand" id="eventos"><div class="container"><div class="section-header"><p class="eyebrow">ACONTECE NO GALILEU</p><h2>Eventos ao longo do ano.</h2><p>Momentos de exposição, solidariedade, esporte e celebração com as crianças e as famílias.</p></div><ActivityGrid items={eventos} columns={3} /></div></section>
 

@@ -72,6 +72,14 @@ for (const file of files) {
   const expectedCanonical = redirectTarget ? `${origin}${redirectTarget}` : canonical;
   const nodes = [...elements(parse(readFileSync(new URL(file, dist), 'utf8')))];
   const tags = (tag) => nodes.filter((node) => node.tagName === tag);
+  const expectSectionPhoto = (section, name, loading = 'lazy') => {
+    const image = section && [...elements(section)].find((node) =>
+      node.tagName === 'img' && attr(node, 'src')?.includes(`/${name}.`));
+    expect(image && attr(image, 'alt')?.trim() && Number(attr(image, 'width')) > 0 &&
+      Number(attr(image, 'height')) > 0 && attr(image, 'srcset') && attr(image, 'loading') === loading &&
+      (loading !== 'eager' || attr(image, 'fetchpriority') === 'high'),
+    path, `expected responsive ${loading} photo with descriptive alt: ${name}`);
+  };
   const meta = (name, attribute = 'name') => tags('meta').filter((node) => attr(node, attribute) === name)
     .map((node) => attr(node, 'content'));
   const canonicals = tags('link').filter((node) => attr(node, 'rel') === 'canonical');
@@ -129,10 +137,23 @@ for (const file of files) {
       path, 'expected the confirmed postal code in main content');
   }
   if (path === base) {
+    expectSectionPhoto(tags('section').find((node) => hasClass(node, 'hero')), 'criancas-investigam-joaninha', 'eager');
     const values = tags('section').find((node) => attr(node, 'id') === 'jeito-galileu');
     expect(values && [...elements(values)].some((node) => node.tagName === 'img' &&
       attr(node, 'src')?.includes('/espaco-ludico-mural-de-lapis.') && attr(node, 'alt')?.trim()),
       path, 'expected the photo of the play space in O jeito Galileu');
+  }
+  if (normalize(path) === `${base}proposta-pedagogica`) {
+    expectSectionPhoto(tags('section').find((node) => attr(node, 'id') === 'experiencias'), 'exploracao-materiais-naturais');
+  }
+  if (normalize(path) === `${base}vida-na-escola`) {
+    const gallery = tags('section').find((node) => attr(node, 'id') === 'galeria');
+    for (const name of ['criancas-com-lupas', 'atividade-culinaria', 'atividade-estrela-de-papel', 'brincadeira-com-espuma']) {
+      expectSectionPhoto(gallery, name);
+    }
+  }
+  if (normalize(path) === `${base}rotina-e-cuidados`) {
+    expectSectionPhoto(tags('section').find((node) => attr(node, 'id') === 'adaptacao-e-cuidados'), 'refeicao-ao-ar-livre');
   }
   if (normalize(path) === `${base}estrutura-e-espacos`) {
     const spaces = tags('section').find((node) => attr(node, 'aria-labelledby') === 'conheca-nossos-espacos');

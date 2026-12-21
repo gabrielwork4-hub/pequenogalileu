@@ -5,14 +5,14 @@
  * Cada item precisa de foto autorizada, título e legenda.
  */
 import Photo from './Photo.astro';
-interface Props { items: { photo: string; alt: string; title: string; caption: string }[] }
-const { items } = Astro.props;
+interface Props { items: { photo: string; alt: string; title: string; caption: string }[]; captionBelow?: boolean }
+const { items, captionBelow = false } = Astro.props;
 const destaque = items.length % 4 === 1;
 ---
-<div class:list={['event-gallery', { 'event-gallery-featured': destaque }]}>
+<div class:list={['event-gallery', { 'event-gallery-featured': destaque, 'event-gallery-caption-below': captionBelow }]}>
   {items.map((item, i) => (
     <figure class:list={['event', { 'event-main': destaque && i === 0 }]}>
-      <Photo name={item.photo} alt={item.alt} widths={[480, 768, 1264]} sizes={destaque && i === 0 ? '(max-width: 1000px) 92vw, 600px' : '(max-width: 1000px) 46vw, 290px'} />
+      <Photo name={item.photo} alt={item.alt} widths={[480, 768, 1264]} sizes={destaque && i === 0 ? '(max-width: 1000px) 92vw, 600px' : '(max-width: 565px) 92vw, (max-width: 1120px) 46vw, 290px'} />
       <figcaption><strong>{item.title}</strong><span>{item.caption}</span></figcaption>
     </figure>
   ))}

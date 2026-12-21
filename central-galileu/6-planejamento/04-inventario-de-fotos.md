@@ -48,6 +48,22 @@ Em 07/12/2026, Gabriel confirmou a autorização de uso de imagem das crianças 
 
 **Estados:** `Recebida` → `Autorizada` → `Tratada` (WebP, tamanhos) → `No site`.
 
-## 4. Lacunas conhecidas
+## 4. Seleção do álbum iCloud
 
-Ainda falta uma foto que identifique o berçário. A foto do refeitório mostra o ambiente vazio, não uma refeição. As fotos de fachada recebidas não foram usadas porque a placa exibe telefone ainda não confirmado para o site. Continuam faltando imagens de descanso, pátio, equipe, recepção, atividades de diferenciais (inglês, ballet, judô, musicalização, culinária, devocional) e eventos.
+A aprovação da escola para o uso do lote foi informada por Gabriel em 21/12/2026. Apenas as cópias WebP tratadas para o site entram no repositório; o álbum, os arquivos originais e a grade de contato permanecem no acervo interno. A seleção não atribui turma, data ou nome de evento pelas imagens.
+
+| Origem no inventário do lote | Arquivo no site | Seção | Cena |
+| --- | --- | --- | --- |
+| P103 | `criancas-investigam-joaninha.webp` | Home, abertura | Duas crianças investigam uma joaninha de brinquedo com uma lupa |
+| P158 | `exploracao-materiais-naturais.webp` | Proposta pedagógica | Crianças exploram folhas e galhos no chão da sala |
+| P129 | `criancas-com-lupas.webp` | Vida na escola, galeria | Duas crianças olham através de lupas |
+| P142 | `atividade-culinaria.webp` | Vida na escola, galeria | Crianças preparam ingredientes em uma mesa coletiva |
+| P043 | `atividade-estrela-de-papel.webp` | Vida na escola, galeria | Criança mostra uma estrela amarela em atividade de arte |
+| P111 | `brincadeira-com-espuma.webp` | Vida na escola, galeria | Duas crianças brincam com espuma |
+| P172 | `refeicao-ao-ar-livre.webp` | Rotina e cuidados | Registro de uma refeição ao ar livre, não do refeitório |
+
+A foto anterior da abertura (`aluno-lupa-galileu.webp`) permanece no acervo e no guia visual de desenvolvimento, mas não aparece mais na abertura pública.
+
+## 5. Lacunas conhecidas
+
+Ainda falta uma foto que identifique o berçário. A foto do refeitório mostra o ambiente vazio; o registro de refeição do álbum é de uma área externa. As fotos de fachada recebidas anteriormente não foram usadas; falta uma imagem atual com a placa conferida. Continuam faltando imagens de descanso, pátio, equipe, recepção, diferenciais (inglês, Escola da Inteligência, ballet, judô, musicalização e devocional) e registros identificados dos eventos.
