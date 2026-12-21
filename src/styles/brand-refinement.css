@@ -14,6 +14,16 @@ body{background:var(--cream)}
 .button{box-shadow:0 10px 24px rgba(116,28,59,.18)}
 .button.secondary{box-shadow:none}
 
+.stage-grid>.stage-card,.activity-grid>.activity{--card-pastel:#f7e3ec;--card-accent:#a44b70}
+.stage-grid>.stage-card:nth-child(4n+2),.activity-grid>.activity:nth-child(4n+2){--card-pastel:#e8efdc;--card-accent:#648050}
+.stage-grid>.stage-card:nth-child(4n+3),.activity-grid>.activity:nth-child(4n+3){--card-pastel:#faedca;--card-accent:#a87921}
+.stage-grid>.stage-card:nth-child(4n+4),.activity-grid>.activity:nth-child(4n+4){--card-pastel:#f9e3d5;--card-accent:#ac654a}
+.stage-grid>.stage-card:nth-child(n) .stage-banner{background:radial-gradient(circle,#fff9 0 2.15rem,transparent 2.2rem),var(--card-pastel);color:#741c3b}
+.activity-grid>.activity:nth-child(n){border-top-color:var(--card-accent);background:linear-gradient(160deg,var(--card-pastel),#fff 70%)}
+.activity-grid>.activity:nth-child(n) .activity-icon{background:var(--card-pastel);color:#741c3b}
+.section-header>.eyebrow,.page-hero .eyebrow,.galileu-values-intro>.eyebrow{display:inline-block;padding:.35rem .75rem;border-radius:999px;background:#faedca;color:#741c3b;font-size:.77rem}
+#escola-da-inteligencia{scroll-margin-top:4rem}
+
 /* Princípios do Galileu: a foto e os relatos vêm da rotina da infância. */
 .galileu-values{background:#eef1e8}
 .galileu-values-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(3rem,7vw,7rem);align-items:center}

@@ -5,18 +5,17 @@ import Photo from '../components/Photo.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import StageCard from '../components/StageCard.astro';
 import ActivityGrid from '../components/ActivityGrid.astro';
-import { etapas, atividades, lema } from '../data/conteudo';
+import { etapas, atividadeSocioemocional, atividadeLudoterapia, lema } from '../data/conteudo';
 import { preschoolSchema, websiteSchema } from '../lib/schema';
 import { siteUrl } from '../lib/urls';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const origin = Astro.site ?? Astro.url;
 const schema = [websiteSchema(siteUrl('/', origin)), preschoolSchema(siteUrl('/', origin), siteUrl('og-default.jpg', origin))];
-// Quatro destaques na home; a lista completa fica em /vida-na-escola.
 const destaques = [
-  atividades[0],
-  atividades[1],
-  atividades[2],
-  { icon: 'star' as const, title: 'Artes, esporte e culinária', text: 'Ballet, musicalização, judô e culinária também fazem parte das atividades da escola.' },
+  atividadeSocioemocional,
+  { icon: 'leaf' as const, title: 'Culinária, Horticultura e Espaço Maker', text: 'Preparar receitas, cuidar da horta e construir com as próprias mãos.' },
+  { icon: 'book' as const, title: 'Biblioteca e Sala das Profissões', text: 'Descobrir histórias e brincar de mercadinho, feirinha e oficina.' },
+  atividadeLudoterapia,
 ];
 ---
 <BaseLayout title="O Pequeno Galileu | Educação infantil no Rio Pequeno" description="Berçário, Mini Maternal, Maternal e Jardim no Rio Pequeno, em São Paulo. Proposta cristã, Sistema Positivo e inglês. Conheça a escola e agende uma visita." schema={schema}>

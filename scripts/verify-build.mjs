@@ -159,21 +159,24 @@ for (const file of files) {
     const spaces = tags('section').find((node) => attr(node, 'aria-labelledby') === 'conheca-nossos-espacos');
     const list = spaces && [...elements(spaces)].find((node) => node.tagName === 'ul');
     const cards = list?.childNodes.filter((node) => node.tagName === 'li') ?? [];
-    const headings = cards.map((card) => card.childNodes.find((node) => node.tagName === 'h3'));
-    expect(headings.map((heading) => heading && text(heading)).join(', ') === 'Horta, Refeitório, Berçário, Ateliê de artes',
-      path, 'expected four confirmed spaces in the spaces list');
-    expect(cards[2] && [...elements(cards[2])].some((node) => node.tagName === 'a' && attr(node, 'href') === `${base}bercario`),
+    const cardsByTitle = new Map(cards.map((card) => {
+      const heading = card.childNodes.find((node) => node.tagName === 'h3');
+      return [heading && text(heading), card];
+    }));
+    const spacePhotos = [
+      ['Berçário', 'bercario-galileu'],
+      ['Horta e Horticultura', 'horta-galileu'],
+      ['Espaço Maker e Culinária', 'espaco-maker-culinaria-galileu'],
+      ['Sala das Profissões', 'sala-das-profissoes-galileu'],
+      ['Ateliê de artes', 'atelie-de-artes-galileu'],
+      ['Refeitório', 'refeitorio-galileu'],
+    ];
+    expect(cards.length === spacePhotos.length, path, 'expected six confirmed spaces in the spaces list');
+    const nursery = cardsByTitle.get('Berçário');
+    expect(nursery && [...elements(nursery)].some((node) => node.tagName === 'a' && attr(node, 'href') === `${base}bercario`),
       path, 'expected the Berçário card to link to the Berçário page');
-    const nurseryVisual = cards[2]?.childNodes.find((node) => node.tagName === 'div' && attr(node, 'aria-hidden') === 'true');
-    expect(nurseryVisual && [...elements(nurseryVisual)].some((node) => node.tagName === 'svg') &&
-      ![...elements(cards[2])].some((node) => node.tagName === 'img'),
-      path, 'expected a decorative illustration and no photo in the Berçário card');
-    const spacePhotos = ['horta-galileu', 'refeitorio-galileu', null, 'atelie-de-artes-galileu'];
-    for (const [index, name] of spacePhotos.entries()) {
-      if (!name) continue;
-      expect(cards[index] && [...elements(cards[index])].some((node) => node.tagName === 'img' &&
-        attr(node, 'src')?.includes(`/${name}.`) && attr(node, 'alt')?.trim()),
-        path, `expected a descriptive photo for ${name}`);
+    for (const [title, name] of spacePhotos) {
+      expectSectionPhoto(cardsByTitle.get(title), name);
     }
   }
   expect(canonicals.length === 1 && attr(canonicals[0], 'href') === expectedCanonical, path, `expected canonical ${expectedCanonical}`);

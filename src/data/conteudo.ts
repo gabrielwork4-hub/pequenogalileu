@@ -70,6 +70,20 @@ export const territorio = {
   text: 'Descobrimos além dos livros! Exploramos a comunidade, a natureza e a cultura, transformando o mundo ao nosso redor em uma extensão do aprendizado.',
 };
 
+const notaEtapasAtendidas = 'Consulte a secretaria sobre as etapas atendidas.';
+
+export const escolaDaInteligencia = {
+  title: 'Escola da Inteligência',
+  resumo: 'A Escola da Inteligência (EI) integra a proposta socioemocional da escola, com foco em gestão das emoções, empatia, autoconhecimento e convivência.',
+  nota: notaEtapasAtendidas,
+  pilares: [
+    { icon: 'chat', title: 'Gestão das emoções', text: 'Reconhecer e nomear o que se sente e aprender formas de se expressar.' },
+    { icon: 'heart', title: 'Empatia', text: 'Escutar o outro e perceber que as pessoas podem sentir e pensar de formas diferentes.' },
+    { icon: 'star', title: 'Autoconhecimento', text: 'Perceber os próprios sentimentos, gostos e necessidades.' },
+    { icon: 'users', title: 'Convivência', text: 'Praticar diálogo, cooperação e respeito nas relações do dia a dia.' },
+  ] satisfies { icon: IconName; title: string; text: string }[],
+};
+
 export const eventos: { icon: IconName; title: string; text: string }[] = [
   { icon: 'star', title: 'Expo Galileu', text: 'A criatividade ganha vida! Nossos pequenos exibem suas conquistas em uma exposição envolvente, destacando o brilho único de cada aprendizado.' },
   { icon: 'heart', title: 'Mostra Cultural e Ação Global', text: 'Cultivamos cidadãos conscientes! Na Ação Global, promovemos valores sociais e solidariedade, mobilizando nossos pequenos em iniciativas que fazem a diferença em suas comunidades.' },
@@ -78,14 +92,22 @@ export const eventos: { icon: IconName; title: string; text: string }[] = [
   { icon: 'users', title: 'Festa da Família', text: 'Um arco-íris de diversão! Celebramos a criatividade e a alegria, e as crianças se envolvem em atividades coloridas e contagiantes.' },
 ];
 
-export const atividades: { icon: IconName; title: string; text: string }[] = [
+export const atividadeSocioemocional = { icon: 'chat' as const, title: escolaDaInteligencia.title, text: escolaDaInteligencia.resumo, tag: escolaDaInteligencia.nota };
+export const atividadeLudoterapia = { icon: 'heart' as const, title: 'Sala da Ludoterapia', text: 'Um espaço da escola para brincar e se expressar.', tag: notaEtapasAtendidas };
+
+export const atividades: { icon: IconName; title: string; text: string; tag?: string }[] = [
   { icon: 'globe', title: 'PES English', text: 'Ensino bilíngue, com aulas dinâmicas focadas na conversação para preparar os alunos para o mundo.' },
-  { icon: 'chat', title: 'Escola da Inteligência', text: 'Desenvolvimento de habilidades emocionais e sociais.' },
+  atividadeSocioemocional,
   { icon: 'heart', title: 'Devocional', text: 'Integrando valores e espiritualidade, o Devocional oferece momentos de reflexão, criando um ambiente acolhedor.' },
   { icon: 'star', title: 'Ballet', text: 'Explorando a arte do movimento, as aulas de ballet cultivam elegância, expressão corporal e apreciação artística.' },
   { icon: 'music', title: 'Musicalização', text: 'Harmonizando o aprendizado, a musicalização estimula a expressão criativa, desenvolvendo habilidades cognitivas e emocionais.' },
   { icon: 'shield', title: 'Judô', text: 'Promovendo autodefesa e confiança, o judô desenvolve coordenação motora e disciplina física.' },
-  { icon: 'chef', title: 'Culinária', text: 'Na cozinha, transformamos ingredientes em aventuras educativas, promovendo habilidades motoras.' },
+  { icon: 'chef', title: 'Culinária', text: 'Explorar cores, texturas e medidas ao preparar receitas em grupo.' },
+  { icon: 'leaf', title: 'Horticultura', text: 'Plantar, regar e observar como as plantas crescem na horta da escola.' },
+  { icon: 'star', title: 'Espaço Maker', text: 'Experimentar materiais, construir e testar ideias com as próprias mãos.' },
+  { icon: 'book', title: 'Biblioteca', text: 'Folhear livros, ouvir histórias e descobrir personagens.' },
+  { icon: 'users', title: 'Sala das Profissões', text: 'Brincar de mercadinho, feirinha e oficina enquanto se exploram diferentes profissões.' },
+  atividadeLudoterapia,
 ];
 
 export const documentos = {
