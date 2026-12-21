@@ -147,7 +147,7 @@ for (const file of files) {
       attr(node, 'src')?.includes('/espaco-ludico-mural-de-lapis.') && attr(node, 'alt')?.trim()),
       path, 'expected the photo of the play space in O jeito Galileu');
     const showcase = sectionById('espacos-e-vivencias');
-    for (const name of ['bercario-galileu', 'horta-galileu', 'espaco-maker-culinaria-galileu', 'sala-das-profissoes-galileu']) {
+    for (const name of ['bercario-galileu', 'horta-galileu', 'espaco-maker-culinaria-galileu', 'sala-das-profissoes-galileu', 'sala-ludoterapia-galileu']) {
       expectSectionPhoto(showcase, name);
     }
     expectVisit(showcase);
@@ -190,10 +190,11 @@ for (const file of files) {
       ['Horta e Horticultura', 'horta-galileu'],
       ['Espaço Maker e Culinária', 'espaco-maker-culinaria-galileu'],
       ['Sala das Profissões', 'sala-das-profissoes-galileu'],
+      ['Sala da Ludoterapia', 'sala-ludoterapia-galileu'],
       ['Ateliê de artes', 'atelie-de-artes-galileu'],
       ['Refeitório', 'refeitorio-galileu'],
     ];
-    expect(cards.length === spacePhotos.length, path, 'expected six confirmed spaces in the spaces list');
+    expect(cards.length === spacePhotos.length, path, 'expected seven confirmed spaces in the spaces list');
     const nursery = cardsByTitle.get('Berçário');
     expect(nursery && [...elements(nursery)].some((node) => node.tagName === 'a' && attr(node, 'href') === `${base}bercario`),
       path, 'expected the Berçário card to link to the Berçário page');

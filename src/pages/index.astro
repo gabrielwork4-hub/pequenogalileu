@@ -36,7 +36,7 @@ const destaques = [
     <ul class="home-spaces-grid" role="list">
       {espacosEmFotos.map(({ id, title, icon, photo }) => <li>
         <a class="home-space" href={`${base}estrutura-e-espacos#${id}`}>
-          <Photo name={photo.name} alt={photo.alt} widths={[320, 480, 640]} sizes="(max-width: 520px) 92vw, (max-width: 1000px) 46vw, 280px" />
+          <Photo name={photo.name} alt={photo.alt} widths={[320, 480, 640]} sizes="(max-width: 520px) 92vw, (max-width: 1000px) 46vw, 225px" />
           <div><span aria-hidden="true"><Icon name={icon} /></span><h3>{title}</h3></div>
         </a>
       </li>)}
