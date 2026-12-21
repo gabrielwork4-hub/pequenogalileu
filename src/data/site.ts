@@ -15,7 +15,7 @@ const fact = <T = string>(value: T, confirmed: boolean, source: string, optional
 
 export const facts = {
   phone: fact('(11) 3719-1646', true, 'Apresentação 2027, Instagram oficial e placa da escola (conferidos em 07/12/2026)'),
-  whatsapp: fact<string | null>('5511957373127', true, 'Apresentação 2027, p.6 e p.8 (escolha de Gabriel em 07/12/2026)'),
+  whatsapp: fact<string | null>('5511957353127', true, 'Escola (Vilma), 2026-12-21'),
   email: fact(contactEmail.value, contactEmail.confirmed, contactEmail.source),
   address: fact(
     { street: 'Rua Miguel Sevílio, 175', neighborhood: 'Rio Pequeno', locality: 'São Paulo', region: 'SP', country: 'BR' },
@@ -23,10 +23,15 @@ export const facts = {
     'Rua e número confirmados no briefing (bio do Instagram e QEdu); complemento ainda pendente',
   ),
   postalCode: fact('05379-180', true, 'Perfil da Empresa no Google Maps; publicação aprovada por Gabriel em 07/12/2026', true),
+  hours: fact(
+    { days: 'Segunda a sexta', opening: '6h40 às 18h40', secretary: '8h às 11h30 e 13h às 17h' },
+    true,
+    'Escola (Vilma), 2026-12-21',
+  ),
   periods: fact(
     { meioPeriodo: { manha: '8h às 12h', tarde: '13h às 17h' }, integral: 'a combinar com a secretaria' },
     false,
-    'Apresentação 2027, p.6; horário de atendimento da secretaria ainda não informado',
+    'Apresentação 2027, p.6',
   ),
   // Nomes das turmas como aparecem no material. A capa e a página 4 divergem (Maternal I e II só aparece na página 4).
   groups: fact('Berçário; Mini Maternal; Maternal I e II; Jardim I e II', false, 'Apresentação 2027 (capa e p.4); aguardando a lista oficial'),
@@ -49,7 +54,7 @@ export const addressParts = facts.address.value;
 
 export const unconfirmedFacts = () => Object.entries(facts).filter(([, f]) => !f.optional && (!f.confirmed || f.value === null)).map(([key]) => key);
 
-const { meioPeriodo, integral } = facts.periods.value;
+const { days, opening, secretary } = facts.hours.value;
 const { street, neighborhood, locality, region } = addressParts;
 const postalCode = facts.postalCode.confirmed ? facts.postalCode.value : null;
 const address = `${street} — ${neighborhood}, ${locality}/${region}${postalCode ? `, CEP ${postalCode}` : ''}`;
@@ -62,12 +67,14 @@ export const site = {
   city: `${neighborhood}, ${locality}/${region}`,
   phone: facts.phone.value,
   whatsapp: facts.whatsapp.value,
+  whatsappDisplay: facts.whatsapp.value?.replace(/^55(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3'),
   email: facts.email.value,
   address,
   postalCode,
   mapsProfileUrl,
   mapUrl: mapsProfileUrl ?? `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: address })}`,
-  openingHours: `Meio período: manhã das ${meioPeriodo.manha} ou tarde das ${meioPeriodo.tarde}. Integral ${integral}.`,
+  openingHours: `${days}: ${opening}`,
+  secretaryHours: `${days}: ${secretary}`,
   instagramUrl: facts.instagram.confirmed ? `https://www.instagram.com/${facts.instagram.value}/` : null,
   contactPendingMessage: 'Canais em validação com a escola.',
   notice: 'Dados de contato e imagens provisórios — aguardando validação da escola.',

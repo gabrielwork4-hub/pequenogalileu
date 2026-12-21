@@ -16,7 +16,7 @@ const whatsapp = whatsappFor(Astro.url.pathname, base);
       <h2>Contato</h2>
       <p>{site.address}</p>
       {tel && <p><a href={tel} data-cta="telefone" data-origin="rodape">{site.phone}</a></p>}
-      {whatsapp && <p><a href={whatsapp} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-origin="rodape">Falar pelo WhatsApp</a></p>}
+      {whatsapp && <p><a href={whatsapp} target="_blank" rel="noopener noreferrer" data-cta="whatsapp" data-origin="rodape">WhatsApp: {site.whatsappDisplay}</a></p>}
       {email && <p><a href={email}>{site.email}</a></p>}
       {!tel && !whatsapp && !email && <p>{site.contactPendingMessage}</p>}
       {site.instagramUrl && <p><a href={site.instagramUrl}>Instagram oficial</a></p>}

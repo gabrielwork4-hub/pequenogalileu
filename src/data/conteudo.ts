@@ -111,7 +111,7 @@ export const atividades: { icon: IconName; title: string; text: string; tag?: st
   atividadeSocioemocional,
   { icon: 'heart', title: 'Devocional', text: 'Integrando valores e espiritualidade, o Devocional oferece momentos de reflexão, criando um ambiente acolhedor.' },
   { icon: 'star', title: 'Ballet', text: 'Explorando a arte do movimento, as aulas de ballet cultivam elegância, expressão corporal e apreciação artística.' },
-  { icon: 'music', title: 'Musicalização', text: 'Harmonizando o aprendizado, a musicalização estimula a expressão criativa, desenvolvendo habilidades cognitivas e emocionais.' },
+  { icon: 'music', title: 'Musicalização infantil', text: 'Harmonizando o aprendizado, a musicalização estimula a expressão criativa, desenvolvendo habilidades cognitivas e emocionais.' },
   { icon: 'shield', title: 'Judô', text: 'Promovendo autodefesa e confiança, o judô desenvolve coordenação motora e disciplina física.' },
   { icon: 'chef', title: 'Culinária', text: 'Medir, misturar e explorar texturas ao preparar receitas em grupo são oportunidades de praticar a autonomia e a coordenação motora.' },
   { icon: 'leaf', title: 'Horticultura', text: 'Plantar, regar e observar o crescimento das plantas liga o cuidado com a horta ao Território de Aprendizagem.' },

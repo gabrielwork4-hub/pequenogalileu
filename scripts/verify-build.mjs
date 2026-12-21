@@ -10,7 +10,8 @@ const origin = new URL(config.site).origin;
 const instagramUrl = 'https://www.instagram.com/o_pequenogalileu/';
 const mapsProfileUrl = 'https://www.google.com/maps?cid=2135161781780163902';
 const schoolTelephone = '+551137191646';
-const schoolWhatsApp = 'https://wa.me/5511957373127';
+const schoolWhatsApp = 'https://wa.me/5511957353127';
+const schoolWhatsAppDisplay = '(11) 95735-3127';
 const schoolPostalCode = '05379-180';
 const contactEmail = JSON.parse(readFileSync(new URL('../src/data/contact-email.json', import.meta.url), 'utf8'));
 const schoolEmail = contactEmail.confirmed ? contactEmail.value : null;
@@ -97,9 +98,11 @@ for (const file of files) {
       path, 'expected the confirmed postal code in the footer');
     const isTelephone = (node) => attr(node, 'href') === `tel:${schoolTelephone}`;
     const isWhatsApp = (node) => attr(node, 'href')?.startsWith(`${schoolWhatsApp}?text=`);
+    const displaysWhatsAppNumber = (node) => isWhatsApp(node) && text(node).includes(schoolWhatsAppDisplay);
     const linksIn = (region) => tags(region).flatMap((node) => [...elements(node)].filter((child) => child.tagName === 'a'));
     const footerLinks = linksIn('footer');
     expect(footerLinks.some(isTelephone) && footerLinks.some(isWhatsApp), path, 'expected phone and WhatsApp in footer');
+    expect(footerLinks.some(displaysWhatsAppNumber), path, 'expected the visible WhatsApp number in the footer');
     const hasSchoolEmail = (node) => attr(node, 'href') === `mailto:${schoolEmail}`;
     expect(schoolEmail ? footerLinks.some(hasSchoolEmail) :
       !tags('a').some((node) => attr(node, 'href')?.startsWith('mailto:')),
@@ -116,6 +119,16 @@ for (const file of files) {
     if ([`${base}contato`, `${base}agendar-visita`].includes(normalize(path))) {
       const mainLinks = linksIn('main');
       expect(mainLinks.some(isTelephone) && mainLinks.some(isWhatsApp), path, 'expected phone and WhatsApp in main content');
+      if (normalize(path) === `${base}contato`) {
+        expect(mainLinks.some(displaysWhatsAppNumber), path, 'expected the visible WhatsApp number in contact content');
+        for (const [label, hours] of [
+          ['Horário de funcionamento', 'Segunda a sexta: 6h40 às 18h40'],
+          ['Horário de secretaria', 'Segunda a sexta: 8h às 11h30 e 13h às 17h'],
+        ]) {
+          expect(tags('h3').some((node) => text(node) === label &&
+            text(node.parentNode).includes(hours)), path, `expected confirmed hours for: ${label}`);
+        }
+      }
       if (schoolEmail && normalize(path) === `${base}contato`) {
         expect(mainLinks.some(hasSchoolEmail), path, 'expected the confirmed email in contact content');
       }
@@ -141,6 +154,12 @@ for (const file of files) {
       path, 'expected the confirmed postal code in main content');
   }
   if (path === base) {
+    const trustStrip = tags('section').find((node) => hasClass(node, 'trust-strip'));
+    const trustItems = trustStrip ? [...elements(trustStrip)].filter((node) => hasClass(node, 'trust-item')) : [];
+    expect(trustItems.some((node) => ['Escola da Inteligência', 'Educação socioemocional'].every((entry) => text(node).includes(entry))),
+      path, 'expected the Escola da Inteligência item in the home trust strip');
+    expect(['Horticultura', 'Musicalização infantil', 'Ballet', 'Judô', 'Culinária'].every((activity) =>
+      trustItems.some((node) => text(node).includes(activity))), path, 'expected the requested activities in the home trust strip');
     expectSectionPhoto(tags('section').find((node) => hasClass(node, 'hero')), 'criancas-investigam-joaninha', 'eager');
     const values = tags('section').find((node) => attr(node, 'id') === 'jeito-galileu');
     expect(values && [...elements(values)].some((node) => node.tagName === 'img' &&
