@@ -7,8 +7,7 @@ import { atividadeBiblioteca, atividadeLudoterapia, espacosEmFotos } from '../da
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const espacos = [
   ...espacosEmFotos,
-  { id: 'atelie-de-artes', title: 'Ateliê de artes', text: 'As crianças usam o ateliê para atividades de arte.', photo: { name: 'atelie-de-artes-galileu.webp', alt: 'Mesa curva, cadeiras coloridas e prateleiras com pincéis e materiais de arte' } },
-  { id: 'refeitorio', title: 'Refeitório', text: 'As crianças fazem as refeições no refeitório.', photo: { name: 'refeitorio-galileu.webp', alt: 'Mesas infantis, cadeiras coloridas e parede com ilustrações de alimentos' } },
+  { id: 'espaco-culinaria', title: 'Espaço Culinária', text: 'As crianças exploram ingredientes e preparam receitas em grupo.', photo: { name: 'refeitorio-galileu.webp', alt: 'Mesas infantis, pia e parede com ilustrações de alimentos no Espaço Culinária' } },
 ];
 const photos = [
   { title: 'Sala de estimulação do berçário', text: 'A sala tem piso acolchoado e formas geométricas suspensas.', image: 'estimulacao-bercario-galileu.webp', alt: 'Piso azul acolchoado e formas geométricas coloridas suspensas' },
@@ -17,6 +16,7 @@ const photos = [
   { title: 'Jogos e brinquedos da Sala da Ludoterapia', text: 'Uma estante baixa reúne jogos, quebra-cabeças e outros brinquedos.', image: 'jogos-ludoterapia-galileu.webp', alt: 'Estante branca com jogos de tabuleiro, quebra-cabeças, bonecos e blocos de montar' },
   { title: 'Mesas para atividades em grupo', text: 'A sala tem mesas e cadeiras infantis para atividades em pequenos grupos.', image: 'sala-aula-galileu.webp', alt: 'Mesas e cadeiras infantis em uma sala colorida' },
   { title: 'Sala de aula com cortinas cor-de-rosa', text: 'A sala reúne espaços para atividades e momentos de convivência.', image: 'sala-rosa-galileu.webp', alt: 'Lousa, mesas infantis e cortinas cor-de-rosa na sala de aula' },
+  { title: 'Materiais do Ateliê de artes', text: 'As prateleiras reúnem pincéis e outros materiais para as atividades de arte.', image: 'atelie-de-artes-galileu.webp', alt: 'Mesa curva, cadeiras coloridas e prateleiras com pincéis e materiais de arte' },
 ];
 ---
 <BaseLayout title="Estrutura e espaços | O Pequeno Galileu" description="Conheça a estrutura e os espaços do Pequeno Galileu, no Rio Pequeno. Veja fotos do berçário, da horta e de outros ambientes da escola.">
