@@ -88,7 +88,8 @@ body{background:var(--cream)}
 .home-spaces{position:relative;isolation:isolate;background:#eaf6fa}
 .home-spaces::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:clamp(20px,4vw,48px);background:#fbf7ee;border-radius:0 0 60% 40% / 0 0 100% 80%}
 .home-spaces .eyebrow{background:#cce7f5}
-.home-spaces-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;padding:0;margin:0;list-style:none}
+.home-spaces-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem;padding:0;margin:0;list-style:none}
+.home-spaces-grid>li{flex:0 0 calc((100% - 4 * 1.2rem) / 5);min-width:0}
 .home-space{display:flex;flex-direction:column;height:100%;padding:.5rem;border-radius:2rem 2rem 1.2rem 1.2rem;background:#fff;box-shadow:0 12px 24px rgba(35,85,108,.1)}
 .home-space img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:1.6rem 1.6rem .85rem .85rem;background:var(--play-pastel)}
 .home-space>div{display:flex;align-items:center;flex:1;gap:.65rem;margin-top:.5rem;padding:.65rem .55rem;border-radius:.85rem;background:var(--play-pastel)}
@@ -97,8 +98,8 @@ body{background:var(--cream)}
 .home-space h3{margin:0;font-size:1.05rem;color:var(--play-ink)}
 .home-spaces .hero-actions,.home-life .hero-actions{margin-top:1.6rem}
 .espacos-lista .card[id]{scroll-margin-top:8rem}
-@media(max-width:1000px){.home-spaces-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.home-spaces-grid{grid-template-columns:1fr}.home-hero .hero-art:has(img)::after{width:2.6rem}}
+@media(max-width:1000px){.home-spaces-grid>li{flex-basis:calc((100% - 1.2rem) / 2)}}
+@media(max-width:520px){.home-spaces-grid>li{flex-basis:100%}.home-hero .hero-art:has(img)::after{width:2.6rem}}
 
 /* Acessibilidade: link de pular, contraste do selo do rodapé e logo legível sobre o fundo escuro. */
 .skip-link{position:absolute;left:1rem;top:-4rem;z-index:100;padding:.75rem 1.1rem;border-radius:.6rem;background:#741c3b;color:#fff;font-weight:700}

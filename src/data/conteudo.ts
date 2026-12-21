@@ -103,6 +103,7 @@ export const espacosEmFotos = [
   { id: 'horta', title: 'Horta e Horticultura', text: 'Plantar, regar e observar o crescimento das plantas aproxima as crianças da natureza, em sintonia com o Território de Aprendizagem.', icon: 'leaf', photo: { name: 'horta-galileu.webp', alt: 'Crianças com lupas ao redor de um canteiro de terra com bordas de madeira' } },
   { id: 'maker-e-culinaria', title: 'Espaço Maker e Culinária', text: 'Um espaço para criar com as próprias mãos, testar ideias e explorar ingredientes e texturas ao preparar receitas em grupo.', icon: 'chef', photo: { name: 'espaco-maker-culinaria-galileu.webp', alt: 'Mesa em U, painel de utensílios e mural de arco-íris' } },
   { id: 'sala-das-profissoes', title: 'Sala das Profissões', text: 'No mercadinho, na feirinha e na oficina, as crianças inventam papéis e exploram situações do cotidiano pelo faz de conta.', icon: 'users', photo: { name: 'sala-das-profissoes-galileu.webp', alt: 'Mercadinho, feirinha e oficina de faz de conta junto a um piso colorido' } },
+  { id: 'sala-da-ludoterapia', ...atividadeLudoterapia, photo: { name: 'sala-ludoterapia-galileu.webp', alt: 'Lousa digital com moldura laranja, tapete roxo e brinquedos sobre bancos coloridos' } },
 ] satisfies { id: string; title: string; text: string; icon: IconName; photo: { name: string; alt: string } }[];
 
 export const atividades: { icon: IconName; title: string; text: string; tag?: string }[] = [

@@ -33,6 +33,8 @@ test('A proposta explica a EI e os espaços mostram fotos responsivas com descri
     ['bercario-galileu', 'Berços brancos'],
     ['espaco-maker-culinaria-galileu', 'Mesa em U'],
     ['sala-das-profissoes-galileu', 'Mercadinho, feirinha e oficina'],
+    ['sala-ludoterapia-galileu', 'Lousa digital com moldura laranja'],
+    ['jogos-ludoterapia-galileu', 'Estante branca com jogos de tabuleiro'],
   ];
   for (const [arquivo, alt] of imagens) {
     const img = espacos.match(new RegExp(`<img\\b[^>]*\\bsrc="[^"]*/${arquivo}\\.[^"]+\\.webp"[^>]*>`))?.[0];
