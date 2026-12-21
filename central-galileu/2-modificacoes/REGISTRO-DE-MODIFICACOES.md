@@ -57,4 +57,6 @@ Levantadas na [auditoria](../../docs/auditoria-blocos-e-enriquecimento.md) e no 
 
 | M-33 | 07/12/2026 | Endereço e dados estruturados | Publicar o CEP 05379-180 no endereço exibido e no `PostalAddress` da escola. O horário do Google continua pendente. | Perfil da Empresa no Google | Gabriel (07/12/2026, publicação do CEP) | — |
 
+| M-34 | 21/12/2026 | Início, cartões de etapas, Proposta pedagógica, Vida na escola, Estrutura e espaços, Perguntas frequentes | Paleta lúdica com vinho institucional, vitrine de fotos da escola, descrições locais, respostas sobre EI e espaços, descrição do Preschool e botões de visita. Os textos das páginas de etapas foram mantidos. Só o Berçário tem foto identificada para o cartão; as outras etapas usam ícones. Biblioteca e Ludoterapia foram apresentadas sem foto identificada, sem oferta por etapa nem alegações clínicas. | Planejamento Novas Frentes e Visual Mais Lúdico, fases 2 e 3; fotos e frentes publicadas na fase 1 (PR #14) | — | — |
+
 *(Copie a linha acima a cada nova mudança.)*

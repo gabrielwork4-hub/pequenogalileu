@@ -76,7 +76,7 @@ Os dados vêm do material recebido em 02/12/2026. Telefone, WhatsApp e e-mail s�
 ## Imagens e marca
 
 - **Fotos:** 7 imagens em `src/assets/escola/`. As duas fotos com crianças estão autorizadas (03/12/2026). Faltam legendas e a identificação dos ambientes; fotos novas dependem de autorização.
-- **Etapas sem foto própria** usam um banner com ícone, nunca a foto de outro ambiente. Quando houver a foto da etapa, basta indicá-la no componente `StageCard`.
+- **Cartões de etapas:** o Berçário usa a foto identificada da sua sala de estimulação. Mini Maternal, Maternal I e II e Jardim I e II usam ícones até haver fotos identificadas; indique-as no campo `foto` da etapa em `src/data/conteudo.ts`. As imagens de Biblioteca e Ludoterapia também aguardam identificação.
 - **Componente `Photo`:** para usar uma foto nova, colocar o arquivo em `src/assets/escola/` e chamar o componente com o nome e o texto alternativo.
 - **Logo:** o texto curvo é cinza-escuro sobre fundo transparente e some em fundo escuro; no rodapé o logo fica num selo branco. O plano prevê a versão oficial com as letras em preto.
 - **Imagens mock sem uso:** `public/images/mocks/home-mock-1..4.jpg` continuam no projeto (ver M-07).

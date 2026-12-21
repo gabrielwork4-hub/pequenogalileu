@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../components/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import StageCard from '../components/StageCard.astro';
-import { etapas, lema } from '../data/conteudo';
+import StageGrid from '../components/StageGrid.astro';
+import { lema } from '../data/conteudo';
 import { site } from '../data/site';
 import { preschoolSchema } from '../lib/schema';
 import { pageUrl, siteUrl } from '../lib/urls';
@@ -99,11 +99,7 @@ const principios = [
         <h2>Etapas atendidas</h2>
         <p>Do Berçário à Pré-escola, cada etapa acompanha um momento da infância.</p>
       </div>
-      <div class="stage-grid">
-        {etapas.map(({ nome, resumo, pagina, ancora, icone }) => (
-          <StageCard title={nome} description={resumo} href={`${base}${pagina}${ancora}`} icon={icone} />
-        ))}
-      </div>
+      <StageGrid />
       <p class="pillars-note"><a class="text-link" href={`${base}matriculas`}>Saiba como funcionam as matrículas</a></p>
     </div>
   </section>

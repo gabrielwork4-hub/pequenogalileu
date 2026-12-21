@@ -80,6 +80,10 @@ for (const file of files) {
       (loading !== 'eager' || attr(image, 'fetchpriority') === 'high'),
     path, `expected responsive ${loading} photo with descriptive alt: ${name}`);
   };
+  const sectionById = (id) => tags('section').find((node) => attr(node, 'id') === id);
+  const expectVisit = (section) => expect(section && [...elements(section)].some((node) =>
+    node.tagName === 'a' && hasClass(node, 'button') && attr(node, 'href') === `${base}agendar-visita`),
+  path, 'expected a direct visit button in the program or space section');
   const meta = (name, attribute = 'name') => tags('meta').filter((node) => attr(node, attribute) === name)
     .map((node) => attr(node, 'content'));
   const canonicals = tags('link').filter((node) => attr(node, 'rel') === 'canonical');
@@ -142,11 +146,27 @@ for (const file of files) {
     expect(values && [...elements(values)].some((node) => node.tagName === 'img' &&
       attr(node, 'src')?.includes('/espaco-ludico-mural-de-lapis.') && attr(node, 'alt')?.trim()),
       path, 'expected the photo of the play space in O jeito Galileu');
+    const showcase = sectionById('espacos-e-vivencias');
+    for (const name of ['bercario-galileu', 'horta-galileu', 'espaco-maker-culinaria-galileu', 'sala-das-profissoes-galileu']) {
+      expectSectionPhoto(showcase, name);
+    }
+    expectVisit(showcase);
+  }
+  if (path === base || ['proposta-pedagogica', 'quem-somos'].some((page) => normalize(path) === `${base}${page}`)) {
+    const cards = tags('article').filter((node) => hasClass(node, 'stage-card'));
+    expect(cards.map((card) => text([...elements(card)].find((node) => node.tagName === 'h3') ?? card)).join('|') ===
+      'Berçário|Mini Maternal|Maternal I e II|Jardim I e II', path, 'expected the four stage cards');
+    expectSectionPhoto(cards[0], 'estimulacao-bercario-galileu');
+    expect(cards.slice(1).every((card) => ![...elements(card)].some((node) => node.tagName === 'img')),
+      path, 'stages without an identified photo must keep the icon fallback');
   }
   if (normalize(path) === `${base}proposta-pedagogica`) {
     expectSectionPhoto(tags('section').find((node) => attr(node, 'id') === 'experiencias'), 'exploracao-materiais-naturais');
+    expectVisit(sectionById('escola-da-inteligencia'));
+    expectVisit(sectionById('sala-da-ludoterapia'));
   }
   if (normalize(path) === `${base}vida-na-escola`) {
+    expectVisit(sectionById('atividades'));
     const gallery = tags('section').find((node) => attr(node, 'id') === 'galeria');
     for (const name of ['criancas-com-lupas', 'atividade-culinaria', 'atividade-estrela-de-papel', 'brincadeira-com-espuma']) {
       expectSectionPhoto(gallery, name);
@@ -157,6 +177,8 @@ for (const file of files) {
   }
   if (normalize(path) === `${base}estrutura-e-espacos`) {
     const spaces = tags('section').find((node) => attr(node, 'aria-labelledby') === 'conheca-nossos-espacos');
+    expectVisit(spaces);
+    expectVisit(sectionById('outros-espacos'));
     const list = spaces && [...elements(spaces)].find((node) => node.tagName === 'ul');
     const cards = list?.childNodes.filter((node) => node.tagName === 'li') ?? [];
     const cardsByTitle = new Map(cards.map((card) => {
@@ -177,6 +199,15 @@ for (const file of files) {
       path, 'expected the Berçário card to link to the Berçário page');
     for (const [title, name] of spacePhotos) {
       expectSectionPhoto(cardsByTitle.get(title), name);
+    }
+  }
+  if (normalize(path) === `${base}duvidas-frequentes`) {
+    for (const [question, answer] of [
+      ['A escola trabalha educação socioemocional?', 'Escola da Inteligência'],
+      ['Quais espaços diferenciados a escola oferece?', 'Sala da Ludoterapia'],
+    ]) {
+      expect(tags('summary').some((node) => text(node) === question && text(node.parentNode).includes(answer)),
+        path, `expected a visible answer to: ${question}`);
     }
   }
   expect(canonicals.length === 1 && attr(canonicals[0], 'href') === expectedCanonical, path, `expected canonical ${expectedCanonical}`);
@@ -223,6 +254,9 @@ for (const file of files) {
           path, 'expected the confirmed postal code in Preschool PostalAddress');
         expect(schoolEmail ? schema.email === schoolEmail : !Object.hasOwn(schema, 'email'),
           path, 'Preschool email must match the school confirmation');
+        expect(['Escola da Inteligência', 'Culinária', 'Horticultura', 'Espaço Maker', 'Biblioteca', 'Sala das Profissões', 'Sala da Ludoterapia']
+          .every((program) => schema.description?.includes(program)),
+        path, 'expected the published activities and spaces in the Preschool description');
       }
       if (schema['@type'] !== 'BreadcrumbList') continue;
       const crumbs = schema.itemListElement;

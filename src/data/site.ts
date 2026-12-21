@@ -30,6 +30,12 @@ export const facts = {
   ),
   // Nomes das turmas como aparecem no material. A capa e a página 4 divergem (Maternal I e II só aparece na página 4).
   groups: fact('Berçário; Mini Maternal; Maternal I e II; Jardim I e II', false, 'Apresentação 2027 (capa e p.4); aguardando a lista oficial'),
+  schoolPrograms: fact(
+    'O programa socioemocional Escola da Inteligência integra a proposta pedagógica. Entre as vivências estão Culinária e Horticultura. A escola conta com horta, Espaço Maker e Culinária, Biblioteca, Sala das Profissões e Sala da Ludoterapia, um espaço para brincar e se expressar.',
+    true,
+    'Planejamento Novas Frentes e conteúdo aprovado para publicação na fase 1 (PR #14); oferta por etapa não confirmada',
+    true,
+  ),
   instagram: fact('o_pequenogalileu', true, 'Confirmado por Gabriel em 07/12/2026 (Apresentação 2027, p.8)', true),
   mapsProfile: fact('https://www.google.com/maps?cid=2135161781780163902', true, 'Perfil enviado por Gabriel; endereço e telefone conferidos em 07/12/2026', true),
   // Idades: o material não informa. Só aparecem no site depois de confirmadas.
