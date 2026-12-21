@@ -169,6 +169,10 @@ for (const file of files) {
     for (const name of ['bercario-galileu', 'horta-galileu', 'espaco-maker-culinaria-galileu', 'sala-das-profissoes-galileu', 'sala-ludoterapia-galileu']) {
       expectSectionPhoto(showcase, name);
     }
+    const artStudio = showcase && [...elements(showcase)].find((node) =>
+      node.tagName === 'a' && attr(node, 'href') === `${base}estrutura-e-espacos#atelie-de-artes`);
+    expect(artStudio && text(artStudio).trim() === 'Ateliê de artes', path, 'expected the Ateliê de artes link in the home showcase');
+    expectSectionPhoto(artStudio, 'espaco-maker-culinaria-galileu');
     expectVisit(showcase);
   }
   if (path === base || ['proposta-pedagogica', 'quem-somos'].some((page) => normalize(path) === `${base}${page}`)) {
@@ -211,13 +215,12 @@ for (const file of files) {
     const spacePhotos = [
       ['Berçário', 'bercario-galileu'],
       ['Horta', 'horta-galileu'],
-      ['Espaço Maker e Culinária', 'espaco-maker-culinaria-galileu'],
+      ['Ateliê de artes', 'espaco-maker-culinaria-galileu'],
       ['Sala das Profissões', 'sala-das-profissoes-galileu'],
       ['Sala da Ludoterapia', 'sala-ludoterapia-galileu'],
-      ['Ateliê de artes', 'atelie-de-artes-galileu'],
-      ['Refeitório', 'refeitorio-galileu'],
+      ['Espaço Culinária', 'refeitorio-galileu'],
     ];
-    expect(cards.length === spacePhotos.length, path, 'expected seven confirmed spaces in the spaces list');
+    expect(cards.length === spacePhotos.length, path, 'expected six confirmed spaces in the spaces list');
     const nursery = cardsByTitle.get('Berçário');
     expect(nursery && [...elements(nursery)].some((node) => node.tagName === 'a' && attr(node, 'href') === `${base}bercario`),
       path, 'expected the Berçário card to link to the Berçário page');
@@ -233,6 +236,7 @@ for (const file of files) {
       ['Jogos e brinquedos da Sala da Ludoterapia', 'jogos-ludoterapia-galileu'],
       ['Mesas para atividades em grupo', 'sala-aula-galileu'],
       ['Sala de aula com cortinas cor-de-rosa', 'sala-rosa-galileu'],
+      ['Materiais do Ateliê de artes', 'atelie-de-artes-galileu'],
     ]) {
       const photoCard = tags('article').find((card) => card.childNodes.some((node) => node.tagName === 'h2' && text(node) === title));
       expectSectionPhoto(photoCard, name);
