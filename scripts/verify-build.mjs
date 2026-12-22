@@ -229,6 +229,10 @@ for (const file of files) {
     }
     const horta = cardsByTitle.get('Horta');
     expect(horta && attr(horta, 'id') === 'horta', path, 'expected the Horta card to keep the #horta anchor');
+    const gallery = tags('section').find((node) => attr(node, 'aria-labelledby') === 'mais-fotos-da-escola');
+    expect(gallery && [...elements(gallery)].some((node) => node.tagName === 'h2' && attr(node, 'id') === 'mais-fotos-da-escola'),
+      path, 'expected the photo gallery to have a section heading');
+    const galleryCards = gallery ? [...elements(gallery)].filter((node) => node.tagName === 'article' && hasClass(node, 'card')) : [];
     for (const [title, name] of [
       ['Sala de estimulação do berçário', 'estimulacao-bercario-galileu'],
       ['Atividades em grupo', 'alunos-computador'],
@@ -238,12 +242,12 @@ for (const file of files) {
       ['Sala de aula com cortinas cor-de-rosa', 'sala-rosa-galileu'],
       ['Materiais do Ateliê de artes', 'atelie-de-artes-galileu'],
     ]) {
-      const photoCard = tags('article').find((card) => card.childNodes.some((node) => node.tagName === 'h2' && text(node) === title));
+      const photoCard = galleryCards.find((card) => card.childNodes.some((node) => node.tagName === 'h3' && text(node) === title));
       expectSectionPhoto(photoCard, name);
     }
     const main = tags('main')[0];
     expect([...elements(main)].filter((node) => node.tagName === 'a' && attr(node, 'href') === `${base}agendar-visita`)
-      .every((link) => text(link) === 'Solicitar uma visita'), path, 'expected consistent visit link labels');
+      .every((link) => hasClass(link, 'button') && text(link) === 'Solicitar uma visita'), path, 'expected consistent visit buttons');
   }
   if (normalize(path) === `${base}duvidas-frequentes`) {
     for (const [question, answer] of [
