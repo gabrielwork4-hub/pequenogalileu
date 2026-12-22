@@ -37,7 +37,40 @@ export function preschoolSchema(homeUrl: string, imageUrl: string, logoUrl = new
   const sameAs = [site.instagramUrl, site.mapsProfileUrl].filter(Boolean);
   if (sameAs.length) schema.sameAs = sameAs;
   if (site.mapsProfileUrl) schema.hasMap = site.mapsProfileUrl;
+  const hours = facts.hours.confirmed ? openingHours(facts.hours.value.days, facts.hours.value.opening) : null;
+  if (hours) schema.openingHoursSpecification = hours;
   return schema;
+}
+
+const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const clock = (value: string) => {
+  const [h, m = '00'] = value.split('h');
+  return `${h.padStart(2, '0')}:${(m || '00').padStart(2, '0')}`;
+};
+
+/** Converte o horário confirmado ("Segunda a sexta" + "6h40 às 18h40") para `OpeningHoursSpecification`. */
+export function openingHours(days: string, opening: string): Record<string, unknown> | null {
+  const match = opening.match(/^(\d{1,2}h\d{0,2})\s*às\s*(\d{1,2}h\d{0,2})$/);
+  if (!match || days.trim().toLowerCase() !== 'segunda a sexta') return null;
+  return { '@type': 'OpeningHoursSpecification', dayOfWeek: weekdays, opens: clock(match[1]), closes: clock(match[2]) };
+}
+
+/**
+ * Página como entidade: liga cada página indexável ao site (`#site`) e à escola (`#escola`),
+ * para buscadores e IAs entenderem que o conteúdo é da escola, e não só um texto solto.
+ */
+export function webPageSchema(url: string, homeUrl: string, name: string, description: string, type = 'WebPage'): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': type,
+    '@id': url,
+    url,
+    name,
+    description,
+    inLanguage: 'pt-BR',
+    isPartOf: { '@id': `${homeUrl}#site` },
+    about: { '@id': `${homeUrl}#escola` },
+  };
 }
 
 /** Site como entidade própria, publicado pela escola: liga o nome do site ao `Preschool` da home. */

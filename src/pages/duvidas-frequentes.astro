@@ -4,29 +4,44 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Callout from '../components/Callout.astro';
 import FamilyArticles from '../components/FamilyArticles.astro';
 import { postSlugs, publishedPosts } from '../data/blog';
+import { webPageSchema } from '../lib/schema';
+import { pageUrl, siteUrl } from '../lib/urls';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const publishedArticle = (slug: string) => publishedPosts.find((post) => post.slug === slug);
 const desfralde = publishedArticle(postSlugs.desfralde);
 const alimentacao = publishedArticle(postSlugs.alimentacao);
 const adaptacao = publishedArticle(postSlugs.adaptacao);
+type Faq = { q: string; a: string };
+const faqs = [
+  { q: 'Quais etapas a escola atende?', a: `O Pequeno Galileu atende o <a href="${base}bercario">Berçário</a>, o <a href="${base}maternal">Mini Maternal e o Maternal I e II</a> e o <a href="${base}pre-escola">Jardim I e II</a>. Para saber a idade de cada turma, fale com a secretaria.` },
+  { q: 'Quais períodos a escola oferece?', a: `Meio período, pela manhã ou à tarde, e período integral, com horários combinados com a secretaria. <a href="${base}matriculas#horarios">Veja os horários.</a>` },
+  { q: 'Quais documentos preciso levar para a matrícula?', a: `A escola solicita documentos dos responsáveis, do aluno e, quando for o caso, documentos escolares do colégio anterior. <a href="${base}matriculas#documentos">Veja a lista completa.</a>` },
+  { q: 'Posso conhecer a escola antes da matrícula?', a: `Você pode solicitar uma conversa e uma visita. A data e o horário ficam definidos após a confirmação da equipe. <a href="${base}agendar-visita">Veja como pedir uma visita.</a>` },
+  { q: 'Como recebo informações sobre vagas e condições?', a: `A secretaria informa a disponibilidade de vagas e as condições de cada período diretamente às famílias, depois de entender a etapa de interesse. <a href="${base}matriculas">Conheça os passos da matrícula.</a>` },
+  { q: 'A escola tem uma orientação religiosa?', a: `Sim. A escola segue uma filosofia educacional cristã reformada e forma cidadãos com valores éticos, morais e cristãos, respeitando as singularidades de cada aluno. O Devocional oferece momentos de reflexão. <a href="${base}quem-somos#valores">Conheça os valores da escola.</a>` },
+  { q: 'Quais atividades a escola oferece além da sala de aula?', a: `A escola tem PES English (ensino bilíngue), Escola da Inteligência, Devocional, ballet, musicalização, judô e culinária, além de eventos ao longo do ano. Turmas, horários e condições são informados pela secretaria. <a href="${base}vida-na-escola">Conheça a vida na escola.</a>` },
+  { q: 'A escola trabalha educação socioemocional?', a: `Sim. A Escola da Inteligência (EI) faz parte da proposta do Pequeno Galileu. O programa trabalha o reconhecimento das emoções, a empatia, o autoconhecimento e a convivência. Consulte a secretaria sobre as etapas atendidas. <a href="${base}proposta-pedagogica#escola-da-inteligencia">Conheça a proposta socioemocional.</a>` },
+  { q: 'Quais espaços diferenciados a escola oferece?', a: `Além do Berçário, a escola conta com horta, Ateliê de artes, Espaço Culinária, Sala das Profissões, Biblioteca e Sala da Ludoterapia, um espaço para brincar e se expressar. Consulte a secretaria sobre as etapas atendidas na Ludoterapia. <a href="${base}estrutura-e-espacos">Veja os espaços da escola</a> ou <a href="${base}agendar-visita">solicite uma visita</a>.` },
+  { q: 'Qual material didático a escola utiliza?', a: `A escola adota o Sistema Positivo de Ensino, com livros e plataforma digital. <a href="${base}proposta-pedagogica#positivo">Saiba mais.</a>` },
+  { q: 'A escola oferece alimentação?', a: `A escola oferece o serviço de alimentação (almoço, jantar ou os dois). Consulte a secretaria sobre como funciona para a etapa da sua criança.${alimentacao ? ` <a href="${base}blog/${alimentacao.slug}">Veja o que perguntar sobre alimentação na escola.</a>` : ''}` },
+  { q: 'Como funciona a adaptação?', a: `Essa é uma conversa para ter com a equipe: na visita, ela pode explicar como a escola recebe cada criança nos primeiros dias. Leve as suas perguntas. <a href="${base}rotina-e-cuidados">Veja os temas da rotina e dos cuidados.</a>${adaptacao ? ` <a href="${base}blog/${adaptacao.slug}">Leia o guia de adaptação escolar.</a>` : ''}` },
+  desfralde && { q: 'O que conversar com a escola sobre o desfralde?', a: `Conte à equipe como a criança pede ajuda e tire dúvidas sobre a rotina da sua etapa. <a href="${base}blog/${desfralde.slug}">Veja como preparar a conversa sobre o desfralde.</a>` },
+].filter(Boolean) as Faq[];
+// Mesmas perguntas e respostas da página, em texto simples, para o schema FAQPage.
+const plain = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const title = 'Perguntas frequentes | O Pequeno Galileu';
+const description = 'Tire dúvidas sobre educação socioemocional, espaços, etapas, matrículas e como visitar o Pequeno Galileu no Rio Pequeno, em São Paulo.';
+const origin = Astro.site ?? Astro.url;
+const schema = {
+  ...webPageSchema(pageUrl(Astro.url.pathname, origin), siteUrl('/', origin), title, description, 'FAQPage'),
+  mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })),
+};
 ---
-<BaseLayout title="Perguntas frequentes | O Pequeno Galileu" description="Tire dúvidas sobre educação socioemocional, espaços, etapas, matrículas e como visitar o Pequeno Galileu no Rio Pequeno, em São Paulo.">
+<BaseLayout {title} {description} {schema}>
   <div class="container"><Breadcrumbs items={[{label:'Perguntas frequentes'}]} /></div>
   <section class="page-hero"><div class="container narrow"><p class="eyebrow">Antes da visita</p><h1>Perguntas frequentes</h1><p>Comece pelas respostas abaixo e converse com a equipe sobre o que é importante para sua família. Para idades das turmas, vagas e condições, a secretaria informa o que está vigente.</p></div></section>
   <section class="section"><div class="container faq-list">
-    <details><summary>Quais etapas a escola atende?</summary><p>O Pequeno Galileu atende o <a href={`${base}bercario`}>Berçário</a>, o <a href={`${base}maternal`}>Mini Maternal e o Maternal I e II</a> e o <a href={`${base}pre-escola`}>Jardim I e II</a>. Para saber a idade de cada turma, fale com a secretaria.</p></details>
-    <details><summary>Quais períodos a escola oferece?</summary><p>Meio período, pela manhã ou à tarde, e período integral, com horários combinados com a secretaria. <a href={`${base}matriculas#horarios`}>Veja os horários.</a></p></details>
-    <details><summary>Quais documentos preciso levar para a matrícula?</summary><p>A escola solicita documentos dos responsáveis, do aluno e, quando for o caso, documentos escolares do colégio anterior. <a href={`${base}matriculas#documentos`}>Veja a lista completa.</a></p></details>
-    <details><summary>Posso conhecer a escola antes da matrícula?</summary><p>Você pode solicitar uma conversa e uma visita. A data e o horário ficam definidos após a confirmação da equipe. <a href={`${base}agendar-visita`}>Veja como pedir uma visita.</a></p></details>
-    <details><summary>Como recebo informações sobre vagas e condições?</summary><p>A secretaria informa a disponibilidade de vagas e as condições de cada período diretamente às famílias, depois de entender a etapa de interesse. <a href={`${base}matriculas`}>Conheça os passos da matrícula.</a></p></details>
-    <details><summary>A escola tem uma orientação religiosa?</summary><p>Sim. A escola segue uma filosofia educacional cristã reformada e forma cidadãos com valores éticos, morais e cristãos, respeitando as singularidades de cada aluno. O Devocional oferece momentos de reflexão. <a href={`${base}quem-somos#valores`}>Conheça os valores da escola.</a></p></details>
-    <details><summary>Quais atividades a escola oferece além da sala de aula?</summary><p>A escola tem PES English (ensino bilíngue), Escola da Inteligência, Devocional, ballet, musicalização, judô e culinária, além de eventos ao longo do ano. Turmas, horários e condições são informados pela secretaria. <a href={`${base}vida-na-escola`}>Conheça a vida na escola.</a></p></details>
-    <details><summary>A escola trabalha educação socioemocional?</summary><p>Sim. A Escola da Inteligência (EI) faz parte da proposta do Pequeno Galileu. O programa trabalha o reconhecimento das emoções, a empatia, o autoconhecimento e a convivência. Consulte a secretaria sobre as etapas atendidas. <a href={`${base}proposta-pedagogica#escola-da-inteligencia`}>Conheça a proposta socioemocional.</a></p></details>
-    <details><summary>Quais espaços diferenciados a escola oferece?</summary><p>Além do Berçário, a escola conta com horta, Ateliê de artes, Espaço Culinária, Sala das Profissões, Biblioteca e Sala da Ludoterapia, um espaço para brincar e se expressar. Consulte a secretaria sobre as etapas atendidas na Ludoterapia. <a href={`${base}estrutura-e-espacos`}>Veja os espaços da escola</a> ou <a href={`${base}agendar-visita`}>solicite uma visita</a>.</p></details>
-    <details><summary>Qual material didático a escola utiliza?</summary><p>A escola adota o Sistema Positivo de Ensino, com livros e plataforma digital. <a href={`${base}proposta-pedagogica#positivo`}>Saiba mais.</a></p></details>
-    <details><summary>A escola oferece alimentação?</summary><p>A escola oferece o serviço de alimentação (almoço, jantar ou os dois). Consulte a secretaria sobre como funciona para a etapa da sua criança.{alimentacao && <> <a href={`${base}blog/${alimentacao.slug}`}>Veja o que perguntar sobre alimentação na escola.</a></>}</p></details>
-    <details><summary>Como funciona a adaptação?</summary><p>Essa é uma conversa para ter com a equipe: na visita, ela pode explicar como a escola recebe cada criança nos primeiros dias. Leve as suas perguntas. <a href={`${base}rotina-e-cuidados`}>Veja os temas da rotina e dos cuidados.</a>{adaptacao && <> <a href={`${base}blog/${adaptacao.slug}`}>Leia o guia de adaptação escolar.</a></>}</p></details>
-    {desfralde && <details><summary>O que conversar com a escola sobre o desfralde?</summary><p>Conte à equipe como a criança pede ajuda e tire dúvidas sobre a rotina da sua etapa. <a href={`${base}blog/${desfralde.slug}`}>Veja como preparar a conversa sobre o desfralde.</a></p></details>}
+    {faqs.map(({ q, a }) => <details><summary>{q}</summary><p set:html={a} /></details>)}
   </div></section>
   <FamilyArticles slugs={[postSlugs.desfralde, postSlugs.adaptacao, postSlugs.alimentacao]} />
   <Callout title="Ainda tem uma pergunta?" text="Uma conversa com a equipe ajuda a esclarecer o que importa para sua família." />
