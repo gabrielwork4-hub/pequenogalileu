@@ -13,12 +13,21 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   (() => {
     const notice = document.getElementById('aviso-cookies');
     const storageKey = 'galileu_cookie_consent';
+    const hasChoice = (choice) => choice === 'accepted' || choice === 'rejected';
+    const applyChoice = (choice) => {
+      window.gtag('consent', 'update', { analytics_storage: choice === 'accepted' ? 'granted' : 'denied' });
+      notice.hidden = hasChoice(choice);
+    };
     let opener;
     let choice;
     try {
       choice = localStorage.getItem(storageKey);
     } catch {}
-    notice.hidden = choice === 'accepted' || choice === 'rejected';
+    notice.hidden = hasChoice(choice);
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === storageKey) applyChoice(event.newValue);
+    });
 
     document.querySelectorAll('[data-cookie-settings-control]').forEach((control) => {
       control.hidden = false;
@@ -36,8 +45,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         try {
           localStorage.setItem(storageKey, choice);
         } catch {}
-        window.gtag('consent', 'update', { analytics_storage: choice === 'accepted' ? 'granted' : 'denied' });
-        notice.hidden = true;
+        applyChoice(choice);
         opener?.focus();
         opener = undefined;
       });
