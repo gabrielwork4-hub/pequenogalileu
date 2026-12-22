@@ -19,8 +19,8 @@ export const facts = {
   email: fact(contactEmail.value, contactEmail.confirmed, contactEmail.source),
   address: fact(
     { street: 'Rua Miguel Sevílio, 175', neighborhood: 'Rio Pequeno', locality: 'São Paulo', region: 'SP', country: 'BR' },
-    false,
-    'Rua e número confirmados no briefing (bio do Instagram e QEdu); complemento ainda pendente',
+    true,
+    'Apresentação 2027, p.1, p.6 e p.8 (enviada por Gabriel em 22/12/2026); grafia "Rua Miguel Sevílio" conferida na p.8 e no ViaCEP para o CEP 05379-180',
   ),
   postalCode: fact('05379-180', true, 'Perfil da Empresa no Google Maps; publicação aprovada por Gabriel em 07/12/2026', true),
   hours: fact(
@@ -30,11 +30,14 @@ export const facts = {
   ),
   periods: fact(
     { meioPeriodo: { manha: '8h às 12h', tarde: '13h às 17h' }, integral: 'a combinar com a secretaria' },
-    false,
-    'Apresentação 2027, p.6',
+    true,
+    'Apresentação 2027, p.6 (enviada por Gabriel em 22/12/2026)',
   ),
-  // Nomes das turmas como aparecem no material. A capa e a página 4 divergem (Maternal I e II só aparece na página 4).
-  groups: fact('Berçário; Mini Maternal; Maternal I e II; Jardim I e II', false, 'Apresentação 2027 (capa e p.4); aguardando a lista oficial'),
+  groups: fact(
+    'Berçário; Mini Maternal; Maternal I e II; Jardim I e II',
+    true,
+    'Apresentação 2027, p.4 (enviada por Gabriel em 22/12/2026)',
+  ),
   schoolPrograms: fact(
     'O programa socioemocional Escola da Inteligência integra a proposta pedagógica. Entre as vivências estão Culinária, Horticultura e atividades de Espaço Maker. A escola conta com horta, Ateliê de artes, Espaço Culinária, Biblioteca, Sala das Profissões e Sala da Ludoterapia, um espaço para brincar e se expressar.',
     true,
