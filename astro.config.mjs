@@ -7,10 +7,15 @@ import { pagesRedirects } from './scripts/pages-redirects.mjs';
 // false = site oficial: publicado na raiz do domínio, indexável. O build só passa se todos os
 //         dados de src/data/site.ts estiverem confirmados pela escola (ver "facts").
 const launch = JSON.parse(readFileSync(new URL('./site.config.json', import.meta.url), 'utf8'));
-const production = launch.preview === false;
-const isGitHubPreview = process.env.GITHUB_ACTIONS === 'true' && !production;
-const site = production ? 'https://www.opequenogalileu.net.br' : isGitHubPreview ? 'https://gabrielwork4-hub.github.io' : 'http://localhost:4321';
-const base = isGitHubPreview ? '/pequenogalileu' : '/';
+
+/** @param {boolean} preview @param {string | undefined} githubActions */
+export function deploymentUrls(preview, githubActions) {
+  if (preview === false) return { site: 'https://www.opequenogalileu.net.br', base: '/' };
+  if (githubActions === 'true') return { site: 'https://gabrielwork4-hub.github.io', base: '/pequenogalileu' };
+  return { site: 'http://localhost:4321', base: '/' };
+}
+
+const { site, base } = deploymentUrls(launch.preview, process.env.GITHUB_ACTIONS);
 
 export default defineConfig({
   site,
