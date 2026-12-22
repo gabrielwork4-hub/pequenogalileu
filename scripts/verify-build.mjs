@@ -180,7 +180,7 @@ for (const file of files) {
     expect(cards.map((card) => text([...elements(card)].find((node) => node.tagName === 'h3') ?? card)).join('|') ===
       'Berçário|Mini Maternal|Maternal I e II|Jardim I e II', path, 'expected the four stage cards');
     expectSectionPhoto(cards[0], 'estimulacao-bercario-galileu');
-    for (const [index, name] of ['sala-aula-galileu', 'sala-aula-mural', 'sala-rosa-galileu'].entries()) {
+    for (const [index, name] of ['sala-aula-galileu', 'sala-aula-mural', 'exploracao-materiais-naturais'].entries()) {
       const card = cards[index + 1];
       expectSectionPhoto(card, name);
       expect(card && [...elements(card)].some((node) =>

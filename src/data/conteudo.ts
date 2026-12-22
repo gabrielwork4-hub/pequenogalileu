@@ -43,7 +43,7 @@ export const etapas: Etapa[] = [
   },
   {
     id: 'jardim', nome: 'Jardim I e II', pagina: 'pre-escola', ancora: '', icone: 'star',
-    foto: { name: 'sala-rosa-galileu.webp', alt: 'Sala de aula com lousa, mesas infantis e cortinas cor-de-rosa', ilustrativa: true },
+    foto: { name: 'exploracao-materiais-naturais.webp', alt: 'Crianças exploram folhas e galhos espalhados no chão da sala', ilustrativa: true },
     resumo: 'Uma abordagem pedagógica envolvente promove o desenvolvimento integral, estimulando a curiosidade e a socialização.',
     texto: 'No Jardim, cultivamos mentes brilhantes e corações vibrantes! Com uma abordagem pedagógica envolvente, promovemos o desenvolvimento integral. Estimulamos a curiosidade, a socialização e as habilidades acadêmicas, preparando-os para a próxima etapa educacional com confiança e entusiasmo.',
   },
