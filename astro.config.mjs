@@ -10,7 +10,7 @@ const launch = JSON.parse(readFileSync(new URL('./site.config.json', import.meta
 
 /** @param {boolean} preview @param {string | undefined} githubActions */
 export function deploymentUrls(preview, githubActions) {
-  if (preview === false) return { site: 'https://opequenogalileu.net.br', base: '/' };
+  if (preview === false) return { site: 'https://www.opequenogalileu.net.br', base: '/' };
   if (githubActions === 'true') return { site: 'https://gabrielwork4-hub.github.io', base: '/pequenogalileu' };
   return { site: 'http://localhost:4321', base: '/' };
 }
