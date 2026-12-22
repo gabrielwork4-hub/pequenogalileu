@@ -14,6 +14,7 @@ import WhatsAppButton from './WhatsAppButton.astro';
 import { publishedPosts, site } from '../data/site';
 import { whatsappFor } from '../lib/contact';
 import { pageUrl, siteUrl } from '../lib/urls';
+import { webPageSchema } from '../lib/schema';
 import launch from '../../site.config.json';
 interface Props { title: string; description: string; image?: string; imageAlt?: string; noindex?: boolean; article?: { published: string; section?: string }; schema?: Record<string, unknown> | Record<string, unknown>[] }
 const { title, description, image = 'og-default.jpg', imageAlt = 'O Pequeno Galileu: educação infantil no Rio Pequeno, São Paulo', noindex = false, article, schema } = Astro.props;
@@ -23,7 +24,13 @@ const whatsapp = whatsappFor(Astro.url.pathname, base);
 const origin = Astro.site ?? Astro.url;
 const canonical = pageUrl(Astro.url.pathname, origin);
 const imageUrl = siteUrl(image, origin);
-const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const pageSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const indexable = !noindex && !site.preview;
+// Toda página indexável ganha um nó de página ligado ao site e à escola, salvo se já declarar o próprio (ex.: ContactPage).
+const hasPageNode = pageSchemas.some((item) => item['@id'] === canonical);
+const schemas = indexable && !hasPageNode && !article
+  ? [webPageSchema(canonical, siteUrl('/', origin), title, description), ...pageSchemas]
+  : pageSchemas;
 ---
 <!doctype html>
 <html lang="pt-BR" class:list={[{ 'has-whatsapp': whatsapp }]}>

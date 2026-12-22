@@ -5,6 +5,8 @@ import Callout from '../components/Callout.astro';
 import FamilyArticles from '../components/FamilyArticles.astro';
 import ActivityGrid from '../components/ActivityGrid.astro';
 import { programs } from '../data/conteudo';
+import { preschoolSchema } from '../lib/schema';
+import { siteUrl } from '../lib/urls';
 export function getStaticPaths() { return Object.keys(programs).map((program) => ({ params: { program } })); }
 const key = Astro.params.program as keyof typeof programs;
 const program = programs[key];
@@ -12,8 +14,11 @@ if (!program) return Astro.redirect('/404');
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 // A idade só aparece depois de confirmada pela escola.
 const idade = program.ageConfirmed ? ` · ${program.age}` : '';
+const origin = Astro.site ?? Astro.url;
+// A escola descrita também nas páginas de etapa, que são as de maior intenção local.
+const schema = preschoolSchema(siteUrl('/', origin), siteUrl('og-default.jpg', origin));
 ---
-<BaseLayout title={`${program.seoTitle} | O Pequeno Galileu`} description={program.seoDescription}>
+<BaseLayout title={`${program.seoTitle} | O Pequeno Galileu`} description={program.seoDescription} {schema}>
   <div class="container"><Breadcrumbs items={[{label:program.title}]} /></div>
   <section class="page-hero"><div class="container page-hero-grid"><div><p class="eyebrow">{program.grupos}{idade}</p><h1>{program.h1}</h1><p>{program.intro}</p><a class="button" href={`${base}agendar-visita`}>Solicitar uma visita</a></div><div class="page-aside"><strong>Para conhecer de perto</strong><p>Converse com a equipe sobre o grupo, veja os ambientes e tire dúvidas sobre o dia da criança.</p></div></div></section>
 
