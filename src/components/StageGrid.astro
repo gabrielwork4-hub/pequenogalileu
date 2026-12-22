@@ -5,6 +5,6 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <div class="stage-grid">
   {etapas.map(({ nome, resumo, pagina, ancora, icone, foto }) => (
-    <StageCard title={nome} description={resumo} href={`${base}${pagina}${ancora}`} icon={icone} photo={foto?.name} photoAlt={foto?.alt} />
+    <StageCard title={nome} description={resumo} href={`${base}${pagina}${ancora}`} icon={icone} photo={foto?.name} photoAlt={foto?.alt} photoCaption={foto?.ilustrativa ? 'Foto ilustrativa de um ambiente da escola' : undefined} />
   ))}
 </div>

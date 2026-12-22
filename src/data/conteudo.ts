@@ -17,7 +17,7 @@ export interface Etapa {
   pagina: string;
   ancora: string;
   icone: IconName;
-  foto?: { name: string; alt: string };
+  foto?: { name: string; alt: string; ilustrativa?: boolean };
   resumo: string;
   texto: string;
 }
@@ -31,16 +31,19 @@ export const etapas: Etapa[] = [
   },
   {
     id: 'mini-maternal', nome: 'Mini Maternal', pagina: 'maternal', ancora: '#mini-maternal', icone: 'leaf',
+    foto: { name: 'sala-aula-galileu.webp', alt: 'Sala colorida com parede de peças de montar e mesas infantis', ilustrativa: true },
     resumo: 'A curiosidade floresce: brincadeiras interativas estimulam o desenvolvimento motor e cognitivo, a socialização e a independência.',
     texto: 'Na fase do Mini Maternal, a curiosidade floresce! Estimulamos o desenvolvimento motor e cognitivo por meio de brincadeiras interativas, promovendo a socialização e a independência em um ambiente alegre e adaptado às necessidades dessa faixa etária.',
   },
   {
     id: 'maternal-i-e-ii', nome: 'Maternal I e II', pagina: 'maternal', ancora: '#maternal-i-e-ii', icone: 'book',
+    foto: { name: 'sala-aula-mural.webp', alt: 'Sala de aula infantil com mesas pequenas e mural ilustrado de livro, foguete e letras', ilustrativa: true },
     resumo: 'A aprendizagem ganha vida: abordagens pedagógicas criativas para começar a desbravar o universo das letras e números.',
     texto: 'No Maternal, a aprendizagem ganha vida! Com abordagens pedagógicas criativas, nossas crianças começam a desbravar o universo das letras e números, desenvolvendo habilidades fundamentais para uma jornada educacional sólida.',
   },
   {
     id: 'jardim', nome: 'Jardim I e II', pagina: 'pre-escola', ancora: '', icone: 'star',
+    foto: { name: 'sala-rosa-galileu.webp', alt: 'Sala de aula com lousa, mesas infantis e cortinas cor-de-rosa', ilustrativa: true },
     resumo: 'Uma abordagem pedagógica envolvente promove o desenvolvimento integral, estimulando a curiosidade e a socialização.',
     texto: 'No Jardim, cultivamos mentes brilhantes e corações vibrantes! Com uma abordagem pedagógica envolvente, promovemos o desenvolvimento integral. Estimulamos a curiosidade, a socialização e as habilidades acadêmicas, preparando-os para a próxima etapa educacional com confiança e entusiasmo.',
   },
