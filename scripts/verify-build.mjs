@@ -38,6 +38,12 @@ const hasClass = (element, name) => attr(element, 'class')?.split(/\s+/).include
 const text = (node) => node.value ?? (node.childNodes ?? []).map(text).join('');
 const normalize = (path) => path.replace(/\/$/, '') || '/';
 const files = new Set(filesIn());
+const redirects = new Map([['a-escola.html', 'quem-somos']]);
+for (const file of files) {
+  if (!file.endsWith('.html') || file.endsWith('/index.html') || ['index.html', '404.html'].includes(file)) continue;
+  const route = file.slice(0, -'.html'.length);
+  redirects.set(`${route}/index.html`, redirects.get(file) ?? route);
+}
 const hasBlogArticles = [...files].some((file) => file.startsWith('blog/') && file.endsWith('.html') && file !== 'blog/index.html');
 const pages = new Map();
 const titles = new Map();
@@ -64,15 +70,36 @@ expect(preview ? sitemapDirectives.length === 0 :
   sitemapDirectives.length === 1 && sitemapDirectives[0] === `Sitemap: ${origin}${base}sitemap-index.xml`,
   'robots.txt', 'sitemap directive does not match the build mode or site URL');
 expect(!preview || sitemapUrls.size === 0, 'sitemap-index.xml', 'preview must not list pages for indexing');
+for (const [file, target] of redirects) {
+  expect(files.has(file), file, 'expected a static redirect page');
+  expect(files.has(`${target}.html`) && !redirects.has(`${target}.html`), file, 'redirect must lead directly to a content page');
+}
 
 for (const file of files) {
   if (!file.endsWith('.html')) continue;
   const path = `${base}${file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '')}`;
   const canonical = `${origin}${path === base ? base : normalize(path)}`;
-  const redirectTarget = normalize(path) === `${base}a-escola` ? `${base}quem-somos` : null;
-  const expectedCanonical = redirectTarget ? `${origin}${redirectTarget}` : canonical;
   const nodes = [...elements(parse(readFileSync(new URL(file, dist), 'utf8')))];
   const tags = (tag) => nodes.filter((node) => node.tagName === tag);
+  const meta = (name, attribute = 'name') => tags('meta').filter((node) => attr(node, attribute) === name)
+    .map((node) => attr(node, 'content'));
+  const canonicals = tags('link').filter((node) => attr(node, 'rel') === 'canonical');
+  const target = redirects.get(file);
+  if (target) {
+    const destination = `${base}${target}`;
+    const expectedCanonical = `${origin}${destination}`;
+    const refresh = meta('refresh', 'http-equiv');
+    const directives = meta('robots');
+    expect(canonicals.length === 1 && attr(canonicals[0], 'href') === expectedCanonical, path, `expected canonical ${expectedCanonical}`);
+    expect(refresh.length === 1 && refresh[0] === `0; url=${destination}`, path, `expected meta refresh to ${destination}`);
+    expect(tags('a').some((link) => attr(link, 'href') === destination), path, `expected a fallback link to ${destination}`);
+    expect(tags('title').length === 1 && text(tags('title')[0]).trim(), path, 'expected a title for the redirect');
+    expect(tags('h1').length === 1, path, 'expected exactly one H1');
+    expect(directives.length === 1 && directives[0] === 'noindex,follow', path, 'redirect must remain noindex');
+    expect(!sitemapUrls.has(`${origin}${path}`), path, 'redirect must stay out of the sitemap');
+    continue;
+  }
+  expect(meta('refresh', 'http-equiv').length === 0, path, 'content page must not redirect');
   const expectSectionPhoto = (section, name, loading = 'lazy') => {
     const image = section && [...elements(section)].find((node) =>
       node.tagName === 'img' && attr(node, 'src')?.includes(`/${name}.`));
@@ -85,15 +112,12 @@ for (const file of files) {
   const expectVisit = (section) => expect(section && [...elements(section)].some((node) =>
     node.tagName === 'a' && hasClass(node, 'button') && attr(node, 'href') === `${base}agendar-visita`),
   path, 'expected a direct visit button in the program or space section');
-  const meta = (name, attribute = 'name') => tags('meta').filter((node) => attr(node, attribute) === name)
-    .map((node) => attr(node, 'content'));
-  const canonicals = tags('link').filter((node) => attr(node, 'rel') === 'canonical');
-  const indexable = !redirectTarget && !preview && !['404.html', '404/index.html'].includes(file) &&
+  const indexable = !preview && !['404.html', '404/index.html'].includes(file) &&
     (normalize(path) !== `${base}blog` || hasBlogArticles);
   uniqueValue(tags('title').map(text), titles, path, 'title');
   expect(tags('h1').length === 1, path, 'expected exactly one H1');
   for (const image of tags('img')) expect(attr(image, 'alt') !== undefined, path, `missing alt on ${attr(image, 'src')}`);
-  if (!redirectTarget) {
+  {
     expect(tags('footer').some((node) => text(node).includes(`CEP ${schoolPostalCode}`)),
       path, 'expected the confirmed postal code in the footer');
     const isTelephone = (node) => attr(node, 'href') === `tel:${schoolTelephone}`;
@@ -263,20 +287,14 @@ for (const file of files) {
         path, `expected a visible answer to: ${question}`);
     }
   }
-  expect(canonicals.length === 1 && attr(canonicals[0], 'href') === expectedCanonical, path, `expected canonical ${expectedCanonical}`);
-  if (redirectTarget) {
-    const refresh = meta('refresh', 'http-equiv');
-    expect(refresh.length === 1 && refresh[0] === `0; url=${redirectTarget}`, path, `expected meta refresh to ${redirectTarget}`);
-    expect(tags('a').some((link) => attr(link, 'href') === redirectTarget), path, `expected a fallback link to ${redirectTarget}`);
-  } else {
-    uniqueValue(meta('description'), descriptions, path, 'description');
-    const ogUrls = meta('og:url', 'property');
-    expect(ogUrls.length === 1 && ogUrls[0] === canonical, path, 'og:url must match canonical');
-    const ogImages = meta('og:image', 'property');
-    const twitterImages = meta('twitter:image');
-    expect(ogImages.length === 1 && ogImages[0]?.startsWith(`${origin}${base}`) &&
-      twitterImages.length === 1 && twitterImages[0] === ogImages[0], path, 'social images must use the same site URL');
-  }
+  expect(canonicals.length === 1 && attr(canonicals[0], 'href') === canonical, path, `expected canonical ${canonical}`);
+  uniqueValue(meta('description'), descriptions, path, 'description');
+  const ogUrls = meta('og:url', 'property');
+  expect(ogUrls.length === 1 && ogUrls[0] === canonical, path, 'og:url must match canonical');
+  const ogImages = meta('og:image', 'property');
+  const twitterImages = meta('twitter:image');
+  expect(ogImages.length === 1 && ogImages[0]?.startsWith(`${origin}${base}`) &&
+    twitterImages.length === 1 && twitterImages[0] === ogImages[0], path, 'social images must use the same site URL');
   const directives = meta('robots');
   const blogPost = path.startsWith(`${base}blog/`) && normalize(path) !== `${base}blog`;
   const draft = blogPost && tags('p').some((node) => text(node).startsWith('Rascunho editorial · '));
@@ -299,6 +317,7 @@ for (const file of files) {
     try {
       const schema = JSON.parse(text(script));
       if (schema['@type'] === 'Preschool') {
+        expect(!Object.hasOwn(schema, 'inLanguage'), path, 'inLanguage does not apply to Preschool');
         hasSchoolInstagram = Array.isArray(schema.sameAs) && schema.sameAs.includes(instagramUrl);
         expect(Array.isArray(schema.sameAs) && schema.sameAs.includes(mapsProfileUrl) && schema.hasMap === mapsProfileUrl,
           path, 'expected the verified Google Maps profile in Preschool sameAs and hasMap');
@@ -356,5 +375,5 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log(`Verified ${pages.size} HTML pages and ${links} internal links (${preview ? 'preview' : 'production'}).`);
+  console.log(`Verified ${pages.size} HTML pages, ${redirects.size} static redirects and ${links} internal links (${preview ? 'preview' : 'production'}).`);
 }
