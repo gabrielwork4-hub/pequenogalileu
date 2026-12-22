@@ -15,8 +15,16 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     const storageKey = 'galileu_cookie_consent';
     const hasChoice = (choice) => choice === 'accepted' || choice === 'rejected';
     const applyChoice = (choice) => {
-      window.gtag('consent', 'update', { analytics_storage: choice === 'accepted' ? 'granted' : 'denied' });
       notice.hidden = hasChoice(choice);
+      const accepted = choice === 'accepted';
+      if (!accepted && window.galileuAnalyticsEnabled) {
+        window.galileuAnalyticsEnabled = false;
+        window['ga-disable-G-GZE9993Z0L'] = true;
+        window.location.reload();
+        return;
+      }
+      window.gtag('consent', 'update', { analytics_storage: accepted ? 'granted' : 'denied' });
+      if (accepted) window.startGalileuAnalytics();
     };
     let opener;
     let choice;

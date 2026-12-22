@@ -1,5 +1,10 @@
 /** Eventos de clique e interação enviados ao dataLayer (lidos pelo GTM). */
 type Params = { destino_id?: string; faq_id?: string };
+declare global {
+  interface Window {
+    galileuAnalyticsEnabled?: boolean;
+  }
+}
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const layer = ((window as any).dataLayer ||= []) as Record<string, unknown>[];
@@ -22,6 +27,7 @@ function position(el: Element): string {
 }
 
 function send(event: string, el: Element, params: Params = {}) {
+  if (!window.galileuAnalyticsEnabled) return;
   // Chaves sempre presentes: evita que o GTM reaproveite o valor do evento anterior.
   layer.push({ event, pagina_id: pageId(location.pathname), cta_posicao: position(el), destino_id: undefined, faq_id: undefined, ...params });
 }

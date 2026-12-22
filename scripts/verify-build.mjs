@@ -86,9 +86,17 @@ function verifyCookieChoices(bootstrap, script, path) {
       setItem: (_, value) => { storage(); stored = value; },
     };
     const window = new EventTarget();
+    let loads = 0;
+    let reloads = 0;
+    window.location = { reload: () => { reloads += 1; } };
     const document = {
       createElement: () => ({}),
-      head: { appendChild: () => expect(window.dataLayer[0]?.[1] === 'default', path, `consent must be set before loading GTM (${label})`) },
+      head: { appendChild: () => {
+        loads += 1;
+        const consent = window.dataLayer.filter((item) => item[0] === 'consent');
+        expect(consent[0]?.[1] === 'default' && consent.at(-1)?.[2]?.analytics_storage === 'granted',
+          path, `GTM must load only after analytics consent is granted (${label})`);
+      } },
       getElementById: () => notice,
       querySelectorAll: () => controls,
     };
@@ -98,17 +106,36 @@ function verifyCookieChoices(bootstrap, script, path) {
     const defaults = window.dataLayer[0]?.[2];
     expect(defaults?.analytics_storage === (saved === 'accepted' ? 'granted' : 'denied') &&
       ['ad_storage', 'ad_user_data', 'ad_personalization'].every((key) => defaults[key] === 'denied') &&
-      notice.hidden === Boolean(saved), path, `incorrect initial cookie state (${label})`);
-    for (const [control, source, choice, status, button] of [
-      [controls[0], 'policy', 'accepted', 'granted', accept],
-      [controls[1], 'footer', 'rejected', 'denied', reject],
+      notice.hidden === Boolean(saved) && loads === Number(saved === 'accepted'), path, `incorrect initial cookie state (${label})`);
+    const expectChoice = (choice, action) => {
+      const enabled = Boolean(window.galileuAnalyticsEnabled);
+      const previousLoads = loads;
+      const previousReloads = reloads;
+      const previousCommand = window.dataLayer.at(-1);
+      action();
+      const accepted = choice === 'accepted';
+      expect(notice.hidden === (accepted || choice === 'rejected') && Boolean(window.galileuAnalyticsEnabled) === accepted &&
+        loads === previousLoads + Number(accepted && !enabled),
+      path, `incorrect notice or tag state after ${choice} (${label})`);
+      if (enabled && !accepted) {
+        expect(reloads === previousReloads + 1 && window['ga-disable-G-GZE9993Z0L'] &&
+          window.dataLayer.at(-1) === previousCommand, path, `revocation must unload GA without sending a ping (${label})`);
+      } else {
+        const update = window.dataLayer.filter((item) => item[0] === 'consent').at(-1);
+        expect(reloads === previousReloads && update?.[1] === 'update' &&
+          update[2]?.analytics_storage === (accepted ? 'granted' : 'denied'),
+        path, `incorrect consent update after ${choice} (${label})`);
+      }
+    };
+    if (!saved) expectChoice('rejected', () => reject.dispatchEvent(new Event('click')));
+    for (const [control, source, choice, button] of [
+      [controls[0], 'policy', 'accepted', accept],
+      [controls[1], 'footer', 'rejected', reject],
     ]) {
       control.querySelector().dispatchEvent(new Event('click'));
       expect(!control.hidden && !notice.hidden && focused === 'notice', path, `could not open cookie settings from ${source} (${label})`);
-      button.dispatchEvent(new Event('click'));
-      const [command, action, update] = window.dataLayer.at(-1);
-      expect(notice.hidden && focused === source && stored === (blocked ? saved : choice) &&
-        command === 'consent' && action === 'update' && update?.analytics_storage === status,
+      expectChoice(choice, () => button.dispatchEvent(new Event('click')));
+      expect(focused === source && stored === (blocked ? saved : choice),
       path, `incorrect cookie choice after ${choice} (${label})`);
     }
     const dispatchStorage = (key, newValue) =>
@@ -116,13 +143,8 @@ function verifyCookieChoices(bootstrap, script, path) {
     const previousUpdate = window.dataLayer.at(-1);
     dispatchStorage('unrelated', 'accepted');
     expect(window.dataLayer.at(-1) === previousUpdate && notice.hidden, path, 'unrelated storage changes must not affect cookie consent');
-    for (const [newValue, status, hidden] of [
-      ['accepted', 'granted', true], ['rejected', 'denied', true], [null, 'denied', false],
-    ]) {
-      dispatchStorage('galileu_cookie_consent', newValue);
-      const [command, action, update] = window.dataLayer.at(-1);
-      expect(command === 'consent' && action === 'update' && update?.analytics_storage === status && notice.hidden === hidden,
-        path, `cookie consent did not sync across tabs for ${newValue} (${label})`);
+    for (const newValue of ['accepted', 'rejected', null]) {
+      expectChoice(newValue, () => dispatchStorage('galileu_cookie_consent', newValue));
     }
   }
 }

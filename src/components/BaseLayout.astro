@@ -42,11 +42,16 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
         ad_user_data: 'denied',
         ad_personalization: 'denied',
       });
-      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-      const gtm = document.createElement('script');
-      gtm.async = true;
-      gtm.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
-      document.head.appendChild(gtm);
+      window.startGalileuAnalytics = () => {
+        if (window.galileuAnalyticsEnabled) return;
+        window.galileuAnalyticsEnabled = true;
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        const gtm = document.createElement('script');
+        gtm.async = true;
+        gtm.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+        document.head.appendChild(gtm);
+      };
+      if (analyticsStorage === 'granted') window.startGalileuAnalytics();
     </script>}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
