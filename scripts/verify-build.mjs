@@ -12,7 +12,9 @@ const mapsProfileUrl = 'https://www.google.com/maps?cid=2135161781780163902';
 const schoolTelephone = '+551137191646';
 const schoolWhatsApp = 'https://wa.me/5511957353127';
 const schoolWhatsAppDisplay = '(11) 95735-3127';
+const schoolStreetAddress = 'Rua Miguel Sevílio, 175';
 const schoolPostalCode = '05379-180';
+const schoolGroups = 'Berçário, Mini Maternal, Maternal I e II, Jardim I e II';
 const contactEmail = JSON.parse(readFileSync(new URL('../src/data/contact-email.json', import.meta.url), 'utf8'));
 const schoolEmail = contactEmail.confirmed ? contactEmail.value : null;
 const errors = [];
@@ -278,6 +280,11 @@ for (const file of files) {
     expect([...elements(main)].filter((node) => node.tagName === 'a' && attr(node, 'href') === `${base}agendar-visita`)
       .every((link) => hasClass(link, 'button') && text(link) === 'Solicitar uma visita'), path, 'expected consistent visit buttons');
   }
+  if (normalize(path) === `${base}matriculas`) {
+    const hours = sectionById('horarios');
+    expect(hours && ['8h às 12h', '13h às 17h', 'A combinar com a secretaria'].every((entry) => text(hours).includes(entry)),
+      path, 'expected the confirmed periods in the enrollment hours table');
+  }
   if (normalize(path) === `${base}duvidas-frequentes`) {
     for (const [question, answer] of [
       ['A escola trabalha educação socioemocional?', 'Escola da Inteligência'],
@@ -322,10 +329,14 @@ for (const file of files) {
         expect(Array.isArray(schema.sameAs) && schema.sameAs.includes(mapsProfileUrl) && schema.hasMap === mapsProfileUrl,
           path, 'expected the verified Google Maps profile in Preschool sameAs and hasMap');
         expect(schema.telephone === schoolTelephone, path, 'expected the confirmed telephone in Preschool');
-        expect(schema.address?.['@type'] === 'PostalAddress' && schema.address.postalCode === schoolPostalCode,
-          path, 'expected the confirmed postal code in Preschool PostalAddress');
+        expect(schema.address?.['@type'] === 'PostalAddress' &&
+          schema.address.streetAddress === schoolStreetAddress &&
+          schema.address.postalCode === schoolPostalCode,
+        path, 'expected the confirmed street address and postal code in Preschool PostalAddress');
         expect(schoolEmail ? schema.email === schoolEmail : !Object.hasOwn(schema, 'email'),
           path, 'Preschool email must match the school confirmation');
+        expect(schema.description?.includes(schoolGroups),
+          path, 'expected the confirmed groups in the Preschool description');
         expect(['Escola da Inteligência', 'Culinária', 'Horticultura', 'Espaço Maker', 'Biblioteca', 'Sala das Profissões', 'Sala da Ludoterapia']
           .every((program) => schema.description?.includes(program)),
         path, 'expected the published activities and spaces in the Preschool description');
