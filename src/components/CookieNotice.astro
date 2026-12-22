@@ -1,0 +1,100 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<section id="aviso-cookies" class="cookie-notice" role="region" aria-label="Aviso de cookies" tabindex="-1" hidden>
+  <p>Usamos cookies de medição do Google Analytics 4 para entender como o site é usado. Você pode aceitar ou recusar. Saiba mais na <a href={`${base}privacidade`}>Política de privacidade</a>.</p>
+  <div class="cookie-actions">
+    <button type="button" data-cookie-choice="accepted">Aceitar</button>
+    <button type="button" data-cookie-choice="rejected">Recusar</button>
+  </div>
+</section>
+
+<script is:inline data-cookie-notice-script>
+  (() => {
+    const notice = document.getElementById('aviso-cookies');
+    const storageKey = 'galileu_cookie_consent';
+    let opener;
+    let choice;
+    try {
+      choice = localStorage.getItem(storageKey);
+    } catch {}
+    notice.hidden = choice === 'accepted' || choice === 'rejected';
+
+    document.querySelectorAll('[data-cookie-settings-control]').forEach((control) => {
+      control.hidden = false;
+      const button = control.querySelector('[data-cookie-settings]');
+      button.addEventListener('click', () => {
+        opener = button;
+        notice.hidden = false;
+        notice.focus();
+      });
+    });
+
+    notice.querySelectorAll('[data-cookie-choice]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const choice = button.dataset.cookieChoice;
+        try {
+          localStorage.setItem(storageKey, choice);
+        } catch {}
+        window.gtag('consent', 'update', { analytics_storage: choice === 'accepted' ? 'granted' : 'denied' });
+        notice.hidden = true;
+        opener?.focus();
+        opener = undefined;
+      });
+    });
+  })();
+</script>
+
+<style>
+  .cookie-notice {
+    position: fixed;
+    inset-inline-start: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    z-index: 21;
+    width: min(26rem, calc(100% - 2rem));
+    max-height: 70vh;
+    overflow: auto;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--cream);
+    box-shadow: var(--shadow);
+    font-size: .9rem;
+  }
+
+  .cookie-notice p { margin: 0 0 .75rem; }
+  .cookie-notice a { color: var(--clay); text-decoration: underline; }
+  .cookie-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+  .cookie-actions button {
+    min-height: 44px;
+    padding: .4rem 1rem;
+    border: 1px solid var(--clay);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--clay);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .cookie-actions button:hover { background: var(--clay); color: var(--white); }
+
+  :global([data-cookie-settings]) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  @media (max-width: 520px) {
+    :global(html.has-whatsapp) .cookie-notice {
+      bottom: calc(var(--whatsapp-dock-height) + .5rem);
+      max-height: min(70vh, calc(100vh - var(--whatsapp-dock-height) - 1rem));
+      max-height: min(70dvh, calc(100dvh - var(--whatsapp-dock-height) - 1rem));
+    }
+  }
+</style>
