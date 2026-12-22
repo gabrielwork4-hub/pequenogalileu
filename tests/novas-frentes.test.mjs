@@ -6,13 +6,20 @@ import config from '../astro.config.mjs';
 const read = (path) => readFile(new URL(`../dist/${path}`, import.meta.url), 'utf8');
 const base = config.base.replace(/\/?$/, '/');
 
-test('A home e Vida na escola apresentam as sete frentes, com orientação sobre as etapas', async () => {
-  const [home, vida] = await Promise.all([read('index.html'), read('vida-na-escola.html')]);
+test('A página inicial destaca os espaços e menciona Culinária entre as atividades', async () => {
+  const home = await read('index.html');
+  for (const frente of ['Escola da Inteligência', 'Horticultura', 'Ateliê de artes', 'Biblioteca', 'Sala das Profissões', 'Sala da Ludoterapia']) {
+    assert.match(home, new RegExp(`<h3[^>]*>[^<]*${frente}[^<]*</h3>`));
+  }
+  assert.match(home, /<strong>Atividades<\/strong><span class="trust-text">[^<]*\bCulinária\b[^<]*<\/span>/);
+});
+
+test('Vida na escola apresenta as sete frentes, com orientação sobre as etapas', async () => {
+  const vida = await read('vida-na-escola.html');
   const atividades = vida.match(/<section\b[^>]*\bid="atividades"[^>]*>(.*?)<\/section>/s)?.[1];
   assert.ok(atividades);
   const frentes = ['Escola da Inteligência', 'Culinária', 'Horticultura', 'Espaço Maker', 'Biblioteca', 'Sala das Profissões', 'Sala da Ludoterapia'];
   for (const frente of frentes) {
-    assert.match(home, new RegExp(`<h3[^>]*>[^<]*${frente}[^<]*</h3>`));
     assert.ok(atividades.includes(`<h3>${frente}</h3>`));
   }
   for (const frente of ['Escola da Inteligência', 'Sala da Ludoterapia']) {
