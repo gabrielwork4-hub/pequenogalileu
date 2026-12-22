@@ -85,7 +85,7 @@ function verifyCookieChoices(bootstrap, script, path) {
       getItem: () => { storage(); return stored; },
       setItem: (_, value) => { storage(); stored = value; },
     };
-    const window = {};
+    const window = new EventTarget();
     const document = {
       createElement: () => ({}),
       head: { appendChild: () => expect(window.dataLayer[0]?.[1] === 'default', path, `consent must be set before loading GTM (${label})`) },
@@ -110,6 +110,19 @@ function verifyCookieChoices(bootstrap, script, path) {
       expect(notice.hidden && focused === source && stored === (blocked ? saved : choice) &&
         command === 'consent' && action === 'update' && update?.analytics_storage === status,
       path, `incorrect cookie choice after ${choice} (${label})`);
+    }
+    const dispatchStorage = (key, newValue) =>
+      window.dispatchEvent(Object.assign(new Event('storage'), { key, newValue }));
+    const previousUpdate = window.dataLayer.at(-1);
+    dispatchStorage('unrelated', 'accepted');
+    expect(window.dataLayer.at(-1) === previousUpdate && notice.hidden, path, 'unrelated storage changes must not affect cookie consent');
+    for (const [newValue, status, hidden] of [
+      ['accepted', 'granted', true], ['rejected', 'denied', true], [null, 'denied', false],
+    ]) {
+      dispatchStorage('galileu_cookie_consent', newValue);
+      const [command, action, update] = window.dataLayer.at(-1);
+      expect(command === 'consent' && action === 'update' && update?.analytics_storage === status && notice.hidden === hidden,
+        path, `cookie consent did not sync across tabs for ${newValue} (${label})`);
     }
   }
 }
