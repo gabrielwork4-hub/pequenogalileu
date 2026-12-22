@@ -180,8 +180,13 @@ for (const file of files) {
     expect(cards.map((card) => text([...elements(card)].find((node) => node.tagName === 'h3') ?? card)).join('|') ===
       'Berçário|Mini Maternal|Maternal I e II|Jardim I e II', path, 'expected the four stage cards');
     expectSectionPhoto(cards[0], 'estimulacao-bercario-galileu');
-    expect(cards.slice(1).every((card) => ![...elements(card)].some((node) => node.tagName === 'img')),
-      path, 'stages without an identified photo must keep the icon fallback');
+    for (const [index, name] of ['sala-aula-galileu', 'sala-aula-mural', 'exploracao-materiais-naturais'].entries()) {
+      const card = cards[index + 1];
+      expectSectionPhoto(card, name);
+      expect(card && [...elements(card)].some((node) =>
+        node.tagName === 'figcaption' && text(node) === 'Foto ilustrativa de um ambiente da escola'),
+        path, 'expected a caption for a photo not identified with the stage');
+    }
   }
   if (normalize(path) === `${base}proposta-pedagogica`) {
     expectSectionPhoto(tags('section').find((node) => attr(node, 'id') === 'experiencias'), 'exploracao-materiais-naturais');
