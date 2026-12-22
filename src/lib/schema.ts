@@ -23,7 +23,6 @@ export function preschoolSchema(homeUrl: string, imageUrl: string, logoUrl = new
     '@id': `${homeUrl}#escola`,
     name: site.name,
     url: homeUrl,
-    inLanguage: 'pt-BR',
     image: imageUrl,
     logo: logoUrl,
     description: [
