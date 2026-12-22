@@ -9,7 +9,7 @@ import { pagesRedirects } from './scripts/pages-redirects.mjs';
 const launch = JSON.parse(readFileSync(new URL('./site.config.json', import.meta.url), 'utf8'));
 const production = launch.preview === false;
 const isGitHubPreview = process.env.GITHUB_ACTIONS === 'true' && !production;
-const site = production ? 'https://www.opequenogalileu.com' : isGitHubPreview ? 'https://gabrielwork4-hub.github.io' : 'http://localhost:4321';
+const site = production ? 'https://www.opequenogalileu.net.br' : isGitHubPreview ? 'https://gabrielwork4-hub.github.io' : 'http://localhost:4321';
 const base = isGitHubPreview ? '/pequenogalileu' : '/';
 
 export default defineConfig({

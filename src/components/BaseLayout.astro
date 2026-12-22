@@ -13,8 +13,10 @@ import WhatsAppButton from './WhatsAppButton.astro';
 import { publishedPosts, site } from '../data/site';
 import { whatsappFor } from '../lib/contact';
 import { pageUrl, siteUrl } from '../lib/urls';
+import launch from '../../site.config.json';
 interface Props { title: string; description: string; image?: string; imageAlt?: string; noindex?: boolean; article?: { published: string; section?: string }; schema?: Record<string, unknown> | Record<string, unknown>[] }
 const { title, description, image = 'og-default.jpg', imageAlt = 'O Pequeno Galileu: educação infantil no Rio Pequeno, São Paulo', noindex = false, article, schema } = Astro.props;
+const gtmId = launch.gtmId;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const whatsapp = whatsappFor(Astro.url.pathname, base);
 const origin = Astro.site ?? Astro.url;
@@ -26,6 +28,14 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 <html lang="pt-BR" class:list={[{ 'has-whatsapp': whatsapp }]}>
   <head>
     <meta charset="utf-8" />
+    {gtmId && <script is:inline define:vars={{ gtmId }}>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      const gtm = document.createElement('script');
+      gtm.async = true;
+      gtm.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+      document.head.appendChild(gtm);
+    </script>}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -57,11 +67,13 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     {schemas.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
   <body>
+    {gtmId && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <Header />
     <main id="conteudo" tabindex="-1"><slot /></main>
     <Footer />
     {whatsapp && <div class="whatsapp-dock"><WhatsAppButton href={whatsapp} /></div>}
+    <script>import '../scripts/tracking';</script>
   </body>
 </html>
 
