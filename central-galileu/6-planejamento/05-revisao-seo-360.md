@@ -50,7 +50,7 @@ Leitura:
 **Antes do lançamento**
 1. Confirmar e-mail, horário, idades, turmas e complemento do endereço; só então `preview: false`. O horário confirmado entra também como `openingHoursSpecification`.
 2. Conferir o NAP letra por letra entre site, Perfil da Empresa e Instagram (nome, rua, CEP, telefone).
-3. Configurar o domínio próprio no GitHub Pages com HTTPS obrigatório e redirecionar `opequenogalileu.com` → `www.opequenogalileu.com`.
+3. Manter a prévia no endereço `github.io`. Na virada para produção, verificar o domínio no GitHub e definir `opequenogalileu.net.br` em **Settings → Pages → Custom domain**. [Configurar o DNS para o GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site): apontar o domínio raiz para o Pages e criar um registro CNAME de `www` para `gabrielwork4-hub.github.io`. O Pages redireciona `www.opequenogalileu.net.br` para o domínio sem `www`. Ativar **Enforce HTTPS** quando o certificado estiver disponível.
 4. Depois do primeiro deploy com este PR, conferir na prévia que `/bercario` responde 200 e que `/blog` não redireciona (o blog tem `blog.html` e a pasta `blog/`).
 
 **No lançamento**
