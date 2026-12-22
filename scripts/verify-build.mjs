@@ -1,10 +1,11 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { posix } from 'node:path';
+import { runInNewContext } from 'node:vm';
 import { parse } from 'parse5';
 import config from '../astro.config.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
-const { preview } = JSON.parse(readFileSync(new URL('../site.config.json', import.meta.url), 'utf8'));
+const { preview, gtmId } = JSON.parse(readFileSync(new URL('../site.config.json', import.meta.url), 'utf8'));
 const base = config.base.replace(/\/?$/, '/');
 const origin = new URL(config.site).origin;
 const instagramUrl = 'https://www.instagram.com/o_pequenogalileu/';
@@ -64,6 +65,66 @@ function uniqueValue(values, seen, page, label) {
   if (!value) return;
   expect(!seen.has(value), page, `duplicate ${label} also used by ${seen.get(value)}`);
   seen.set(value, page);
+}
+
+function verifyCookieChoices(bootstrap, script, path) {
+  for (const [saved, blocked] of [[null, false], ['accepted', false], ['rejected', false], [null, true]]) {
+    const label = blocked ? 'blocked storage' : saved ?? 'first visit';
+    const choiceButton = (cookieChoice) => Object.assign(new EventTarget(), { dataset: { cookieChoice } });
+    const accept = choiceButton('accepted');
+    const reject = choiceButton('rejected');
+    let focused;
+    const notice = { hidden: true, querySelectorAll: () => [accept, reject], focus: () => { focused = 'notice'; } };
+    const controls = ['policy', 'footer'].map((source) => {
+      const button = Object.assign(new EventTarget(), { focus: () => { focused = source; } });
+      return { hidden: true, querySelector: () => button };
+    });
+    let stored = saved;
+    const storage = () => { if (blocked) throw new Error('Storage unavailable'); };
+    const localStorage = {
+      getItem: () => { storage(); return stored; },
+      setItem: (_, value) => { storage(); stored = value; },
+    };
+    const window = new EventTarget();
+    const document = {
+      createElement: () => ({}),
+      head: { appendChild: () => expect(window.dataLayer[0]?.[1] === 'default', path, `consent must be set before loading GTM (${label})`) },
+      getElementById: () => notice,
+      querySelectorAll: () => controls,
+    };
+    const context = { document, localStorage, window };
+    runInNewContext(bootstrap, context);
+    runInNewContext(script, context);
+    const defaults = window.dataLayer[0]?.[2];
+    expect(defaults?.analytics_storage === (saved === 'accepted' ? 'granted' : 'denied') &&
+      ['ad_storage', 'ad_user_data', 'ad_personalization'].every((key) => defaults[key] === 'denied') &&
+      notice.hidden === Boolean(saved), path, `incorrect initial cookie state (${label})`);
+    for (const [control, source, choice, status, button] of [
+      [controls[0], 'policy', 'accepted', 'granted', accept],
+      [controls[1], 'footer', 'rejected', 'denied', reject],
+    ]) {
+      control.querySelector().dispatchEvent(new Event('click'));
+      expect(!control.hidden && !notice.hidden && focused === 'notice', path, `could not open cookie settings from ${source} (${label})`);
+      button.dispatchEvent(new Event('click'));
+      const [command, action, update] = window.dataLayer.at(-1);
+      expect(notice.hidden && focused === source && stored === (blocked ? saved : choice) &&
+        command === 'consent' && action === 'update' && update?.analytics_storage === status,
+      path, `incorrect cookie choice after ${choice} (${label})`);
+    }
+    const dispatchStorage = (key, newValue) =>
+      window.dispatchEvent(Object.assign(new Event('storage'), { key, newValue }));
+    const previousUpdate = window.dataLayer.at(-1);
+    dispatchStorage('unrelated', 'accepted');
+    expect(window.dataLayer.at(-1) === previousUpdate && notice.hidden, path, 'unrelated storage changes must not affect cookie consent');
+    for (const [newValue, status, hidden] of [
+      ['accepted', 'granted', true], ['rejected', 'denied', true], [null, 'denied', false],
+    ]) {
+      dispatchStorage('galileu_cookie_consent', newValue);
+      const [command, action, update] = window.dataLayer.at(-1);
+      expect(command === 'consent' && action === 'update' && update?.analytics_storage === status && notice.hidden === hidden,
+        path, `cookie consent did not sync across tabs for ${newValue} (${label})`);
+    }
+  }
 }
 
 expect(/^User-agent: \*$/m.test(robots) && /^Allow: \/$/m.test(robots) && !/^Disallow:[ \t]*\S/im.test(robots),
@@ -142,6 +203,29 @@ for (const file of files) {
       [...elements(dock)].some((node) => node.tagName === 'a' && hasClass(node, 'whatsapp-float') && isWhatsApp(node)) &&
       ['header', 'main', 'footer'].every((tag) => body.childNodes.some((node) => node.tagName === tag)),
       path, 'expected document-level content and a separate mobile WhatsApp dock');
+    if (gtmId) {
+      const notice = nodes.find((node) => attr(node, 'id') === 'aviso-cookies');
+      expect(notice && notice.parentNode === body && attr(notice, 'hidden') !== undefined &&
+        attr(notice, 'role') === 'region' && attr(notice, 'aria-label') === 'Aviso de cookies' &&
+        [...elements(notice)].some((node) => node.tagName === 'a' && attr(node, 'href') === `${base}privacidade`) &&
+        tags('footer').some((footer) => [...elements(footer)].some((node) =>
+          node.tagName === 'button' && attr(node, 'data-cookie-settings') !== undefined)),
+      path, 'expected a hidden cookie notice, privacy link and footer preferences button');
+    }
+    if (normalize(path) === `${base}privacidade`) {
+      const [main] = tags('main');
+      for (const term of ['GA4', 'WhatsApp', 'LGPD', schoolEmail].filter(Boolean)) {
+        expect(main && text(main).includes(term), path, `expected the privacy policy to mention ${term}`);
+      }
+      if (gtmId) {
+        expect(main && [...elements(main)].some((node) => node.tagName === 'button' && attr(node, 'data-cookie-settings') !== undefined),
+          path, 'expected a cookie preferences button in the privacy policy');
+        const bootstrap = tags('script').map(text).find((content) => content.includes('googletagmanager.com/gtm.js'));
+        const script = tags('script').find((node) => attr(node, 'data-cookie-notice-script') !== undefined);
+        expect(bootstrap && script, path, 'expected the GTM bootstrap and cookie notice script');
+        if (bootstrap && script) verifyCookieChoices(bootstrap, text(script), path);
+      }
+    }
     if ([`${base}contato`, `${base}agendar-visita`].includes(normalize(path))) {
       const mainLinks = linksIn('main');
       expect(mainLinks.some(isTelephone) && mainLinks.some(isWhatsApp), path, 'expected phone and WhatsApp in main content');

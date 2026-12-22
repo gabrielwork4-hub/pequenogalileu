@@ -1,4 +1,41 @@
 ---
 import BaseLayout from '../components/BaseLayout.astro';
+import { site } from '../data/site';
+import { mailtoHref, telHref, whatsappFor } from '../lib/contact';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const email = mailtoHref();
+const tel = telHref();
+const whatsapp = whatsappFor(Astro.url.pathname, base);
 ---
-<BaseLayout title="Política de privacidade | O Pequeno Galileu" description="Informações sobre privacidade e tratamento de dados no site O Pequeno Galileu."><article class="article"><h1>Política de privacidade</h1><p>Esta página será revisada antes da publicação definitiva, de acordo com os canais de formulário, analytics e atendimento que forem implementados.</p><h2>Dados de contato</h2><p>Quando os formulários forem ativados, o site explicará quais dados são coletados, a finalidade do contato e os canais para solicitar informações.</p><h2>Atualizações</h2><p>Esta política poderá ser atualizada para refletir alterações nos serviços e integrações utilizados.</p></article></BaseLayout>
+<BaseLayout title={`Política de privacidade | ${site.name}`} description={`Informações sobre privacidade e tratamento de dados no site de ${site.name}.`}>
+  <article class="article">
+    <h1>Política de privacidade</h1>
+    <p class="meta">Última atualização: <time datetime="2026-12">dezembro de 2026</time>.</p>
+    <div class="article-content">
+      <p>Esta política explica como tratamos dados no site institucional de {site.name} (www.opequenogalileu.net.br). O site não tem formulários de cadastro nem permite enviar dados pessoais diretamente à escola.</p>
+
+      <h2>Medição de visitas e cookies</h2>
+      <p>Usamos o Google Analytics 4 (GA4), configurado pelo Google Tag Manager (GTM), para entender como as famílias usam o site: quais páginas visitam, como navegam, em quais botões de contato clicam e quais perguntas frequentes abrem. Os eventos enviados pelo site não carregam dados pessoais, como nome, telefone, e-mail ou conteúdo de mensagens.</p>
+      <p>Com sua autorização, o Google Analytics usa cookies de medição para distinguir visitas no navegador. Se você recusar, o GA4 não usa esses cookies, mas o Google pode receber sinais de medição sem cookies. Não autorizamos cookies de publicidade nem a personalização de anúncios.</p>
+      <p>Você pode aceitar ou recusar os cookies de medição no aviso, sem perder acesso ao site, e alterar a escolha a qualquer momento. A escolha fica salva nesse navegador.</p>
+      <p data-cookie-settings-control hidden><button type="button" data-cookie-settings>Preferências de cookies</button></p>
+
+      <h2>Atendimento pelo WhatsApp, telefone e e-mail</h2>
+      <p>Ao clicar em um link do WhatsApp (wa.me), você sai do site e abre o WhatsApp (WhatsApp LLC, da Meta). O texto inicial informa apenas de onde você veio: a página consultada, quando identificada, ou o site. A mensagem só é enviada se você decidir enviá-la.</p>
+      <p>A secretaria usa os dados que você fornece voluntariamente pelo WhatsApp, telefone ou e-mail apenas para responder a dúvidas, combinar visitas e orientar sobre matrículas. O tratamento de dados pelo WhatsApp segue a política de privacidade da plataforma.</p>
+
+      <h2>Recursos e links externos</h2>
+      <p>As fontes são hospedadas no próprio site, sem requisições ao Google Fonts. Se você abrir um link para o Google Maps ou o Instagram, a navegação nessas plataformas segue as respectivas políticas de privacidade.</p>
+
+      <h2>Seus direitos e nossos canais de contato</h2>
+      <p>De acordo com a Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº 13.709/2018), você pode, entre outros direitos, pedir confirmação do tratamento, acesso e correção dos seus dados, informações sobre compartilhamento e, quando aplicável, portabilidade, bloqueio ou eliminação. Você também pode retirar o consentimento quando essa for a base para o tratamento.</p>
+      <p>Para exercer seus direitos ou tirar dúvidas sobre esta política, fale com a secretaria:</p>
+      <ul>
+        {email && <li>E-mail: <a href={email}>{site.email}</a></li>}
+        {tel && <li>Telefone: <a href={tel}>{site.phone}</a></li>}
+        {whatsapp && <li>WhatsApp: <a href={whatsapp} target="_blank" rel="noopener noreferrer">{site.whatsappDisplay}</a></li>}
+        <li>Endereço: {site.address}</li>
+      </ul>
+    </div>
+  </article>
+</BaseLayout>
