@@ -1,9 +1,7 @@
 ---
-// Fontes hospedadas junto do site (sem pedidos ao Google). A Literata inclui o eixo de tamanho óptico.
+// Fonte hospedada junto do site (sem pedidos ao Google).
 import '@fontsource-variable/plus-jakarta-sans';
-import '@fontsource-variable/literata/opsz.css';
 import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
-import literataLatin from '@fontsource-variable/literata/files/literata-latin-opsz-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/brand-refinement.css';
 import '../styles/components.css';
@@ -66,7 +64,6 @@ const schemas = indexable && !hasPageNode
     {publishedPosts.length > 0 && <link rel="alternate" type="application/rss+xml" title={`${site.name}: conteúdo para famílias`} href={`${base}rss.xml`} />}
     <meta name="robots" content={noindex || site.preview ? 'noindex,follow' : 'index,follow'} />
     <link rel="preload" href={jakartaLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={literataLatin} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     {article && <meta property="article:published_time" content={article.published} />}
     {article?.section && <meta property="article:section" content={article.section} />}

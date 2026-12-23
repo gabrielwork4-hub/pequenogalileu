@@ -5,7 +5,7 @@
 .trust-item{display:flex;align-items:flex-start;gap:.85rem}
 .trust-icon{flex:none;display:grid;place-items:center;width:2.7rem;height:2.7rem;border-radius:50%;background:rgba(255,255,255,.14);color:#f6d7a1}
 .trust-icon svg{width:1.35rem;height:1.35rem}
-.trust-item strong{display:block;font-family:'Literata Variable',Literata,serif;font-size:1.02rem;line-height:1.25}
+.trust-item strong{display:block;font-family:'Plus Jakarta Sans Variable','Plus Jakarta Sans',sans-serif;font-size:1.02rem;line-height:1.25}
 .trust-text{display:block;margin-top:.15rem;font-size:.82rem;color:#eadfe6}
 
 .stage-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin:0;padding:0;list-style:none}
@@ -47,7 +47,7 @@
 .event:hover img{transform:scale(1.03)}
 .event::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(43,16,32,.92) 0%,rgba(43,16,32,.62) 42%,rgba(43,16,32,0) 78%)}
 .event figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;display:grid;gap:.2rem;padding:1.1rem 1.2rem;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-.event figcaption strong{font-family:'Literata Variable',Literata,serif;font-size:1.05rem;line-height:1.2}
+.event figcaption strong{font-family:'Plus Jakarta Sans Variable','Plus Jakarta Sans',sans-serif;font-size:1.05rem;line-height:1.2}
 .event figcaption span{font-size:.8rem;color:#f0e4ea}
 .event-main{grid-column:span 2;grid-row:span 2}
 .event-main figcaption strong{font-size:1.45rem}
@@ -81,7 +81,7 @@
 .doc-grid h3{font-size:1.15rem}
 .doc-grid .feature-list{margin:0}
 .pillars-note{margin-top:1.4rem;max-width:62ch;color:var(--muted);font-size:.92rem}
-.lede-quote{margin:0;padding:1.4rem 1.6rem;border-left:5px solid #741c3b;border-radius:0 1.1rem 1.1rem 0;background:#fff;font-family:'Literata Variable',Literata,serif;font-size:1.25rem;line-height:1.45;color:var(--ink)}
+.lede-quote{margin:0;padding:1.4rem 1.6rem;border-left:5px solid #741c3b;border-radius:0 1.1rem 1.1rem 0;background:#fff;font-family:'Plus Jakarta Sans Variable','Plus Jakarta Sans',sans-serif;font-size:1.25rem;line-height:1.45;color:var(--ink)}
 @media(max-width:900px){.doc-grid{grid-template-columns:1fr}}
 
 /* Âncoras (#mini-maternal, #documentos etc.) não ficam escondidas sob o cabeçalho fixo. */
