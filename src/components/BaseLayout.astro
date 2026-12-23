@@ -27,8 +27,9 @@ const imageUrl = siteUrl(image, origin);
 const pageSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 const indexable = !noindex && !site.preview;
 // Toda página indexável ganha um nó de página ligado ao site e à escola, salvo se já declarar o próprio (ex.: ContactPage).
+// Posts publicados também: o WebPage acompanha o BlogPosting, que sozinho não liga a página ao #site.
 const hasPageNode = pageSchemas.some((item) => item['@id'] === canonical);
-const schemas = indexable && !hasPageNode && !article
+const schemas = indexable && !hasPageNode
   ? [webPageSchema(canonical, siteUrl('/', origin), title, description), ...pageSchemas]
   : pageSchemas;
 ---
